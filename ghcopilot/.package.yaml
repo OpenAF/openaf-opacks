@@ -28,13 +28,13 @@ files:
 - .package.yaml
 - Dockerfile
 - README.md
-- copilot-sdk-2.0.0.jar
+- copilot-sdk-2.0.1.jar
 - ghcopilot.js
 - jackson-datatype-jsr310-2.23.0.jar
 filesHash:
-  .maven.yaml: 2c8eba2c1eb29fcd8ac24ee40659321b3b3d8767
+  .maven.yaml: 8297ce1f827857515d4e23aa0b95cfefa309da1a
   Dockerfile: 6bb1c386f43d37ea2b7f6f1a5dc55f410eb67025
   README.md: ea7b5044c05914b46a52c55f11e43710f4a92fcf
-  copilot-sdk-2.0.0.jar: 1c435652f56826960b7db6f0dec1cc4a9cf98b7a
+  copilot-sdk-2.0.1.jar: 3725b967b94efcecfb38d7f438f8c24797af291f
   ghcopilot.js: 7ace4cb993632d409f6097856a9046e86e59685a
   jackson-datatype-jsr310-2.23.0.jar: f133f886c8b0794496ef666f3f505d0b77c9c1e0
