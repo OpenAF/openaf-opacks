@@ -58,6 +58,33 @@ try {
   adapter.input[0].fn(null, {})
   check(result.truncated && result.text.length <= 5, "oafp options and output")
   fails(function() { require("oafp_Tika.js").oafplib({}, function() {}).input[0].fn(null, {}) }, "oafp requires file")
+
+  // Isolated Office parts extraction (uses this folder's lib/tika-office-parts.jar)
+  var partsOptions = { home: "." }
+  var sheet = Tika.extractParts("tests/fixtures/sample.xlsx", partsOptions)
+  try {
+    check(sheet.format == "xlsx" && sheet.parts.length > 0, "xlsx parts: " + stringify(sheet))
+    check(sheet.parts[0].label.indexOf("Sheet ") == 0, "xlsx part label names the sheet")
+    check(io.fileExists(sheet.dir + "/parts.tsv") && !io.fileExists(sheet.dir + "/.scratch"), "inventory written and scratch removed")
+    check(sha256(io.readFileString(sheet.parts[0].file)) == sheet.parts[0].hash, "part hash matches its text")
+  } finally { io.rm(sheet.dir) }
+  var doc = Tika.extractParts("tests/fixtures/sample.docx", partsOptions)
+  try {
+    check(io.readFileString(doc.parts[0].file).indexOf("Hello OpenAF DOCX") >= 0, "docx part text")
+  } finally { io.rm(doc.dir) }
+  var partsCode = function(file, options) {
+    try { Tika.extractParts(file, merge(partsOptions, options)) } catch(e) { return e.code }
+  }
+  check(partsCode("tests/fixtures/sample.html") == "unsupported", "unsupported format code")
+  check(partsCode("tests/fixtures/sample.pdf", { format: "docx" }) == "unsupported", "content type mismatch code")
+  check(partsCode("tests/fixtures/sample.xlsx", { maxBytes: 10 }) == "limit", "byte limit code")
+  var output = String(io.createTempDir("tika-parts-test-"))
+  try {
+    check(partsCode("tests/fixtures/sample.xlsx", { output: output, maxBytes: 10 }) == "limit", "caller output kept on failure")
+    check(io.fileExists(output), "caller-provided output directory is not removed")
+  } finally { io.rm(output) }
+  fails(function() { Tika.extractParts("tests/fixtures/missing.xlsx", partsOptions) }, "missing parts input")
+
   print("PASS: " + checks + " checks")
 } catch(e) {
   printErr(e)

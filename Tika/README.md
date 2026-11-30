@@ -80,6 +80,48 @@ OCR is disabled by default. Enabling it requires a separately installed
 does not install these. Scanned PDFs can return empty text with OCR disabled.
 Live OCR has not been validated in the development environment.
 
+## Office documents in parts
+
+`Tika.extractParts(file, options)` splits a large Office document into bounded,
+labelled text parts in a **separate JVM** with its own heap cap, timeout and
+output byte budget, so a huge or hostile workbook cannot exhaust the caller.
+It works on plain JREs (the parser ships precompiled in `lib/tika-office-parts.jar`).
+
+| Format | Parts |
+|---|---|
+| `xlsx`, `xls` | Per sheet and row range (`Sheet Budget, rows 1–120`); a short textual first row is repeated as a header in later parts. Cells are written as `A1=value`, tab-separated |
+| `pptx` | Per slide in presentation order, with speaker notes |
+| `docx`, `doc`, `ppt` | Per heading section (`Intro / Scope`) or paragraph range |
+
+```javascript
+loadLib("tika.js")
+var result = Tika.extractParts("budget.xlsx", { maxBytes: 64 * 1024 * 1024 })
+result.parts.forEach(function(part) {
+  print(part.label + ": " + io.readFileString(part.file).length + " chars")
+})
+io.rm(result.dir)
+```
+
+| Option | Default | Meaning |
+|---|---|---|
+| `output` | new temp dir | Existing directory to write into; left in place (with any partial files) on failure |
+| `format` | file extension | `xlsx`, `xls`, `pptx`, `docx`, `doc` or `ppt` |
+| `maxBytes` | `268435456` | Budget for everything written, including scratch files |
+| `maxParts` | `16384` | Maximum number of parts |
+| `heap` | `"256m"` | Parser JVM `-Xmx` |
+| `timeout` | `600000` | Milliseconds before the parser is stopped |
+| `java` | running JVM | `java` executable to start |
+| `onProgress` | | `function(bytesWritten)`, called about every 3 seconds |
+| `isCancelled` | | `function()` returning `true` stops the parser |
+
+It returns `{ dir, format, bytes, parts: [{ ordinal, file, label, hash }] }`.
+The directory holds `N.txt` per part and, written last, `parts.tsv`
+(`ordinal`, base64 UTF-8 label, SHA-256 of the part text). The parser runs with
+an empty environment. Failures throw an `Error` whose `code` is one of `limit`,
+`encrypted`, `empty`, `unsupported`, `memory`, `unsafe` (zip bomb),
+`dependencies`, `timeout`, `cancelled` or `failed`; messages never include
+document content.
+
 ## oafp
 
 ```sh
@@ -105,6 +147,7 @@ From this directory:
 ```sh
 ojob ojob.io/oaf/mavenGetJars folder=.
 ojob ojob.io/oaf/checkOAFJars path=. remove=true versioninsensitive=true
+./build.sh
 oaf -f tests/regression.js
 opack genpack . --exclude .openaf_precompiled
 ```
@@ -123,8 +166,14 @@ restart the OpenAF process after upgrading.
 
 Use the same `--exclude .openaf_precompiled` when running `opack pack .`.
 
+`./build.sh` compiles `src/openaf/tika/OfficeParts.java` against this folder's
+jars into `lib/tika-office-parts.jar` (needs a JDK 17+). Rerun it after editing
+the source **or after refreshing the jars**, since the parser links directly to
+the bundled POI and Tika classes. Keep it under `lib/` so `rm *.jar` during
+upgrades does not delete it.
+
 Tests use small synthetic fixtures (no external services): HTML with Unicode,
-PDF, DOCX and email, plus limits, error propagation, caller stream ownership and
+PDF, DOCX, XLSX and email, plus limits, isolated Office parts extraction, error propagation, caller stream ownership and
 the oafp adapter. Run the CLI examples above for end-to-end oafp validation.
 JARs retain their upstream license/notice resources; Apache Tika is Apache-2.0.
 
