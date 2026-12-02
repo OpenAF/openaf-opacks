@@ -64,6 +64,7 @@ try {
   var sheet = Tika.extractParts("tests/fixtures/sample.xlsx", partsOptions)
   try {
     check(sheet.format == "xlsx" && sheet.parts.length > 0, "xlsx parts: " + stringify(sheet))
+    check(sheet.dividers[0].type === "sheet" && sheet.dividers[0].firstPart === 1 && sheet.dividers[0].lastPart >= 1, "sheet divider owns staged parts")
     check(sheet.parts[0].label.indexOf("Sheet ") == 0, "xlsx part label names the sheet")
     check(io.fileExists(sheet.dir + "/parts.tsv") && !io.fileExists(sheet.dir + "/.scratch"), "inventory written and scratch removed")
     check(sha256(io.readFileString(sheet.parts[0].file)) == sheet.parts[0].hash, "part hash matches its text")
@@ -72,6 +73,11 @@ try {
   try {
     check(io.readFileString(doc.parts[0].file).indexOf("Hello OpenAF DOCX") >= 0, "docx part text")
   } finally { io.rm(doc.dir) }
+  var pages = Tika.extractParts("tests/fixtures/sample.pdf", partsOptions)
+  try {
+    check(pages.dividers.length === 1 && pages.dividers[0].label === "Page 1" && pages.dividers[0].type === "page", "PDF page manifest")
+    check(io.readFileString(pages.parts[0].file).indexOf("Hello OpenAF PDF") >= 0, "page text")
+  } finally { io.rm(pages.dir) }
   var partsCode = function(file, options) {
     try { Tika.extractParts(file, merge(partsOptions, options)) } catch(e) { return e.code }
   }

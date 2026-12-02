@@ -20,7 +20,7 @@ name: Tika
 main: ''
 mainJob: ''
 license: https://github.com/OpenAF/openaf-opacks/blob/master/LICENSE
-version: '20261130'
+version: '20261201'
 dependencies:
   openaf: '>=20260918'
 files:
@@ -84,7 +84,7 @@ files:
 filesHash:
   .gitignore: 1d997f3b74c461ad7d7e0abaa3081d92f0b77079
   .maven.yaml: 6154b895bb6820688ce9b8a0d67e9a8a277695cb
-  README.md: 2a44e9dbc13a44b347fc197a6466f94503af8837
+  README.md: 4747acb4a6e757208b53f654d2a9e511592ec1b8
   SparseBitSet-1.3.jar: 533eac055afe3d5f614ea95e333afd6c2bde8f26
   apache-mime4j-core-0.8.15.jar: e9846d6d34c941907376174f7ac691ca7ea7d7ad
   apache-mime4j-dom-0.8.15.jar: e7af2b28a958399d853154cfac0e9725cb6d4a14
@@ -106,7 +106,7 @@ filesHash:
   java-libpst-0.9.3.jar: 928a6698850cd89577d28201ff1ac443bb339d2b
   jbig2-imageio-3.0.5.jar: 6e857678510425518c9082fe46c677068bd4257d
   jsoup-1.23.2.jar: 514805efcc430bfb04e82f20bb998e39e3fd5c9c
-  lib/tika-office-parts.jar: 0d0ecec0075b60538ac61797898914d794aa189e
+  lib/tika-office-parts.jar: b01e698cfcfb707f918df462f723fbf842687e3b
   log4j-api-2.26.1.jar: b9864ed8d0c01f65f3b0bf70f1447e5cc1b49c24
   log4j-to-slf4j-2.26.1.jar: a5100727b898c513fda177a4f388299a5fe5955f
   metadata-extractor-2.22.0.jar: e54532b6ee742bc30d0fc4465335cbe8ca5ff2bc
@@ -119,7 +119,7 @@ filesHash:
   poi-ooxml-5.5.1.jar: ff561a9cab46bfe95667d5085580fefb2353fdaf
   poi-scratchpad-5.5.1.jar: 3b5d92ccc2ddb9e17946b22b0ea504c5a33126b5
   slf4j-api-2.1.0-alpha1.jar: 4e2525fc4327cc553c52e3937427c7cf2114735f
-  src/openaf/tika/OfficeParts.java: 79b07ee280079666f99e545428af5636545e138c
+  src/openaf/tika/OfficeParts.java: 18de4200fe472cbfe43ecfb5fbf6ebcf3f06fd4e
   tika-core-4.2.0.jar: c8b60b00e363d804afba9e2a89251a5fdcd9447c
   tika-encoding-detector-mojibuster-4.2.0.jar: 4db7559f7556d5b4f87aee64750b93de4a6d4cec
   tika-ml-core-4.2.0.jar: 27e7a6b552b428b317ba88ded6172031d1358981
@@ -135,6 +135,6 @@ filesHash:
   tika-parser-xmp-commons-4.2.0.jar: c29ada10eae8cb5f58ab9133319ba58e0eb6904d
   tika-parser-zip-commons-4.2.0.jar: 45fe5fabbb265bf54968e9ddcbbf984b4a641fc6
   tika-serialization-4.2.0.jar: 066fef22822a53723954c5d7e254418f52241f6c
-  tika.js: f653d5379ee5683233f61aaa1d1013905d72d6cf
+  tika.js: 08f6d7c56b80452e205f0c257da80e5fe440d836
   xmlbeans-5.3.0.jar: f93c3ba820d7240b7fec4ec5bc35e7223cc6fc1f
   xmpcore-6.1.11.jar: 852f14101381e527e6d43339d7db1698c970436c

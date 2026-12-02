@@ -128,7 +128,7 @@ Tika.prototype.extractStream = function(aStream, aName, aSource) {
  *   isCancelled function() returning true to stop the parser\
  * The output directory gets N.txt per part and, written last, parts.tsv (ordinal, base64
  * UTF-8 label, sha256 of the part text). Returns { dir, format, bytes, parts: [{ ordinal,
- * file, label, hash }] }. Failures throw an Error whose code is one of limit, encrypted,
+ * file, label, hash }], dividers: [{ ordinal, type, label, parent, firstPart, lastPart }] }. Failures throw an Error whose code is one of limit, encrypted,
  * empty, unsupported, memory, unsafe, dependencies, timeout, cancelled or failed. Files
  * already written to a caller-provided output directory are left for the caller.
  * </odoc>
@@ -227,8 +227,17 @@ Tika.extractParts = function(aFile, aOptions) {
         hash: field[2]
       }
     })
+    // Divider ranges refer to one-based part ordinals. Empty dividers end before their start.
+    var dividersFile = root.resolve("dividers.tsv")
+    var dividers = String(io.readFileString(String(dividersFile))).trim().split("\n").map(function(line, index) {
+      var columns = line.split("\t")
+      return { ordinal: index + 1, parent: Number(columns[3]) || null,
+        type: /^xls/.test(format) ? "sheet" : /^ppt/.test(format) ? "slide" : format === "pdf" ? "page" : "section", firstPart: Number(columns[0]), lastPart: Number(columns[1]),
+        label: String(new java.lang.String(java.util.Base64.getDecoder().decode(columns[2]), "UTF-8")) }
+    })
+    bytes += Number(files.size(dividersFile))
     success = true
-    return { dir: dir, format: format, bytes: bytes, parts: parts }
+    return { dir: dir, format: format, bytes: bytes, parts: parts, dividers: dividers }
   } finally {
     if (isDef(process) && process.isAlive()) {
       process.destroyForcibly()

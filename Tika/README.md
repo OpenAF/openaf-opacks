@@ -122,6 +122,8 @@ an empty environment. Failures throw an `Error` whose `code` is one of `limit`,
 `dependencies`, `timeout`, `cancelled` or `failed`; messages never include
 document content.
 
+Version 20261201 adds `dividers` to the structured extraction result. Each entry has a one-based `ordinal`, a `type` (sheet, slide, section, or page), a display `label`, an optional heading `parent` ordinal, and inclusive `firstPart` and `lastPart` ordinals. An empty divider has `lastPart < firstPart`. The parser writes the same inventory to `dividers.tsv` beside the existing parts manifest. Passing a PDF extracts page boundaries, including PDFs rendered from Word by the caller.
+
 ## oafp
 
 ```sh

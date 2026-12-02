@@ -1,0 +1,38 @@
+author: Nuno Aguiar
+scripts:
+  preerase: ''
+  posterase: ''
+  preinstall: ''
+  postinstall: ''
+keywords:
+- lean
+- proof
+- ojob
+bugs:
+  url: https://github.com/OpenAF/openaf-opacks/issues
+repository:
+  type: http
+  url: https://openaf.io/opacks/Lean.opack
+description: Lean 4 proof checking, execution and oJob workflow rules.
+name: Lean
+main: ''
+mainJob: ''
+license: https://github.com/OpenAF/openaf-opacks/blob/master/LICENSE
+version: '20261202'
+dependencies:
+  OpenAF: '>=20261128'
+files:
+- .package.yaml
+- README.md
+- Workflow.lean
+- lean.js
+- oJobLean.yaml
+- tests/regression.js
+- tests/smoke.yaml
+filesHash:
+  README.md: 8d519ef6bcee67c46c4b4c7ba59318590c62ddad
+  Workflow.lean: 8427f6e1e26055f8dc10890051d2e15a21d45e0d
+  lean.js: 2653caa45a03aeb813ab657565a40e4bc9293253
+  oJobLean.yaml: cfd511365e9ecac2e94206089603a26b5165cacc
+  tests/regression.js: 1e98cc5dadd91c4e3f7a0099557725690fe06ea1
+  tests/smoke.yaml: cead61061f4a7a9de182b86ac08871109cb75f03

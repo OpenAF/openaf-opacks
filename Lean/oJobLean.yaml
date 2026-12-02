@@ -1,0 +1,26 @@
+ojob:
+  langs:
+    - lang: lean
+      langFn: |
+        var lean = require("lean.js")
+        var mode = isUnDef(args.leanMode) ? "check" : args.leanMode
+        if (mode !== "check" && mode !== "run") throw "leanMode must be check or run"
+        lean._runJob(args, lean[mode], {
+          source: code, input: args.input, projectDir: args.projectDir, timeout: args.timeout
+        }, mode === "check" ? "checked" : "ran")
+
+jobs:
+  - name: Lean Check
+    exec: |
+      var lean = require("lean.js")
+      lean._runJob(args, lean.check, args, "checked")
+
+  - name: Lean Prove
+    exec: |
+      var lean = require("lean.js")
+      lean._runJob(args, lean.prove, args, "proved")
+
+  - name: Lean Check Workflow
+    exec: |
+      var lean = require("lean.js")
+      lean._runJob(args, lean.checkWorkflow, args, "proved")

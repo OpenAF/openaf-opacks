@@ -76,6 +76,10 @@ public class OfficeParts extends DefaultHandler {
     private final StringBuilder text = new StringBuilder();
     private final StringBuilder heading = new StringBuilder();
     private final StringBuilder inventory = new StringBuilder();
+    // A separate inventory preserves empty dividers and repeated heading occurrences.
+    private final StringBuilder dividers = new StringBuilder();
+    private int dividerCount, dividerStart = 1, parentDivider;
+    private final int[] headingDividers = new int[6];
     private String label = "Document";
     private long bytes;
     private int parts, slide, row, firstRow, depth, headingDepth, headingLevel, paragraph;
@@ -118,8 +122,18 @@ public class OfficeParts extends DefaultHandler {
         write(parts + ".txt", content);
     }
 
+    private void finishDivider() throws IOException {
+        if (dividerCount == 0 && parts == 0 && label.equals("Document")) return;
+        if (++dividerCount > maxParts) throw new Failure("limit", "Divider count limit exceeded");
+        String encoded = Base64.getEncoder().encodeToString(label.getBytes(StandardCharsets.UTF_8));
+        dividers.append(dividerStart).append('\t').append(parts).append('\t').append(encoded).append('\t').append(parentDivider).append('\n');
+        if (dividers.length() > Math.min(maximum, 4194304)) throw new Failure("limit", "Divider inventory too large");
+        dividerStart = parts + 1;
+    }
+
     private void boundary(String next) throws IOException {
         flush();
+        finishDivider();
         label = next;
         header = null;
         headerRow = 0;
@@ -176,6 +190,12 @@ public class OfficeParts extends DefaultHandler {
                     var path = new ArrayList<String>();
                     for (String part : headings) if (part != null) path.add(part);
                     boundary(String.join(" / ", path));
+                    parentDivider = 0;
+                    for (int level = headingLevel - 1; level >= 0; level--) {
+                        if (headingDividers[level] > 0) { parentDivider = headingDividers[level]; break; }
+                    }
+                    headingDividers[headingLevel] = dividerCount + 1;
+                    java.util.Arrays.fill(headingDividers, headingLevel + 1, headingDividers.length, 0);
                 }
             }
             if ("td".equals(name) || "th".equals(name)) append("\t");
@@ -502,10 +522,25 @@ public class OfficeParts extends DefaultHandler {
             if ("xlsx".equals(format)) parts.readXlsx(original);
             else if ("xls".equals(format)) parts.readXls(original);
             else if ("pptx".equals(format)) parts.readPptx(original);
+            else if ("pdf".equals(format)) {
+                try (var pdf = org.apache.pdfbox.Loader.loadPDF(original.toFile())) {
+                    if (pdf.isEncrypted()) throw new Failure("encrypted", "Encrypted PDF");
+                    if (pdf.getNumberOfPages() > parts.maxParts) throw new Failure("limit", "Too many pages");
+                    var stripper = new org.apache.pdfbox.text.PDFTextStripper();
+                    for (int page = 1; page <= pdf.getNumberOfPages(); page++) {
+                        parts.boundary("Page " + page);
+                        stripper.setStartPage(page);
+                        stripper.setEndPage(page);
+                        parts.append(stripper.getText(pdf));
+                    }
+                }
+            }
             else if ("docx".equals(format) || "doc".equals(format) || "ppt".equals(format)) parts.readTika(original, name);
             else throw new Failure("unsupported", "Unsupported format: " + format);
             parts.flush();
             if (parts.parts == 0) throw new Failure("empty", "Document yielded no text");
+            parts.finishDivider();
+            parts.write("dividers.tsv", parts.dividers.toString());
             parts.write("parts.tsv", parts.inventory.toString());
         } catch (Throwable failure) {
             report(failure);

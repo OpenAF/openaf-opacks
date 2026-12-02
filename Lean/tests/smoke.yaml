@@ -1,0 +1,93 @@
+include:
+  - oJobLean.yaml
+
+jobs:
+  - name: Check budget rule
+    lang: lean
+    exec: |
+      theorem budget_preserved (budget used : Nat) (h : used ≤ budget) :
+          used + (budget - used) = budget := by
+        omega
+    to: Verify check
+
+  - name: Verify check
+    exec: |
+      if (args.leanResult.status !== "checked") throw stringify(args.leanResult)
+      print("LEAN_OJOB_CHECK_OK")
+
+  - name: Read batch size
+    lang: lean
+    args:
+      leanMode: run
+      input:
+        batchSize: 20
+    exec: |
+      def run (input : Lean.Json) : Except String Lean.Json := do
+        let size ← input.getObjValAs? Nat "batchSize"
+        return Lean.toJson (size + 1)
+    to: Verify run
+
+  - name: Verify run
+    exec: |
+      if (args.leanResult.status !== "ran" || args.result !== 21) throw stringify(args.leanResult)
+      print("LEAN_OJOB_RUN_OK")
+
+  - name: Verify named check
+    from: Lean Check
+    args:
+      source: "example : True := True.intro"
+    exec: |
+      if (args.leanResult.status !== "checked") throw stringify(args.leanResult)
+      print("LEAN_OJOB_NAMED_CHECK_OK")
+
+  - name: Verify proof
+    from: Lean Prove
+    args:
+      statement: "∀ (budget used : Nat), used ≤ budget → used + (budget - used) = budget"
+      tactics: [omega]
+    exec: |
+      if (args.leanResult.status !== "proved") throw stringify(args.leanResult)
+      print("LEAN_OJOB_PROVE_OK")
+
+  - name: Verify workflow rule
+    from: Lean Check Workflow
+    args:
+      rule: requiresDependency
+      job: Publish
+      dependency: Test
+      definition:
+        jobs:
+          - name: Publish
+            deps: [Package]
+          - name: Package
+            deps: Test
+          - name: Test
+    exec: |
+      if (args.leanResult.status !== "proved") throw stringify(args.leanResult)
+      if (args.leanResult.evidence.path.join("/") !== "Publish/Package/Test") throw stringify(args.leanResult)
+      print("LEAN_OJOB_WORKFLOW_OK")
+
+  - name: Inspect Lean failure
+    lang: lean
+    args:
+      leanMode: run
+      failOnError: false
+      input: {}
+    exec: |
+      def run (_ : Lean.Json) : Except String Lean.Json :=
+        .error "Invalid batchSize"
+    to: Verify failure
+
+  - name: Verify failure
+    exec: |
+      if (args.leanResult.status !== "error") throw stringify(args.leanResult)
+      if (args.leanResult.stderr.indexOf("batchSize") < 0) throw stringify(args.leanResult)
+      print("LEAN_OJOB_ERROR_OK")
+
+todo:
+  - Check budget rule
+  - Read batch size
+  - Verify named check
+  - Verify proof
+  - Verify workflow rule
+  - Inspect Lean failure
