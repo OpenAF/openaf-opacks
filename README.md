@@ -45,6 +45,7 @@
   |**Kafka**|<img src=".github/badges/Kafka.svg"><br>Apache Kafka producer and consumer wrapper, stream channel and oafp input/output.|
   |**KeepAlive**|<img src=".github/badges/KeepAlive.svg"><br>Keeps AF connections alive so that they don&#x27;t timeout by sending pings regularly (useful with OpenAF-console)|
   |**Kube**|<img src=".github/badges/Kube.svg"><br>Kubernetes REST API access wrapper|
+  |**Lean**|<img src=".github/badges/Lean.svg"><br>Lean 4 proof checking, execution and oJob workflow rules.|
   |**LogsBrowser**|<img src=".github/badges/LogsBrowser.svg"><br>An interactive browser for Kubernetes logs, allowing users to view and filter logs from various sources within a Kubernetes cluster.|
   |**MCPAuthd**|<img src=".github/badges/MCPAuthd.svg"><br>Standalone HTTP MCP Auth server that validates JWT bearer credentials against a $ch of id records and optionally accepts static tokens from YAML, for use as oJobMCP.yaml authapiurl or a generic forward-auth endpoint.|
   |**MDB**|<img src=".github/badges/MDB.svg"><br>Provides hability to read MS Access (mdb) files as a JDBC database or directly using jackcess.|
