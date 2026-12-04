@@ -509,7 +509,7 @@ ow.ai.__gpttypes.ghcopilot = {
 
     // Use session.send plus correlated events: some CLI/account combinations emit
     // session.idle but never resolve the newer session.sendAndWait RPC.
-    var _sendAndWait = (mo) => {
+    var _sendAndWait = (mo, usage) => {
       var session = _session
       var future = __
       var lastEvent = __
@@ -536,8 +536,15 @@ ow.ai.__gpttypes.ghcopilot = {
           _setDebug("session-event", { type: lastEvent })
           // Subagent messages and idle events must not complete the root request.
           var agentId = evt.getAgentId()
-          if (isDef(agentId) && agentId !== null && String(agentId).length > 0) continue
+          var child = isDef(agentId) && agentId !== null && String(agentId).length > 0
           var data = isDef(evt.getData) ? evt.getData() : null
+          // Usage from child model calls counts toward the turn, but child messages,
+          // occupancy and idle events cannot change the root request state.
+          if (requestStarted && isDef(usage) && (lastEvent === "assistant.usage" || !child && lastEvent === "session.usage_info")) {
+            usage.accept(evt, lastEvent, data)
+            continue
+          }
+          if (child) continue
           if (lastEvent === "user.message" && data !== null) {
             var userId = _call(data, d => d.messageId())
             // Older CLI event schemas omit messageId/originatingMessageId.
@@ -592,6 +599,42 @@ ow.ai.__gpttypes.ghcopilot = {
         tokenLimit    : Number(d.tokenLimit()),
         currentTokens : Number(d.currentTokens()),
         messagesLength: Number(d.messagesLength())
+      }
+    }
+
+    // Session occupancy and per-request usage have different lifetimes.
+    var _collectUsage = () => {
+      var session, rounds = [], seen = new Set()
+      return {
+        accept: function(evt, type, data) {
+          if (type === "session.usage_info") {
+            session = _extractUsage(evt)
+            return
+          }
+          if (type !== "assistant.usage" || isUnDef(data) || data === null) return
+          var id = _str(_call(evt, e => e.getId()))
+          if (isString(id) && seen.has(id)) return
+          if (isString(id)) seen.add(id)
+          var tokens = _compactMap({
+            prompt: _num(data.inputTokens()), completion: _num(data.outputTokens()),
+            cacheRead: _num(data.cacheReadTokens()), cacheCreation: _num(data.cacheWriteTokens()),
+            reasoning: _num(data.reasoningTokens())
+          }) || {}
+          if (isNumber(tokens.prompt) && isNumber(tokens.completion)) tokens.total = tokens.prompt + tokens.completion
+          rounds.push({ model: _str(data.model()), id: id, tokens: tokens })
+        },
+        stats: function() {
+          var stats = { vendor: "ghcopilot", model: aOptions.model, usage: session, sessionUsage: session }
+          if (rounds.length === 0) return stats
+          var tokens = {}
+          rounds.forEach(round => {
+            Object.keys(round.tokens).forEach(key => { tokens[key] = (tokens[key] || 0) + round.tokens[key] })
+          })
+          stats.tokens = tokens
+          stats.rounds = rounds.slice()
+          stats.model = rounds[rounds.length - 1].model || stats.model
+          return stats
+        }
       }
     }
 
@@ -732,11 +775,7 @@ ow.ai.__gpttypes.ghcopilot = {
         if (isString(aModel) && aModel !== aOptions.model) aOptions.model = aModel
         _ensureSession(false)
 
-        var _usage = __
-        var usageHandler = new JavaAdapter(java.util.function.Consumer, {
-          accept: function(evt) { _usage = _extractUsage(evt) }
-        })
-        var usageClose = _session.on(sdk.generated.SessionUsageInfoEvent, usageHandler)
+        var usage = _collectUsage()
 
         try {
           var p = _buildPrompt(aPrompt)
@@ -755,11 +794,11 @@ ow.ai.__gpttypes.ghcopilot = {
             prompt      : p
           })
 
-          var ev      = _sendAndWait(mo)
+          var ev      = _sendAndWait(mo, usage)
           var content = isDef(ev) && isDef(ev.getData) && isDef(ev.getData()) ? String(ev.getData().content()) : ""
 
           _conversation.push({ role: "assistant", content: content })
-          _lastStats = { vendor: "ghcopilot", model: aOptions.model, usage: _usage }
+          _lastStats = usage.stats()
           _setDebug("llm", merge({ response: content }, isMap(_lastStats) ? _lastStats : {}))
 
           if (toBoolean(aJsonFlag)) {
@@ -774,8 +813,6 @@ ow.ai.__gpttypes.ghcopilot = {
         } catch(e) {
           _setDebug("llm-error", { error: String(e) })
           throw e
-        } finally {
-          try { usageClose.close() } catch(e) {}
         }
       },
       rawPromptStream: (aPrompt, aModel, aTemperature, aJsonFlag, aTools, aOnDelta) => {
@@ -788,11 +825,8 @@ ow.ai.__gpttypes.ghcopilot = {
         aOnDelta = _$(aOnDelta, "aOnDelta").default(__)
         _ensureSession(true)
 
-        var _usage      = __
+        var usage = _collectUsage()
         var fullContent = ""
-        var usageHandler = new JavaAdapter(java.util.function.Consumer, {
-          accept: function(evt) { _usage = _extractUsage(evt) }
-        })
         var deltaHandler = new JavaAdapter(java.util.function.Consumer, {
           accept: function(evt) {
             try {
@@ -807,7 +841,6 @@ ow.ai.__gpttypes.ghcopilot = {
             } catch(e) {}
           }
         })
-        var usageClose = _session.on(sdk.generated.SessionUsageInfoEvent, usageHandler)
         var deltaClose = _session.on(sdk.generated.AssistantMessageDeltaEvent, deltaHandler)
 
         try {
@@ -828,14 +861,14 @@ ow.ai.__gpttypes.ghcopilot = {
             prompt      : p
           })
 
-          var ev      = _sendAndWait(mo)
+          var ev      = _sendAndWait(mo, usage)
           var content = fullContent
           if (content.length === 0) {
             content = isDef(ev) && isDef(ev.getData) && isDef(ev.getData()) ? String(ev.getData().content()) : ""
           }
 
           _conversation.push({ role: "assistant", content: content })
-          _lastStats = { vendor: "ghcopilot", model: aOptions.model, usage: _usage }
+          _lastStats = usage.stats()
           _setDebug("llm", merge({ response: content, streaming: true }, isMap(_lastStats) ? _lastStats : {}))
 
           return { content: content }
@@ -844,7 +877,6 @@ ow.ai.__gpttypes.ghcopilot = {
           throw e
         } finally {
           try { deltaClose.close() } catch(e) {}
-          try { usageClose.close() } catch(e) {}
         }
       },
       promptStream: (aPrompt, aModel, aTemperature, aJsonFlag, aTools, aOnDelta) => {
@@ -911,11 +943,7 @@ ow.ai.__gpttypes.ghcopilot = {
         if (isString(aModel) && aModel !== aOptions.model) aOptions.model = aModel
         _ensureSession(false)
 
-        var _usage = __
-        var usageHandler = new JavaAdapter(java.util.function.Consumer, {
-          accept: function(evt) { _usage = _extractUsage(evt) }
-        })
-        var usageClose = _session.on(sdk.generated.SessionUsageInfoEvent, usageHandler)
+        var usage = _collectUsage()
 
         var _tmpFile = __
         try {
@@ -949,11 +977,11 @@ ow.ai.__gpttypes.ghcopilot = {
             hasImage    : true
           })
 
-          var ev      = _sendAndWait(mo)
+          var ev      = _sendAndWait(mo, usage)
           var content = isDef(ev) && isDef(ev.getData) && isDef(ev.getData()) ? String(ev.getData().content()) : ""
 
           _conversation.push({ role: "assistant", content: content })
-          _lastStats = { vendor: "ghcopilot", model: aOptions.model, usage: _usage }
+          _lastStats = usage.stats()
           _setDebug("llm", merge({ response: content }, isMap(_lastStats) ? _lastStats : {}))
 
           if (toBoolean(aJsonFlag)) {
@@ -968,7 +996,6 @@ ow.ai.__gpttypes.ghcopilot = {
           _setDebug("llm-error", { error: String(e) })
           throw e
         } finally {
-          try { usageClose.close() } catch(e) {}
           if (isString(_tmpFile)) { try { io.rm(_tmpFile) } catch(e) {} }
         }
       },

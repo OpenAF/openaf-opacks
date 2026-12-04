@@ -81,12 +81,12 @@ files:
 - utils/genTestRegions.yaml
 - utils/testRegions.js
 filesHash:
-  .odoc.db: da551624d5ff44b2918fb434040dec8ea26cae07
+  .odoc.db: b7d5bd8459685184d6b2ebe67728ee30b9f9e43d
   .precompile: f5d5df4dcce65d6a6e83ca0d90de07495389661d
   README.md: de23e853e6b8608da20b7d08f647471e37791e0e
   aws.js: 1bbc7e81042ed11aaabe738d98a9caaf439529a2
   aws_athena.js: 268155d5fcaf2de07063461e4c8af5beef02d4a6
-  aws_bedrock.js: 8ddcabc63c7ba36c3ff7ad0f4f43eda2e76fe52d
+  aws_bedrock.js: 6e65bfb406e476080b0ea8299935d7337cc5c50e
   aws_bedrock_converse.js: 2ed90876ea88c0d6076c299a915ff8526c4dc934
   aws_cloudwatch.js: 61ac49e79e12883d3a91e7e8c9f4ce512fdd536f
   aws_codeartifact.js: 237a23c9687d40e7a2f779e095093fb352490cf4

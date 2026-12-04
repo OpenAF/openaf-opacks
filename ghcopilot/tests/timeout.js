@@ -63,5 +63,33 @@ aOptions.timeout = 5
 setup([user('request-1'), answer('request-1', 'child'), idle('child')])
 try { _sendAndWait({}); throw 'expected timeout' } catch(e) { check(String(e).indexOf('TimeoutException') >= 0, 'event timeout lost') }
 check(isUnDef(_session) && closed && aborted && unsubscribed, 'event timeout session not retired')
-check((source.match(/var ev\s*= _sendAndWait\(mo\)/g) || []).length === 3, 'not all prompt paths use shared wait')
+check((source.match(/var ev\s*= _sendAndWait\(mo, usage\)/g) || []).length === 3, 'not all prompt paths use shared wait')
 print('PASS: completion without SDK wait RPC, early-event buffering, request/subagent correlation, session errors, send/event timeouts and cleanup')
+
+// Collect model usage within the active request and deduplicate SDK event IDs.
+aOptions.timeout = 1000
+var usage = []
+var stats = event('assistant.usage', { inputTokens: () => 17, outputTokens: () => 0 })
+setup([stats, user('request-1'), event('assistant.usage', { inputTokens: () => 6, outputTokens: () => 2 }, 'child'), stats, answer('request-1'), idle()])
+_sendAndWait({}, { accept: (evt, type, data) => usage.push([data.inputTokens(), data.outputTokens()]) })
+check(usage.length === 2 && usage[0][0] === 6 && usage[1][0] === 17 && usage[1][1] === 0, 'incorrect request usage correlation')
+
+var _num = v => v == null ? __ : Number(v)
+var _str = v => v == null ? __ : String(v)
+var _compactMap = m => m
+eval(source.substring(source.indexOf('    var _extractUsage = '), source.indexOf('    var _setDebug = ')))
+var counter = _collectUsage()
+function modelUsage(id, input, output) {
+  return { getId: () => id, getData: () => ({
+    inputTokens: () => input, outputTokens: () => output,
+    cacheReadTokens: () => null, cacheWriteTokens: () => null, reasoningTokens: () => null,
+    model: () => 'test-model'
+  }) }
+}
+var first = modelUsage('one', 19, 0), second = modelUsage('two', 22, 3)
+counter.accept(first, 'assistant.usage', first.getData())
+counter.accept(first, 'assistant.usage', first.getData())
+counter.accept(second, 'assistant.usage', second.getData())
+check(counter.stats().tokens.prompt === 41 && counter.stats().tokens.completion === 3, 'per-call usage must aggregate distinct events')
+check(counter.stats().rounds[0].tokens.completion === 0, 'explicit output zero must survive')
+print('PASS: correlated and deduplicated provider token usage')

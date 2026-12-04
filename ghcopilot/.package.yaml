@@ -20,7 +20,7 @@ name: ghcopilot
 main: ''
 mainJob: ''
 license: https://github.com/OpenAF/openaf-opacks/blob/master/LICENSE
-version: '20261120'
+version: '20261203'
 dependencies:
   OpenAF: '>=20260312'
 files:
@@ -37,6 +37,6 @@ filesHash:
   Dockerfile: 6bb1c386f43d37ea2b7f6f1a5dc55f410eb67025
   README.md: ea7b5044c05914b46a52c55f11e43710f4a92fcf
   copilot-sdk-2.0.3.jar: 9053bc0728ed6f3f3860b84fc5022aca47e59bee
-  ghcopilot.js: 7ace4cb993632d409f6097856a9046e86e59685a
+  ghcopilot.js: 6772b76d71cd1c67636dde0e1a866c24ba41d3c7
   jackson-datatype-jdk8-2.23.0.jar: 44bb26ba71bc4d9cbd6b2310e9b94f3465fac518
   jackson-datatype-jsr310-2.23.0.jar: f133f886c8b0794496ef666f3f505d0b77c9c1e0

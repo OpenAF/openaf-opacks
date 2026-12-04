@@ -469,6 +469,12 @@ ow.ai.__gpttypes.bedrock = {
              aModelName.indexOf("mistral.devstral-") >= 0
     }
     var _resetStats = () => { _lastStats = __ }
+    var _continueWithStats = (call) => {
+      var previous = _lastStats
+      var result = call()
+      if (isFunction(ow.ai.__combineRoundStats)) _lastStats = ow.ai.__combineRoundStats(previous, _lastStats)
+      return result
+    }
     // Collects every usage-like map found in a list of streaming events and merges them into a
     // single usage map, keeping the highest value seen for each counter. Bedrock's
     // amazon-bedrock-invocationMetrics keys are normalized to their Converse equivalents.
@@ -587,6 +593,8 @@ ow.ai.__gpttypes.bedrock = {
         if (isDef(_cacheWrite)) tokens.cacheCreation = _cacheWrite
         if (isDef(_cacheRead)) tokens.cacheRead = _cacheRead
         if (isDef(_cached)) tokens.cached = _cached
+        var details = aResponse.usage.output_tokens_details || aResponse.usage.completion_tokens_details
+        if (isMap(details) && isNumber(details.reasoning_tokens)) tokens.reasoning = details.reasoning_tokens
         // Handle prompt_tokens and completion_tokens (alternative naming)
         if (isDef(aResponse.usage.prompt_tokens)) tokens.prompt = aResponse.usage.prompt_tokens
         if (isDef(aResponse.usage.completion_tokens)) tokens.completion = aResponse.usage.completion_tokens
@@ -596,6 +604,7 @@ ow.ai.__gpttypes.bedrock = {
         }
         if (Object.keys(tokens).length > 0) stats.tokens = tokens
         stats.usage = aResponse.usage
+        stats.cacheTokensAdditional = isDef(_cacheWrite) || isDef(_cacheRead)
       }
 
       // Handle stop reasons
@@ -1449,7 +1458,7 @@ ow.ai.__gpttypes.bedrock = {
               _r.conversation.push({ role: "tool", tool_call_id: call.call_id || call.id,
                 content: isString(value) ? value : (isUnDef(value) ? "" : JSON.stringify(value)) })
             })
-            return _r.rawPrompt(_r.conversation, aModel, aTemperature, aJsonFlag, aTools)
+            return _continueWithStats(() => _r.rawPrompt(_r.conversation, aModel, aTemperature, aJsonFlag, aTools))
           }
           if (aJsonFlag) {
             responsesResult.response = responsesText
@@ -2190,7 +2199,7 @@ ow.ai.__gpttypes.bedrock = {
                   })
                 }
               }
-              var _res = _r.rawPrompt(_r.conversation, aModel, aTemperature, aJsonFlag, aTools)
+              var _res = _continueWithStats(() => _r.rawPrompt(_r.conversation, aModel, aTemperature, aJsonFlag, aTools))
               return _res
             }
 
@@ -2449,7 +2458,7 @@ ow.ai.__gpttypes.bedrock = {
                   }
 
                   // Now make the recursive call with all tool results
-                  var _res = _r.rawPrompt(_r.conversation, aModel, aTemperature, aJsonFlag, aTools)
+                  var _res = _continueWithStats(() => _r.rawPrompt(_r.conversation, aModel, aTemperature, aJsonFlag, aTools))
                   cv.push(_res)
                   return _res
                 }
@@ -2949,7 +2958,7 @@ ow.ai.__gpttypes.bedrock = {
             })
             if (toolResults.length > 0) {
               toolResults.forEach(function(result) { _r.conversation.push(result) })
-              return _r.rawPromptStream(_r.conversation, aModel, aTemperature, aJsonFlag, aTools, aOnDelta)
+              return _continueWithStats(() => _r.rawPromptStream(_r.conversation, aModel, aTemperature, aJsonFlag, aTools, aOnDelta))
             }
           }
 
@@ -3603,7 +3612,7 @@ ow.ai.__gpttypes.bedrock = {
               })
             }
 
-            return _r.rawPromptStream(_r.conversation, aModel, aTemperature, aJsonFlag, aTools, aOnDelta)
+            return _continueWithStats(() => _r.rawPromptStream(_r.conversation, aModel, aTemperature, aJsonFlag, aTools, aOnDelta))
           }
         }
 
@@ -3758,6 +3767,23 @@ ow.ai.__gpttypes.bedrock = {
         aModelId = _$(aModelId, "aModelId").isString().default(_model)
         if (aws.lastConnect() > 5 * 60000) aws.reconnect()
         return aws.BEDROCK_GetFoundationalModel(aOptions.region, aModelId)
+      },
+      getModelInfo: (aModelId) => _r.getModel(aModelId),
+      getModelLimits: (aModelId) => {
+        aModelId = _$(aModelId, "aModelId").isString().default(_model)
+        var foundation = aModelId.match(/(?:^|:foundation-model\/)([a-z0-9-]+\.[a-z0-9.:-]+)$/i)
+        if (!/^arn:/.test(aModelId) && !/^(?:global|us|eu|apac|au|us-gov)\./.test(aModelId) && foundation) {
+          return { catalogModelId: foundation[1] }
+        }
+        if (aModelId.indexOf(":foundation-model/") >= 0 && foundation) return { catalogModelId: foundation[1] }
+        if (aws.lastConnect() > 5 * 60000) aws.reconnect()
+        var path = "/inference-profiles/" + encodeURIComponent(aModelId)
+        var host = "bedrock." + aOptions.region + ".amazonaws.com"
+        var profile = aws.getURLEncoded("https://" + host + path, path, "", {}, "bedrock", host, aOptions.region)
+        if (!isMap(profile) || !isArray(profile.models) || profile.models.length === 0) return {}
+        var ids = profile.models.map(entry => isMap(entry) && isString(entry.modelArn) ?
+          entry.modelArn.split(":foundation-model/")[1] : __)
+        return isString(ids[0]) && ids.every(id => id === ids[0]) ? { catalogModelId: ids[0] } : {}
       },
       getModels: () => {
         if (aws.lastConnect() > 5 * 60000) aws.reconnect() // reconnect if more than 5 minutes since last connect
