@@ -2,4 +2,4 @@
 artifacts:
 - group: org.openjfx
   id: javafx-web
-  version: 27.0.1
+  version: 27.0.1.1

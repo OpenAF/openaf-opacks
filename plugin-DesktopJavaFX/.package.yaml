@@ -18,7 +18,7 @@ name: plugin-DesktopJavaFX
 main: ''
 mainJob: ''
 license: https://github.com/OpenAF/openaf-opacks/blob/master/LICENSE
-version: '20261102'
+version: '20261206'
 dependencies:
   openaf: '>=20261018'
 files:
@@ -39,16 +39,16 @@ files:
 - src/openaf/desktop/javafx/DesktopRuntime.java
 filesHash:
   .gitignore: 972bc7782ae396f3a4d9e0b815de984c58665cde
-  .maven.yaml: 3770cd98e630bea66631fc34bfc2b4c6ce108191
-  LICENSES.txt: f0afe097362125df70cad48894af7cce52634df4
-  README.md: c2e7753b5af9b2d77b60c9edb991508a36560d1d
+  .maven.yaml: 032a6a4edb7d4233a9ef7fecaf6ab29741602aaa
+  LICENSES.txt: 2b970846be41839d22eb5eb26777a783865f2c69
+  README.md: 9cfa4484929e18c07fbe0a3e2c53d1cfeef000b8
   compile.yaml: 71f3b85048a340f697eeff907e86643dd9547325
-  desktop-javafx.jar: 756cf9766169cd838f4b9301588218e027e1f320
-  desktop-javafx.js: 4171dcc595dea65736c4f2526c622d799de2ebfb
+  desktop-javafx.jar: 1a163ff57dd28c98b868b3b2eac438c6f6ed0412
+  desktop-javafx.js: 2f81767fa649c97352fb8461f0dd0127e9dd3d43
   desktop-provider.json: db22d91c5fef94cf8df7b889dc08df23767ee896
   examples/assets/index.html: 6d11105d0b130bb98f940f9e999ee31dd7b0351a
   examples/hello.js: 8936c84696a686e6d81c56b11afadbca5737d03a
   install.js: 4f1c9aac00cf1312361b421203069584c5577b4d
-  javafx-lock.json: 2ec01e553331198c86fa3a0cefba98d790b0f8bc
+  javafx-lock.json: cefb9407a100864d5668934c66d29e9c5f1d5b72
   src/openaf/desktop/javafx/DesktopBootstrap.java: 88a7082272f9ae86dab9634fdd46ad72aaa94e86
   src/openaf/desktop/javafx/DesktopRuntime.java: a73a84f6a513f42e3416102baa6b7744da9f46f6

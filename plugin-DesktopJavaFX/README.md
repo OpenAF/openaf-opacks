@@ -5,7 +5,7 @@ JVM: one owned helper uses the module path and exits on parent-pipe EOF. Ordinar
 OpenAF/headless installations have no JavaFX dependency or new startup flags.
 
 Requires an OpenAF build containing `ow.loadDesktop`, Java 21+ for OpenAF, and a
-JDK 25+ helper JVM. JavaFX is pinned to 27.0.1 (upgraded from 21.0.12).
+JDK 25+ helper JVM. JavaFX is pinned to 27.0.1.1 (upgraded from 27.0.1).
 JavaFX 27 requires JDK 25+ and supplies its own `jdk.jsobject` module.
 The adapter reports a clear error when the current JVM is incompatible;
 configure another helper without changing the application's API:

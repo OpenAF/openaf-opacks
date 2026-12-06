@@ -2,6 +2,10 @@
 exports.create = function(root) {
   var process, writer, pending = new java.util.concurrent.ConcurrentHashMap(), emit, session, timeout = 30000, stopping = false, cache, startupMs, ready = false;
   function error(code, text) { var e = new Error(text); e.code = code; return e; }
+  // The pinned JavaFX version comes from javafx-lock.json so upgrades only touch the lock file.
+  function engineVersion() {
+    try { return io.fileExists(root + "/javafx-lock.json") ? String(io.readFileJSON(root + "/javafx-lock.json").version) : null; } catch(e) { return null; }
+  }
   function platform() {
     var os = String(java.lang.System.getProperty("os.name")).toLowerCase(), arch = String(java.lang.System.getProperty("os.arch")).toLowerCase();
     var arm = arch == "aarch64" || arch == "arm64", x64 = arch == "amd64" || arch == "x86_64";
@@ -34,16 +38,18 @@ exports.create = function(root) {
     } finally { pending.remove(id); }
   }
   return {
-    describe: function() { return { id: "javafx", version: "20261102", spi: 1, engineVersion: "27.0.1", execution: "helper" }; },
+    describe: function() { return { id: "javafx", version: "20261206", spi: 1, engineVersion: engineVersion(), execution: "helper" }; },
     probe: function(options) {
       try {
         var c = config(options);
         if (!c.classifier) return { available: false, reason: "Unsupported OS/architecture" };
         if (String(java.lang.System.getProperty("java.awt.headless")) == "true") return { available: false, reason: "Headless JVM" };
         if (c.classifier.indexOf("linux") == 0 && java.lang.System.getenv("DISPLAY") == null && java.lang.System.getenv("WAYLAND_DISPLAY") == null) return { available: false, reason: "No display environment" };
-        if (!io.fileExists(root + "/desktop-javafx.jar") || !io.fileExists(root + "/lib/" + c.classifier + "/javafx-web-27.0.1-" + c.classifier + ".jar")) return { available: false, reason: "Run the provider install.js and compile.yaml first" };
+        var v = engineVersion();
+        if (!v || !io.fileExists(root + "/desktop-javafx.jar") || !io.fileExists(root + "/lib/" + c.classifier + "/javafx-web-" + v + "-" + c.classifier + ".jar")) return { available: false, reason: "Run the provider install.js and compile.yaml first" };
         var r = $sh([c.java, "--module-path", root + "/lib/" + c.classifier, "--add-modules", "javafx.web", "--list-modules"]).timeout(10000).get(0);
-        if (r.exitcode != 0 || !/^java\.base@(2[5-9]|[3-9][0-9]|[1-9][0-9]{2,})(?:[.\s+-]|$)/m.test(String(r.stdout)) || String(r.stdout).indexOf("javafx.web@27.0.1") < 0) return { available: false, reason: "JavaFX 27.0.1 needs JDK 25+ and its installed modules; set providerOptions.javafx.java or rerun install.js" };
+        var webModule = new RegExp("^javafx\\.web@" + v.replace(/\./g, "\\.") + "(?:\\s|$)", "m");
+        if (r.exitcode != 0 || !/^java\.base@(2[5-9]|[3-9][0-9]|[1-9][0-9]{2,})(?:[.\s+-]|$)/m.test(String(r.stdout)) || !webModule.test(String(r.stdout))) return { available: false, reason: "JavaFX " + v + " needs JDK 25+ and its installed modules; set providerOptions.javafx.java or rerun install.js" };
         return { available: true };
       } catch(e) { return { available: false, reason: String(e.message || e) }; }
     },

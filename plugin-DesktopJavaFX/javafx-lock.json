@@ -1,5 +1,5 @@
 {
-  "version": "27.0.1",
+  "version": "27.0.1.1",
   "modules": [
     "base",
     "graphics",
@@ -11,162 +11,162 @@
   "platforms": {
     "mac-aarch64": [
       {
-        "file": "javafx-base-27.0.1-mac-aarch64.jar",
-        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-base/27.0.1/javafx-base-27.0.1-mac-aarch64.jar",
-        "sha256": "625bb1c31b4f30413064b66b15b2b311d57461d71eb9edab651bd5bf68f91ea0"
+        "file": "javafx-base-27.0.1.1-mac-aarch64.jar",
+        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-base/27.0.1.1/javafx-base-27.0.1.1-mac-aarch64.jar",
+        "sha256": "db1954b79b9152df4562864489f9a901b9bdd7abb4d647ae13f66a45a2789537"
       },
       {
-        "file": "javafx-graphics-27.0.1-mac-aarch64.jar",
-        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-graphics/27.0.1/javafx-graphics-27.0.1-mac-aarch64.jar",
-        "sha256": "8faed7492269c5d0326b0bcb480fda2f1a008885da3deca7dea14ef094e3cf15"
+        "file": "javafx-graphics-27.0.1.1-mac-aarch64.jar",
+        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-graphics/27.0.1.1/javafx-graphics-27.0.1.1-mac-aarch64.jar",
+        "sha256": "a8bcd1f316a71359506764165f78f84210bf0e852d0612234fb335b452866c88"
       },
       {
-        "file": "javafx-controls-27.0.1-mac-aarch64.jar",
-        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-controls/27.0.1/javafx-controls-27.0.1-mac-aarch64.jar",
-        "sha256": "d82d23ea6cdc0d498ac3cc2e45f5609d6b469a60e8435b52594480534e55efcd"
+        "file": "javafx-controls-27.0.1.1-mac-aarch64.jar",
+        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-controls/27.0.1.1/javafx-controls-27.0.1.1-mac-aarch64.jar",
+        "sha256": "b0ffde4e9ae3b0eccc128e7d293b7cebbdd4f7dd41cd6f72197ba2d5968eac5c"
       },
       {
-        "file": "javafx-media-27.0.1-mac-aarch64.jar",
-        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-media/27.0.1/javafx-media-27.0.1-mac-aarch64.jar",
-        "sha256": "61f687dce4db011acb39c1ed3f86011c0a0d80936896ca7a8cabadd015138836"
+        "file": "javafx-media-27.0.1.1-mac-aarch64.jar",
+        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-media/27.0.1.1/javafx-media-27.0.1.1-mac-aarch64.jar",
+        "sha256": "0b1850b1f93efe934f1b126e91762825c80e1cb00d02c6dd073067db87c50843"
       },
       {
-        "file": "javafx-web-27.0.1-mac-aarch64.jar",
-        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-web/27.0.1/javafx-web-27.0.1-mac-aarch64.jar",
-        "sha256": "408f09b3a45bc7ad252d1ab8fded16c9a945f71b156966d367b86eead5560559"
+        "file": "javafx-web-27.0.1.1-mac-aarch64.jar",
+        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-web/27.0.1.1/javafx-web-27.0.1.1-mac-aarch64.jar",
+        "sha256": "060e95e87699276d50786b958005a5c516d78c81191a419ff708bc296b94eba9"
       },
       {
-        "file": "jdk-jsobject-27.0.1-mac-aarch64.jar",
-        "url": "https://repo.maven.apache.org/maven2/org/openjfx/jdk-jsobject/27.0.1/jdk-jsobject-27.0.1-mac-aarch64.jar",
-        "sha256": "e207ad66db199354dcdf5d00d31183e44bf1f8fff3e5a25ab6f9fa34427e8d57"
+        "file": "jdk-jsobject-27.0.1.1-mac-aarch64.jar",
+        "url": "https://repo.maven.apache.org/maven2/org/openjfx/jdk-jsobject/27.0.1.1/jdk-jsobject-27.0.1.1-mac-aarch64.jar",
+        "sha256": "7e0af7ab5e49ed36c6baa03cffdfc2f6426dbe3b5c444e8661fa5ea7993d7df9"
       }
     ],
     "mac": [
       {
-        "file": "javafx-base-27.0.1-mac.jar",
-        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-base/27.0.1/javafx-base-27.0.1-mac.jar",
-        "sha256": "ed7eb516d9751bbcf401c36285719dcf4490885d5b67ec5bbf786ed785302d47"
+        "file": "javafx-base-27.0.1.1-mac.jar",
+        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-base/27.0.1.1/javafx-base-27.0.1.1-mac.jar",
+        "sha256": "a239a308d71432f0a029cc9805547c5556e2e54a674a0809d780871afcc24575"
       },
       {
-        "file": "javafx-graphics-27.0.1-mac.jar",
-        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-graphics/27.0.1/javafx-graphics-27.0.1-mac.jar",
-        "sha256": "2bfa6dd8b0a1e94c2e1ae6549b13265c7bc86bf5b39c3732010c976c70b37a4a"
+        "file": "javafx-graphics-27.0.1.1-mac.jar",
+        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-graphics/27.0.1.1/javafx-graphics-27.0.1.1-mac.jar",
+        "sha256": "6f0e2c9ee6360cb3b62698d90872f3044e79052f1b748d3bf91f7cbe2517cd2c"
       },
       {
-        "file": "javafx-controls-27.0.1-mac.jar",
-        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-controls/27.0.1/javafx-controls-27.0.1-mac.jar",
-        "sha256": "c337acc3aa8a65ea58a72e43ffdffb75e4b27c84cada03c09a3f7554f201c168"
+        "file": "javafx-controls-27.0.1.1-mac.jar",
+        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-controls/27.0.1.1/javafx-controls-27.0.1.1-mac.jar",
+        "sha256": "79ab6e0abd369c760fd6c01fe87760e81cc8f90fa98c547ec23613fb786f61af"
       },
       {
-        "file": "javafx-media-27.0.1-mac.jar",
-        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-media/27.0.1/javafx-media-27.0.1-mac.jar",
-        "sha256": "cc31aef09ac188df7473d5b37e3a23325a3b6ca2d5752ef7ede79790de91e5a3"
+        "file": "javafx-media-27.0.1.1-mac.jar",
+        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-media/27.0.1.1/javafx-media-27.0.1.1-mac.jar",
+        "sha256": "1673a8667dbd4aba2bea849978d6d6370c073a4b6780d284ac2ac44544a35426"
       },
       {
-        "file": "javafx-web-27.0.1-mac.jar",
-        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-web/27.0.1/javafx-web-27.0.1-mac.jar",
-        "sha256": "8ee9f6aa09fdc59d26eb0822e68d5c92a7be4dae64eacd97ed2b5cda51f41530"
+        "file": "javafx-web-27.0.1.1-mac.jar",
+        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-web/27.0.1.1/javafx-web-27.0.1.1-mac.jar",
+        "sha256": "601bec2e2c161db27f8ad957a7b23a66024f952f73a87120cc847ea2f1cbca6c"
       },
       {
-        "file": "jdk-jsobject-27.0.1-mac.jar",
-        "url": "https://repo.maven.apache.org/maven2/org/openjfx/jdk-jsobject/27.0.1/jdk-jsobject-27.0.1-mac.jar",
-        "sha256": "b14d8cbcf632ede68525de725ff8c02d18230492092c60e579e333507dd45500"
+        "file": "jdk-jsobject-27.0.1.1-mac.jar",
+        "url": "https://repo.maven.apache.org/maven2/org/openjfx/jdk-jsobject/27.0.1.1/jdk-jsobject-27.0.1.1-mac.jar",
+        "sha256": "3dd60145e266eee0b20a123e7076f509917764761acb4dc42aede08713976386"
       }
     ],
     "linux": [
       {
-        "file": "javafx-base-27.0.1-linux.jar",
-        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-base/27.0.1/javafx-base-27.0.1-linux.jar",
-        "sha256": "75661785ddcb30b2e2b0a49b85fc404426563f7c3d2bbf8326b7e9744efb7c10"
+        "file": "javafx-base-27.0.1.1-linux.jar",
+        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-base/27.0.1.1/javafx-base-27.0.1.1-linux.jar",
+        "sha256": "1d2329de2447fed91e6273347c3a12d22ec69c3eaecb10c3cfd7bf1d27cece73"
       },
       {
-        "file": "javafx-graphics-27.0.1-linux.jar",
-        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-graphics/27.0.1/javafx-graphics-27.0.1-linux.jar",
-        "sha256": "6823427dd66154e383879cdca968c9b9982c5d5048ec686b1d9e9ffe8852e339"
+        "file": "javafx-graphics-27.0.1.1-linux.jar",
+        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-graphics/27.0.1.1/javafx-graphics-27.0.1.1-linux.jar",
+        "sha256": "84eb4123a893a5e2bc002e752530ae3ac7cb288641211f93661b33acd0b97d1b"
       },
       {
-        "file": "javafx-controls-27.0.1-linux.jar",
-        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-controls/27.0.1/javafx-controls-27.0.1-linux.jar",
-        "sha256": "2c90a41c1a68f568c7211d2bd0779e57ba3e8c4447bf2f88391d8c55a9dbca93"
+        "file": "javafx-controls-27.0.1.1-linux.jar",
+        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-controls/27.0.1.1/javafx-controls-27.0.1.1-linux.jar",
+        "sha256": "5946570fce8d923d93ed8f59b973fc1107425f45e9757ea8f4d9417940d08706"
       },
       {
-        "file": "javafx-media-27.0.1-linux.jar",
-        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-media/27.0.1/javafx-media-27.0.1-linux.jar",
-        "sha256": "f4cdc8a867d2e411bcbb2a496f9f128a9f9670a4bc12e81d8cb19b9fdac34fd2"
+        "file": "javafx-media-27.0.1.1-linux.jar",
+        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-media/27.0.1.1/javafx-media-27.0.1.1-linux.jar",
+        "sha256": "05b79d7f8217d4983a2f1472b5100ac46729a073b77483eab7bd227cc682582a"
       },
       {
-        "file": "javafx-web-27.0.1-linux.jar",
-        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-web/27.0.1/javafx-web-27.0.1-linux.jar",
-        "sha256": "4b5cf927e071bb157b3939fd65c7046040c3aebf90466b1cf198e78ef0ae0dd8"
+        "file": "javafx-web-27.0.1.1-linux.jar",
+        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-web/27.0.1.1/javafx-web-27.0.1.1-linux.jar",
+        "sha256": "24e2208cfc924ecc99bad1c8ee8b0b87ba2d007dd4628e0844f52ff043dda325"
       },
       {
-        "file": "jdk-jsobject-27.0.1-linux.jar",
-        "url": "https://repo.maven.apache.org/maven2/org/openjfx/jdk-jsobject/27.0.1/jdk-jsobject-27.0.1-linux.jar",
-        "sha256": "ac098f65c6f7d2f275a5697b6e42132b7039c8ebea180d2473b088754cf32f80"
+        "file": "jdk-jsobject-27.0.1.1-linux.jar",
+        "url": "https://repo.maven.apache.org/maven2/org/openjfx/jdk-jsobject/27.0.1.1/jdk-jsobject-27.0.1.1-linux.jar",
+        "sha256": "0a71499f7cf15e9d97534fc8fd6d34c3f4d635f2961ed1566a6a05e387d71859"
       }
     ],
     "linux-aarch64": [
       {
-        "file": "javafx-base-27.0.1-linux-aarch64.jar",
-        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-base/27.0.1/javafx-base-27.0.1-linux-aarch64.jar",
-        "sha256": "89c325ad86007216c4f07e7879105559fac5facb20e48853a8f97f65b3d02c0f"
+        "file": "javafx-base-27.0.1.1-linux-aarch64.jar",
+        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-base/27.0.1.1/javafx-base-27.0.1.1-linux-aarch64.jar",
+        "sha256": "eb7532f5fef2f60274d41b2ddf5a180a95f2e5a5276cf5c900a5281228097de2"
       },
       {
-        "file": "javafx-graphics-27.0.1-linux-aarch64.jar",
-        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-graphics/27.0.1/javafx-graphics-27.0.1-linux-aarch64.jar",
-        "sha256": "21b06697e7f9370b960f15a8b117e8acff7e439584dbc1e6ab463c60d1b8dcf4"
+        "file": "javafx-graphics-27.0.1.1-linux-aarch64.jar",
+        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-graphics/27.0.1.1/javafx-graphics-27.0.1.1-linux-aarch64.jar",
+        "sha256": "41e7db48cbb1095e489c8590c7ca78cec4454342edeb74b712fa9342e4810e1e"
       },
       {
-        "file": "javafx-controls-27.0.1-linux-aarch64.jar",
-        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-controls/27.0.1/javafx-controls-27.0.1-linux-aarch64.jar",
-        "sha256": "91d69781fa3d5c50e1c628a0e155b6f0409e3416fcdda887caa23f17cf8d8f80"
+        "file": "javafx-controls-27.0.1.1-linux-aarch64.jar",
+        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-controls/27.0.1.1/javafx-controls-27.0.1.1-linux-aarch64.jar",
+        "sha256": "51b02c10c7ebc76cd1eba27b299d6f43a5e133cdfe38b135739fdd7986a71ecf"
       },
       {
-        "file": "javafx-media-27.0.1-linux-aarch64.jar",
-        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-media/27.0.1/javafx-media-27.0.1-linux-aarch64.jar",
-        "sha256": "bdba8f95e08678c4e7241c6830641cc8781c06dd0678fc58a19048351f793b7a"
+        "file": "javafx-media-27.0.1.1-linux-aarch64.jar",
+        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-media/27.0.1.1/javafx-media-27.0.1.1-linux-aarch64.jar",
+        "sha256": "95dd1b847785461590f23b68759a6010f7fe4129f337bd2aa3d628725a08077a"
       },
       {
-        "file": "javafx-web-27.0.1-linux-aarch64.jar",
-        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-web/27.0.1/javafx-web-27.0.1-linux-aarch64.jar",
-        "sha256": "196fe73883b1b4fc724d130c18add6ab958166e57c8c570399021b37ad0b3121"
+        "file": "javafx-web-27.0.1.1-linux-aarch64.jar",
+        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-web/27.0.1.1/javafx-web-27.0.1.1-linux-aarch64.jar",
+        "sha256": "d69e4859c659e02f23708fa40b1140bb316031caa0b3a6c3fe92fc3ce8e49232"
       },
       {
-        "file": "jdk-jsobject-27.0.1-linux-aarch64.jar",
-        "url": "https://repo.maven.apache.org/maven2/org/openjfx/jdk-jsobject/27.0.1/jdk-jsobject-27.0.1-linux-aarch64.jar",
-        "sha256": "8c021d19470930daae05e16c15e14734f1f11076fc1605fba14b479ee2370bbe"
+        "file": "jdk-jsobject-27.0.1.1-linux-aarch64.jar",
+        "url": "https://repo.maven.apache.org/maven2/org/openjfx/jdk-jsobject/27.0.1.1/jdk-jsobject-27.0.1.1-linux-aarch64.jar",
+        "sha256": "15bc541796dbbe8c267a615b0a7805e54d422c09f51412ab0b62af9bf7fe0e10"
       }
     ],
     "win": [
       {
-        "file": "javafx-base-27.0.1-win.jar",
-        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-base/27.0.1/javafx-base-27.0.1-win.jar",
-        "sha256": "034310867e268fe6bcad663474a2cb5487cecc22814633bc4f4548f975695723"
+        "file": "javafx-base-27.0.1.1-win.jar",
+        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-base/27.0.1.1/javafx-base-27.0.1.1-win.jar",
+        "sha256": "e9575a31db46bc5abe24e9bba59e5db952c4bde3fd178ef2c2886fb412d0ea42"
       },
       {
-        "file": "javafx-graphics-27.0.1-win.jar",
-        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-graphics/27.0.1/javafx-graphics-27.0.1-win.jar",
-        "sha256": "b4fb15eb086bbf01a9c4edf56ce11926d43e35d13a4cbca6e1c80b3a64ddbdb7"
+        "file": "javafx-graphics-27.0.1.1-win.jar",
+        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-graphics/27.0.1.1/javafx-graphics-27.0.1.1-win.jar",
+        "sha256": "2374ed4488e8686b79e75ab36c0ff3685c2b3d52e18715838a7cd88113a064a0"
       },
       {
-        "file": "javafx-controls-27.0.1-win.jar",
-        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-controls/27.0.1/javafx-controls-27.0.1-win.jar",
-        "sha256": "a558813291466912f9f8c710ff25c9244dd8b86d91f352f2489de279a14974f8"
+        "file": "javafx-controls-27.0.1.1-win.jar",
+        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-controls/27.0.1.1/javafx-controls-27.0.1.1-win.jar",
+        "sha256": "1c22758486d660805f42f5e47e5fe85a7e70349a58c30163ad74cd59949f08bd"
       },
       {
-        "file": "javafx-media-27.0.1-win.jar",
-        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-media/27.0.1/javafx-media-27.0.1-win.jar",
-        "sha256": "eb6a18b9833cbe845aedea00b07f087798111e294c5690da1fdc43919dc5f9b5"
+        "file": "javafx-media-27.0.1.1-win.jar",
+        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-media/27.0.1.1/javafx-media-27.0.1.1-win.jar",
+        "sha256": "d6524e2edd988a38ed0926106f7512be394e5f4233f61621085a6059e72696b7"
       },
       {
-        "file": "javafx-web-27.0.1-win.jar",
-        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-web/27.0.1/javafx-web-27.0.1-win.jar",
-        "sha256": "42935cce5285ffee7f31893c5a36f57f9adad20269d8fa0e766210ae60ea0ba7"
+        "file": "javafx-web-27.0.1.1-win.jar",
+        "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-web/27.0.1.1/javafx-web-27.0.1.1-win.jar",
+        "sha256": "efcc03d9cd6d77553a377fcc9143836bcee44a00423ebf359bcacfa5764b6069"
       },
       {
-        "file": "jdk-jsobject-27.0.1-win.jar",
-        "url": "https://repo.maven.apache.org/maven2/org/openjfx/jdk-jsobject/27.0.1/jdk-jsobject-27.0.1-win.jar",
-        "sha256": "062161fb51cc8392a035bd46256f6cd018701960f6f7724d412d52cf80f4e764"
+        "file": "jdk-jsobject-27.0.1.1-win.jar",
+        "url": "https://repo.maven.apache.org/maven2/org/openjfx/jdk-jsobject/27.0.1.1/jdk-jsobject-27.0.1.1-win.jar",
+        "sha256": "59e4176bdcd20665d161b559efa1b7b2ce9f62588520f1145bb4029db60136f8"
       }
     ]
   }
