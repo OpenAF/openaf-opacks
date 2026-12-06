@@ -79,18 +79,6 @@ files:
 - src/openaf/plugins/grpc/Bridge.java
 - src/openaf/plugins/grpc/Conversion.java
 - src/openaf/plugins/grpc/Schema.java
-- target/classes/openaf/plugins/grpc/Bridge$1$1.class
-- target/classes/openaf/plugins/grpc/Bridge$1.class
-- target/classes/openaf/plugins/grpc/Bridge$2.class
-- target/classes/openaf/plugins/grpc/Bridge$3.class
-- target/classes/openaf/plugins/grpc/Bridge$4.class
-- target/classes/openaf/plugins/grpc/Bridge$Call.class
-- target/classes/openaf/plugins/grpc/Bridge$Handler.class
-- target/classes/openaf/plugins/grpc/Bridge$Pending.class
-- target/classes/openaf/plugins/grpc/Bridge$Stream.class
-- target/classes/openaf/plugins/grpc/Bridge.class
-- target/classes/openaf/plugins/grpc/Conversion.class
-- target/classes/openaf/plugins/grpc/Schema.class
 filesHash:
   .gitignore: 4bcdd0ef500e36de0e5037ff7d3d7413a58c111e
   .maven.yaml: f57d9f76cafec59dd6279702649c7c61bba32005
@@ -148,15 +136,3 @@ filesHash:
   src/openaf/plugins/grpc/Bridge.java: 1ae341c58b26a8c8677c9d4848164ae2cc46f5b9
   src/openaf/plugins/grpc/Conversion.java: ebb20458728f8c8d2010f605c4ed9a27e28c7aad
   src/openaf/plugins/grpc/Schema.java: d4bf3e75f6098b772aa96139b93d927428eb60ad
-  target/classes/openaf/plugins/grpc/Bridge$1$1.class: 0271efe6c2c1c8452d9820d5c8e098ee93f168b2
-  target/classes/openaf/plugins/grpc/Bridge$1.class: b8006bbb0c1b8b59ddeeea349dccfb9e2ef588b9
-  target/classes/openaf/plugins/grpc/Bridge$2.class: dfe545368ac38bbe24928168109ad3a731fa0b2e
-  target/classes/openaf/plugins/grpc/Bridge$3.class: 977d843f70749c5fca7f3c94fd1118f491cabc4e
-  target/classes/openaf/plugins/grpc/Bridge$4.class: 241ac63964b7a7416f70f15f1f532877a4d949fc
-  target/classes/openaf/plugins/grpc/Bridge$Call.class: 7fc0c342044eaa12d9ff88dbfb0324ef99a46a93
-  target/classes/openaf/plugins/grpc/Bridge$Handler.class: 9576443d765b1ace43cdacf28f0d286469f2f042
-  target/classes/openaf/plugins/grpc/Bridge$Pending.class: 9423b07d31b814d9ff2f824f18cac842ce3a32c5
-  target/classes/openaf/plugins/grpc/Bridge$Stream.class: 904570433a563b00343f7645b37e8a010b94855c
-  target/classes/openaf/plugins/grpc/Bridge.class: aaa7a8ee8cbb0902ed4121d9444c2e66d9d14285
-  target/classes/openaf/plugins/grpc/Conversion.class: dbd7d1ab80c5b871a33e32ae7cf6cfb03beb89a7
-  target/classes/openaf/plugins/grpc/Schema.class: 2ca068dea58fc5ef7679d349c9f6f8cfa184c662
