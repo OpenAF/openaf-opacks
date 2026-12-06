@@ -10,19 +10,61 @@ artifacts:
   version: 5.2.3
 - group: io.netty
   id: netty-codec-http2
-  version: 4.2.19.Final
+  version: 4.2.21.Final
 - group: io.netty
   id: netty-common
-  version: 4.2.19.Final
+  version: 4.2.21.Final
 - group: io.netty
   id: netty-codec-dns
-  version: 4.2.19.Final
+  version: 4.2.21.Final
 - group: io.netty
   id: netty-codec-socks
-  version: 4.2.19.Final
+  version: 4.2.21.Final
 - group: io.netty
   id: netty-handler-proxy
-  version: 4.2.19.Final
+  version: 4.2.21.Final
 - group: io.netty
   id: netty-resolver-dns
-  version: 4.2.19.Final
+  version: 4.2.21.Final
+- group: io.netty
+  id: netty-buffer
+  version: 4.2.21.Final
+- group: io.netty
+  id: netty-codec-base
+  version: 4.2.21.Final
+- group: io.netty
+  id: netty-codec-classes-quic
+  version: 4.2.21.Final
+- group: io.netty
+  id: netty-codec-compression
+  version: 4.2.21.Final
+- group: io.netty
+  id: netty-codec-http
+  version: 4.2.21.Final
+- group: io.netty
+  id: netty-codec-http3
+  version: 4.2.21.Final
+- group: io.netty
+  id: netty-handler
+  version: 4.2.21.Final
+- group: io.netty
+  id: netty-resolver
+  version: 4.2.21.Final
+- group: io.netty
+  id: netty-transport
+  version: 4.2.21.Final
+- group: io.netty
+  id: netty-transport-native-unix-common
+  version: 4.2.21.Final
+- group: tools.jackson.core
+  id: jackson-core
+  version: 3.2.4
+- group: tools.jackson.core
+  id: jackson-databind
+  version: 3.2.4
+- group: tools.jackson.dataformat
+  id: jackson-dataformat-yaml
+  version: 3.2.4
+- group: org.snakeyaml
+  id: snakeyaml-engine
+  version: 3.1.1
