@@ -25,31 +25,32 @@ files:
 - .maven.yaml
 - .package.yaml
 - README.md
-- animal-sniffer-annotations-1.29.jar
+- animal-sniffer-annotations-1.27.jar
 - annotations-4.1.1.4.jar
-- api-common-2.73.0.jar
-- auto-value-annotations-1.11.1.jar
-- checker-qual-4.4.0.jar
-- common-0.15.0.jar
-- conscrypt-openjdk-uber-2.9.0.jar
-- detector-resources-support-0.36.0.jar
-- error_prone_annotations-2.52.0.jar
-- exporter-metrics-0.37.0.jar
+- api-common-2.74.0.jar
+- auto-value-annotations-1.11.0.jar
+- checker-qual-3.49.0.jar
+- common-0.13.1.jar
+- commons-codec-1.18.0.jar
+- conscrypt-openjdk-uber-2.8.0.jar
+- detector-resources-support-0.31.0.jar
+- error_prone_annotations-2.50.0.jar
+- exporter-metrics-0.33.0.jar
 - failureaccess-1.0.3.jar
-- gapic-google-cloud-storage-v2-2.78.0.jar
-- gax-2.90.0.jar
-- gax-grpc-2.90.0.jar
-- gax-httpjson-2.90.0.jar
+- gapic-google-cloud-storage-v2-2.79.0.jar
+- gax-2.91.0.jar
+- gax-grpc-2.91.0.jar
+- gax-httpjson-2.91.0.jar
 - gcs.js
 - google-api-client-2.9.2.jar
-- google-api-services-storage-v1-rev20261009-2.9.2.jar
-- google-auth-library-credentials-1.57.0.jar
-- google-auth-library-oauth2-http-1.57.0.jar
-- google-cloud-core-2.80.0.jar
-- google-cloud-core-grpc-2.80.0.jar
-- google-cloud-core-http-2.80.0.jar
-- google-cloud-monitoring-3.103.0.jar
-- google-cloud-storage-2.78.0.jar
+- google-api-services-storage-v1-rev20260524-2.0.0.jar
+- google-auth-library-credentials-1.58.0.jar
+- google-auth-library-oauth2-http-1.58.0.jar
+- google-cloud-core-2.81.0.jar
+- google-cloud-core-grpc-2.81.0.jar
+- google-cloud-core-http-2.81.0.jar
+- google-cloud-monitoring-3.52.0.jar
+- google-cloud-storage-2.79.0.jar
 - google-http-client-2.2.0.jar
 - google-http-client-apache-v2-2.2.0.jar
 - google-http-client-appengine-2.2.0.jar
@@ -61,7 +62,7 @@ files:
 - grpc-auth-1.85.1.jar
 - grpc-context-1.85.1.jar
 - grpc-core-1.85.1.jar
-- grpc-google-cloud-storage-v2-2.78.0.jar
+- grpc-google-cloud-storage-v2-2.79.0.jar
 - grpc-googleapis-1.85.1.jar
 - grpc-grpclb-1.85.1.jar
 - grpc-inprocess-1.85.1.jar
@@ -74,76 +75,77 @@ files:
 - grpc-stub-1.85.1.jar
 - grpc-util-1.85.1.jar
 - grpc-xds-1.85.1.jar
-- guava-33.8.0-jre.jar
+- gson-2.14.0.jar
+- guava-33.7.2-jre.jar
 - httpclient-4.5.14.jar
 - httpcore-4.4.16.jar
 - j2objc-annotations-3.1.jar
-- jackson-annotations-3.0-rc5.jar
+- jackson-annotations-2.22.jar
+- jackson-core-2.22.4.jar
+- jackson-databind-2.22.4.jar
 - jackson-dataformat-xml-2.22.4.jar
 - jackson-datatype-jsr310-2.22.4.jar
-- javax.annotation-api-1.3.2.jar
 - jspecify-1.0.1.jar
 - jsr305-3.0.2.jar
 - listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar
 - opencensus-api-0.31.1.jar
 - opencensus-contrib-http-util-0.31.1.jar
-- opentelemetry-api-1.68.0.jar
-- opentelemetry-common-1.68.0.jar
-- opentelemetry-context-1.68.0.jar
-- opentelemetry-gcp-resources-1.62.1-alpha.jar
-- opentelemetry-sdk-1.68.0.jar
-- opentelemetry-sdk-common-1.68.0.jar
-- opentelemetry-sdk-extension-autoconfigure-spi-1.68.0.jar
-- opentelemetry-sdk-logs-1.68.0.jar
-- opentelemetry-sdk-metrics-1.68.0.jar
-- opentelemetry-sdk-trace-1.68.0.jar
-- opentelemetry-semconv-1.45.0.jar
-- opentelemetry-semconv-incubating-1.41.0-alpha.jar
+- opentelemetry-api-1.67.0.jar
+- opentelemetry-common-1.67.0.jar
+- opentelemetry-context-1.67.0.jar
+- opentelemetry-gcp-resources-1.37.0-alpha.jar
+- opentelemetry-sdk-1.67.0.jar
+- opentelemetry-sdk-common-1.67.0.jar
+- opentelemetry-sdk-extension-autoconfigure-spi-1.67.0.jar
+- opentelemetry-sdk-logs-1.67.0.jar
+- opentelemetry-sdk-metrics-1.67.0.jar
+- opentelemetry-sdk-trace-1.67.0.jar
+- opentelemetry-semconv-1.29.0-alpha.jar
 - perfmark-api-0.27.0.jar
-- proto-google-cloud-monitoring-v3-3.103.0.jar
-- proto-google-cloud-storage-v2-2.78.0.jar
-- proto-google-common-protos-2.81.0.jar
-- proto-google-iam-v1-1.76.0.jar
-- protobuf-0.15.0.jar
-- protobuf-java-4.37.0-RC1.jar
-- protobuf-java-util-4.37.0-RC1.jar
-- protobuf-javalite-3.25.9.jar
+- proto-google-cloud-monitoring-v3-3.52.0.jar
+- proto-google-cloud-storage-v2-2.79.0.jar
+- proto-google-common-protos-2.82.0.jar
+- proto-google-iam-v1-1.77.0.jar
+- protobuf-0.13.1.jar
+- protobuf-java-4.33.6.jar
+- protobuf-java-util-4.33.6.jar
 - re2j-1.8.jar
-- runtime-0.15.0.jar
-- shared-resourcemapping-0.37.0.jar
-- slf4j-api-2.1.0-alpha1.jar
-- stax2-api-4.3.2.jar
-- threeten-extra-1.11.0.jar
-- threetenbp-1.7.5.jar
-- woodstox-core-7.3.0.jar
+- runtime-0.13.1.jar
+- shared-resourcemapping-0.33.0.jar
+- slf4j-api-2.0.16.jar
+- stax2-api-4.3.0.jar
+- threeten-extra-1.8.0.jar
+- threetenbp-1.7.0.jar
+- woodstox-core-7.2.0.jar
 filesHash:
-  .maven.yaml: aa09a87e613a4ffa59f3f587d19b72eada2748fe
+  .maven.yaml: 81bc8b3e8ce6cd1208981c137f775e17eac366bf
   README.md: b5d08d3aeb2774f208819630b518aa31cb485e95
-  animal-sniffer-annotations-1.29.jar: b8b93397897357a6001a11c612a12357355f455b
+  animal-sniffer-annotations-1.27.jar: c8dc3113676f4d40d4cec38366d4e02ebb8c70cb
   annotations-4.1.1.4.jar: a1678ba907bf92691d879fef34e1a187038f9259
-  api-common-2.73.0.jar: 94dcf5a8c86e928a96705a8a13cb868f3f6888bb
-  auto-value-annotations-1.11.1.jar: 3493561c5809b92f9e5f54f48ecfe9682ba6cbbe
-  checker-qual-4.4.0.jar: cc72dde43ea927387328b9b581e053bf0c400c93
-  common-0.15.0.jar: ea91d274e71dd219371d249dae4b4c82b1816ef4
-  conscrypt-openjdk-uber-2.9.0.jar: 8cbb65dbd9ef54c3ead29f733c53e7842e23fd17
-  detector-resources-support-0.36.0.jar: 7100cbb0f6a7502e2bcdbefd3be24a836617ab61
-  error_prone_annotations-2.52.0.jar: 83177bbb5db5bfe120666ae93fdaf44625ad7a7d
-  exporter-metrics-0.37.0.jar: 718867c842e913feb8ccae0237a54b03f4edaecb
+  api-common-2.74.0.jar: 3a4f27f142835f2cb19c488f074fc89dc7a7956e
+  auto-value-annotations-1.11.0.jar: f0d047931d07cfbc6fa4079854f181ff62891d6f
+  checker-qual-3.49.0.jar: 54be36cb42c9b991c109e467e2bfa82af4cda44e
+  common-0.13.1.jar: d5871b3fd00b755246bb1d4e1b0ce36109d2cd19
+  commons-codec-1.18.0.jar: ee45d1cf6ec2cc2b809ff04b4dc7aec858e0df8f
+  conscrypt-openjdk-uber-2.8.0.jar: 69c08720637bd82fa7c9c3bae7f3ab862b383555
+  detector-resources-support-0.31.0.jar: 4e8e5e2346b44492ae69920e6d7cb192797d93b7
+  error_prone_annotations-2.50.0.jar: 74ba43e49ab1184d41634af2ef0047e82c4064b0
+  exporter-metrics-0.33.0.jar: 6f0cd9f1481cf92e566478140aa4d26e159b5ad8
   failureaccess-1.0.3.jar: aeaffd00d57023a2c947393ed251f0354f0985fc
-  gapic-google-cloud-storage-v2-2.78.0.jar: b0884f7eec4f2432830e8da2518b77aec312509a
-  gax-2.90.0.jar: de2b996329504d8df5e5674baf23c8ca5322f21f
-  gax-grpc-2.90.0.jar: 885f6905e427304ee9cd20daafe34c8d2641a26e
-  gax-httpjson-2.90.0.jar: e4d5ff19d232eb639c0f4282beb5da33f2f46ca3
+  gapic-google-cloud-storage-v2-2.79.0.jar: d7380914127e4b9f1c1a4ff3e642b02f8a265197
+  gax-2.91.0.jar: 88cd2b29cd321d1fe5c7a010ae96297721068490
+  gax-grpc-2.91.0.jar: 716bc27e624bc816a0191b68e586d012af77049b
+  gax-httpjson-2.91.0.jar: f76aaf09e4b0e50af9c237c22f0cc00e2ede3dba
   gcs.js: 2030ad4ad3aba9ae264ff792244d6cd22890be59
   google-api-client-2.9.2.jar: 5725d44dda21852e9617e62351fa620e9a75fa07
-  google-api-services-storage-v1-rev20261009-2.9.2.jar: a754aa43bc037542d0719e6e605d69ece1fa88ba
-  google-auth-library-credentials-1.57.0.jar: 6ac6a19de85a43cbc98f3214859b6bd3cf1e515a
-  google-auth-library-oauth2-http-1.57.0.jar: 4718cf4e6f5711a8f2197762ddad1fe67126d4a1
-  google-cloud-core-2.80.0.jar: 558ec970f225276891493d5be15fb108ec87dfa7
-  google-cloud-core-grpc-2.80.0.jar: 4d14fd57e9c1ab0f796d17b08122229bec6fc9ba
-  google-cloud-core-http-2.80.0.jar: 0d049bb2fb2d3a8e902438c3f9c112c16f33943b
-  google-cloud-monitoring-3.103.0.jar: fa1ff55fa633b1aa2022cffe0ce7714482b39e1d
-  google-cloud-storage-2.78.0.jar: 47a1cfbcf9f02f48b15ea493f099a636d0a0ee6f
+  google-api-services-storage-v1-rev20260524-2.0.0.jar: 418e5e14864a415bd83e0011f5a7474a6fd071f5
+  google-auth-library-credentials-1.58.0.jar: b6bfb0fb32e07cd2255470ced4f5d1e27f441460
+  google-auth-library-oauth2-http-1.58.0.jar: 019f96c1017128157d85c016011d8e4dd89db51a
+  google-cloud-core-2.81.0.jar: 786b436646460734e5bea1637e835ccbcd7a7619
+  google-cloud-core-grpc-2.81.0.jar: 2ac0b90882f877d332c29d34ed21986b78c316da
+  google-cloud-core-http-2.81.0.jar: 4c8b5e08386c7ebc7ec740f94dadc152881c1683
+  google-cloud-monitoring-3.52.0.jar: 86d0cdb998c0313ce70ef3c38636d87c56fc4396
+  google-cloud-storage-2.79.0.jar: 455c878fdfc94bbc1efa5aedecce02187f0ab009
   google-http-client-2.2.0.jar: 8321c1af1e7c5ce9ffb243b9bbe90c56fa60de9d
   google-http-client-apache-v2-2.2.0.jar: 77a2632d2053aea40e639f38aa70bdafd49b81d5
   google-http-client-appengine-2.2.0.jar: 93e51f9afddd8b40fc6e25ca42caa1bc9c5d8f9f
@@ -155,7 +157,7 @@ filesHash:
   grpc-auth-1.85.1.jar: 84b36037ab1894c8fb11ca64808f94b7d9da17b9
   grpc-context-1.85.1.jar: e96db32f1ae261d8c6723635ede1f381f3e9f311
   grpc-core-1.85.1.jar: f0920cb1aa4083e71c0c597ec09bffa57a2f927e
-  grpc-google-cloud-storage-v2-2.78.0.jar: 695ed469cbeb3420901adb4b56e8d84a833d70ee
+  grpc-google-cloud-storage-v2-2.79.0.jar: 1bce16e00ccfad839e47d53d4070ef328058096a
   grpc-googleapis-1.85.1.jar: 1617fa70c71df2aba77aac1203c06e0a04d8bba9
   grpc-grpclb-1.85.1.jar: 7e6697e1fff040306e1f4c53db9f4b861faa9b6b
   grpc-inprocess-1.85.1.jar: 75bd5de99fc35ff5eddc491464786956ef5ce64d
@@ -168,45 +170,45 @@ filesHash:
   grpc-stub-1.85.1.jar: 88d9eda111aa813a3e4563c90eab4f77fed0edeb
   grpc-util-1.85.1.jar: 2ee0224641f3e563aefe2495c980c9940f42ab8f
   grpc-xds-1.85.1.jar: 9d029959e9ccf50cee979cbb3089ef0813af8af8
-  guava-33.8.0-jre.jar: bb3b79346325315062192205fa6636dd5873151f
+  gson-2.14.0.jar: efc0e34ede4e3204eaefb84a00e55e8c86634382
+  guava-33.7.2-jre.jar: e70def5b06cfb109ea050de99870e79c8ce80dbc
   httpclient-4.5.14.jar: 1194890e6f56ec29177673f2f12d0b8e627dec98
   httpcore-4.4.16.jar: 51cf043c87253c9f58b539c9f7e44c8894223850
   j2objc-annotations-3.1.jar: a892ca9507839bbdb900d64310ac98256cab992f
-  jackson-annotations-3.0-rc5.jar: dc49f719f3e5b7acbe0cfcab6cafcd4203ccf48e
+  jackson-annotations-2.22.jar: 15c67f9498d6934cff9510fc70c5a12e52290457
+  jackson-core-2.22.4.jar: d753ae59bae7dcb183f856da541c5b27272088ce
+  jackson-databind-2.22.4.jar: 1ff5a55d62432f57e8044394976e598af0c5b3b8
   jackson-dataformat-xml-2.22.4.jar: c5157395c6242c2e264e58499472fef0c62ce7bf
   jackson-datatype-jsr310-2.22.4.jar: 28d6410e4fc5285752da6981fffa7fed845c0b43
-  javax.annotation-api-1.3.2.jar: 934c04d3cfef185a8008e7bf34331b79730a9d43
   jspecify-1.0.1.jar: 3d60fd98eb8ade73004f4195c37b6317e02cf3d7
   jsr305-3.0.2.jar: 25ea2e8b0c338a877313bd4672d3fe056ea78f0d
   listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar: b421526c5f297295adef1c886e5246c39d4ac629
   opencensus-api-0.31.1.jar: 66a60c7201c2b8b20ce495f0295b32bb0ccbbc57
   opencensus-contrib-http-util-0.31.1.jar: 3c13fc5715231fadb16a9b74a44d9d59c460cfa8
-  opentelemetry-api-1.68.0.jar: 04630cfcddffdb3c1521320005da4d089a170747
-  opentelemetry-common-1.68.0.jar: 9d7b1f57f5a590f8eb412606c8bddf084ccae79d
-  opentelemetry-context-1.68.0.jar: 108c5053b685890ea3a672d704f24e248f948b21
-  opentelemetry-gcp-resources-1.62.1-alpha.jar: e265ff505707594496e92cb871a29d7609ec13a9
-  opentelemetry-sdk-1.68.0.jar: 5ee154be7d636d9981e8bbf75d1520a0cabdaca0
-  opentelemetry-sdk-common-1.68.0.jar: 0cc2819f4b7a0a2fc5304a6e66228e65731e5473
-  opentelemetry-sdk-extension-autoconfigure-spi-1.68.0.jar: f0cefe227dbddee615afa74cec3b450ff06ed5b4
-  opentelemetry-sdk-logs-1.68.0.jar: 91fa0fba8b1be114086bf67efbb19fcdc261a775
-  opentelemetry-sdk-metrics-1.68.0.jar: ac64546abe37d7b20e4f00f6c1ed3121a287678d
-  opentelemetry-sdk-trace-1.68.0.jar: 89a08368cb6712db9db00cf9189c969461922a18
-  opentelemetry-semconv-1.45.0.jar: 9be3aded30487dee64513dca792f79b5e787c1b7
-  opentelemetry-semconv-incubating-1.41.0-alpha.jar: 343702ee2a7f316becfa0b505957256e6db15679
+  opentelemetry-api-1.67.0.jar: 069f15f38424287af33eda1ed782b440029710a0
+  opentelemetry-common-1.67.0.jar: 3f6ecafdf85070807d9111b5027557eefdedfebf
+  opentelemetry-context-1.67.0.jar: 1c669bff2a92842a625ce2e2e200d2f2277cc7e2
+  opentelemetry-gcp-resources-1.37.0-alpha.jar: e2e4f1932bdc40aa9f38d746652712152e3f3fa1
+  opentelemetry-sdk-1.67.0.jar: 89543f9c3bb485528bd89f8849c7ff41d94c90e4
+  opentelemetry-sdk-common-1.67.0.jar: 1698ded941dc41e3b26db47377f40ae528469a52
+  opentelemetry-sdk-extension-autoconfigure-spi-1.67.0.jar: 44a9864f68a23e68ac8282ead3be621ba94bb6f4
+  opentelemetry-sdk-logs-1.67.0.jar: a2c93744e7a7c48d7cb919e8993d365cb312d597
+  opentelemetry-sdk-metrics-1.67.0.jar: dcc20dfc0a976b93e58d7eff8a17c1278d83fb31
+  opentelemetry-sdk-trace-1.67.0.jar: 5c10c9d7c99e0cb2b2049522adf31c86a2d3446a
+  opentelemetry-semconv-1.29.0-alpha.jar: 613d7f7743eb2b974680ad1af1685802e6a7cb58
   perfmark-api-0.27.0.jar: f86f575a41b091786a4b027cd9c0c1d2e3fc1c01
-  proto-google-cloud-monitoring-v3-3.103.0.jar: 06efe5a5198fca681858907edf6ea8dbbe883466
-  proto-google-cloud-storage-v2-2.78.0.jar: 6e28acb7432c1e992fa1dc23ff8f1233fa2887ae
-  proto-google-common-protos-2.81.0.jar: f37a314a7aa35064cb2d0f8b8290f2520b413e34
-  proto-google-iam-v1-1.76.0.jar: ef7dba5d52a4b567511c4ee1d2e440905c69b9b7
-  protobuf-0.15.0.jar: ee60960672c8e53c69b57bd06246509d8dfe87da
-  protobuf-java-4.37.0-RC1.jar: 86754cfa52e6b8b1fedf0bf4fbd2bd7e70831761
-  protobuf-java-util-4.37.0-RC1.jar: 8b085f3a1d6967549609dfd4cf121d716ed2cb4b
-  protobuf-javalite-3.25.9.jar: bc590187075156411a4260664be3ed12e68ce3e5
+  proto-google-cloud-monitoring-v3-3.52.0.jar: f2edbef9dbe715c4451d90698bd4e7a3edc4d58e
+  proto-google-cloud-storage-v2-2.79.0.jar: a415c7119a26157e48f64816fdbf0918f058a3fa
+  proto-google-common-protos-2.82.0.jar: dd74fdb4b3fb27cb4d0d916f299f10132182c274
+  proto-google-iam-v1-1.77.0.jar: 53d97d63a991e7ce92e8994ebe6cf696c015045f
+  protobuf-0.13.1.jar: 02b2080dba5dcf5016d1eecbe76723f80ca64ffc
+  protobuf-java-4.33.6.jar: 50aca45558a75c421a381c801936d34dbaf8f96b
+  protobuf-java-util-4.33.6.jar: c5f52781da480ad6bedeaed63373dbb8449df123
   re2j-1.8.jar: 12c25e923e9e4fb1575a7640a2698745c6f19a94
-  runtime-0.15.0.jar: b51d83ed4162c0ba7f8dc1f23e7a9a1bd71e2481
-  shared-resourcemapping-0.37.0.jar: 218020bd61b13cc18b52a6113ed5e9becd1e45e6
-  slf4j-api-2.1.0-alpha1.jar: 4e2525fc4327cc553c52e3937427c7cf2114735f
-  stax2-api-4.3.2.jar: 8a01240c71fb000d6ecf1cb191d4cee915f71ea1
-  threeten-extra-1.11.0.jar: c629229b7a3f075c4a21967179bd1704e43d3c65
-  threetenbp-1.7.5.jar: 8abe59f42bb57139d0e2690c154fe1e14e199879
-  woodstox-core-7.3.0.jar: 350970ea0a235e613f6c109d4dbc4415acb100f5
+  runtime-0.13.1.jar: c5aaa1b0e33f04693a942ab4560794ed2a3ccedd
+  shared-resourcemapping-0.33.0.jar: 9c4f5ed770ccf34c3e78adadd979227fb9105de3
+  slf4j-api-2.0.16.jar: 0172931663a09a1fa515567af5fbef00897d3c04
+  stax2-api-4.3.0.jar: 59251773c44122e8d1366f68884e29dd784e141b
+  threeten-extra-1.8.0.jar: d3b1ac7e361b642132e529f562622aac7dfea752
+  threetenbp-1.7.0.jar: 8703e893440e550295aa358281db468625bc9a05
+  woodstox-core-7.2.0.jar: ec9c97f566f812e249a7aba6c76815369ac00864
