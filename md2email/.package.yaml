@@ -21,7 +21,7 @@ name: md2email
 main: ''
 mainJob: ''
 license: https://github.com/OpenAF/openaf-opacks/blob/master/LICENSE
-version: '20261022'
+version: '20261206'
 dependencies:
   openaf: '>=20221216'
 files:
@@ -31,14 +31,14 @@ files:
 - .precompile
 - README.md
 - autolink-0.12.0.jar
-- commonmark-0.31.0.jar
-- commonmark-ext-autolink-0.31.0.jar
-- commonmark-ext-gfm-strikethrough-0.31.0.jar
-- commonmark-ext-gfm-tables-0.31.0.jar
-- commonmark-ext-heading-anchor-0.31.0.jar
-- commonmark-ext-ins-0.31.0.jar
-- commonmark-ext-task-list-items-0.31.0.jar
-- commonmark-ext-yaml-front-matter-0.31.0.jar
+- commonmark-0.33.0.jar
+- commonmark-ext-autolink-0.33.0.jar
+- commonmark-ext-gfm-strikethrough-0.33.0.jar
+- commonmark-ext-gfm-tables-0.33.0.jar
+- commonmark-ext-heading-anchor-0.33.0.jar
+- commonmark-ext-ins-0.33.0.jar
+- commonmark-ext-task-list-items-0.33.0.jar
+- commonmark-ext-yaml-front-matter-0.33.0.jar
 - jsvg-2.2.0.jar
 - md2email-svg-0.png
 - md2email.js
@@ -49,14 +49,14 @@ filesHash:
   .precompile: 99168379722f565f536a2d273f3d46b7e7971f07
   README.md: 5f08bcc08c1bee228c59ebc20e345a8d8637002c
   autolink-0.12.0.jar: 917f405aadfe8e315740ffc367b4675a5ff6f2a0
-  commonmark-0.31.0.jar: cfbbd6942749ed63e6595dad27818f10f989018c
-  commonmark-ext-autolink-0.31.0.jar: 841d7f2169e0af0bde53ead0ac78201004447cf6
-  commonmark-ext-gfm-strikethrough-0.31.0.jar: a3053f4bb5207f3e6876db0a5a3cb75a82784eab
-  commonmark-ext-gfm-tables-0.31.0.jar: 5120fa43776ca66dadf8193237d9a6bbfd9b9fc7
-  commonmark-ext-heading-anchor-0.31.0.jar: 1e6a536013d054898f2913ad367618d3ee329fe7
-  commonmark-ext-ins-0.31.0.jar: a22c8beb45a9013c6859e5be51b29d9ee9934084
-  commonmark-ext-task-list-items-0.31.0.jar: fce97331e69bde90a973ddcf3f0d131fa9878cf4
-  commonmark-ext-yaml-front-matter-0.31.0.jar: 975a63990197bffa82e5df2b99c47b6b8eb5d8bf
+  commonmark-0.33.0.jar: b9c6dff39b5c048037ddfd1510e9ce37ee119d1e
+  commonmark-ext-autolink-0.33.0.jar: b064a97dc07b9cfaa0cbb68fb0213cce11f41aa1
+  commonmark-ext-gfm-strikethrough-0.33.0.jar: e301252a6e4df1f880f4429414cac49c1ae685ac
+  commonmark-ext-gfm-tables-0.33.0.jar: c3171b9eaac2888a4ccdd5098d9c5dd3ff77ad90
+  commonmark-ext-heading-anchor-0.33.0.jar: 6cd510582f4f3666498a1c1947bbb02c6296e16e
+  commonmark-ext-ins-0.33.0.jar: 303699338a1f65241ece4fc377c3b25529c7694b
+  commonmark-ext-task-list-items-0.33.0.jar: f895334f9b76f614cfb347d35f037e15596034b9
+  commonmark-ext-yaml-front-matter-0.33.0.jar: 2ad455d87afe7fc5b14a8535301daaf095b943bb
   jsvg-2.2.0.jar: ccf2f88dfa794e5ec5aa14d6af81f739b7e1e9bd
   md2email-svg-0.png: 29b5908ecde559dc672cc696a082ef0d4f0c1f08
   md2email.js: cb70d67c09ce1e0faa3f8a71722e5db3ef1ffa9f
