@@ -26,3 +26,24 @@ node --test .github/scripts/tests/packageUpdates.test.cjs
 
 No oPack payload is modified by this workflow fix, so it needs no package
 regeneration or date-based package version bump.
+
+## JDBC rebuild safety
+
+`jdbcUpdates.js` validates the driver list, invokes one explicit `db` per
+process, and builds into a temporary directory on the same filesystem as the
+checkout. Only previous manifests are copied into staging for the generator's
+version comparison. The updater checks each generated manifest against the
+files and checksums, requires a wrapper and driver JARs, and will not
+automatically reduce a pack's JAR count. Intentional dependency removal should
+be reviewed separately.
+
+Only after all listed drivers validate does the updater replace the tracked
+directories. Packs absent from the list are left intact. If promotion fails,
+the updater restores the directories it already replaced before reporting
+failure. Failed builds or a deletion-only result block the check-in step.
+
+Run the JDBC tests without downloading drivers or contacting GitHub:
+
+```sh
+node --test .github/scripts/tests/jdbcUpdates.test.cjs .github/scripts/tests/packageUpdates.test.cjs
+```

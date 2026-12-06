@@ -1,0 +1,21 @@
+name: JDBC updater tests
+
+on:
+  pull_request:
+    paths:
+      - .github/scripts/jdbcUpdates.js
+      - .github/scripts/packageUpdates.js
+      - .github/scripts/tests/jdbcUpdates.test.cjs
+      - .github/scripts/tests/packageUpdates.test.cjs
+      - .github/workflows/jdbcUpdaterTest.yml
+      - .github/workflows/updatePacks.yml
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: node --test .github/scripts/tests/jdbcUpdates.test.cjs .github/scripts/tests/packageUpdates.test.cjs

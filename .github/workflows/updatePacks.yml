@@ -260,6 +260,7 @@ jobs:
 
   update-jdbc:
     runs-on    : ubuntu-latest
+    timeout-minutes: 45
     permissions:
       contents: write
       pull-requests: write
@@ -279,19 +280,15 @@ jobs:
       with:
         dist: t8
         script: |
-          $from(listFilesRecursive("."))
-          .starts("filepath", "./jdbc-")
-          .notEquals("filename", ".package.yaml")
-          .select(r => io.rm(r.filepath))
-
-          $sh(getOpenAFPath() + "ojob ojob.io/db/getDriver op=list __format=json | " + getOpenAFPath() + "oafp out=cmd path=\"[].db\" outcmd=\"" + getOpenAFPath() + "ojob ojob.io/db/getDriver op=builddir db={}\" outcmdparam=true").prefix("jdbc").get(0)
-
-          io.rm(".github/action")
-          load(".github/scripts/packageUpdates.js")
-          $from(io.listFiles(".").files)
-          .equals("isDirectory", true)
-          .starts("filename", "jdbc-")
-          .select(r => packageUpdates.restoreUnchangedJdbc(r.filename))
+          try {
+            load(".github/scripts/packageUpdates.js")
+            load(".github/scripts/jdbcUpdates.js")
+            jdbcUpdates.rebuild(getOpenAFPath() + "ojob", "ojob.io/db/getDriver")
+            io.rm(".github/action")
+          } catch (error) {
+            printErr(String(error))
+            exit(1)
+          }
 
     - name: Commit JDBC
       env :
