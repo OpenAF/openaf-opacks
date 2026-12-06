@@ -1,4 +1,4 @@
-
 artifacts:
-  - id      : dd-plist
-    group   : com.googlecode.plist
+- id: dd-plist
+  group: com.googlecode.plist
+  version: '1.31'
