@@ -1,7 +1,7 @@
 artifacts:
 - group: com.falkordb
   id: jfalkordb
-  version: 0.17.0
+  version: 0.19.0
 - group: redis.clients
   id: jedis
   version: jedis-3.6.2
