@@ -10,8 +10,8 @@ OpenAF wrapper around the official GitHub Java SDK [copilot-sdk-java](https://gi
 
 ## Compatibility note
 
-The bundled Java SDK 2.0.0 requires CLI protocol 4. Copilot CLI 1.0.114
-completed the SDK handshake. CLI 1.0.103 reports protocol 3 and fails at startup.
+The bundled Java SDK 2.0.10 requires CLI protocol 4. CLI 1.0.103 reports
+protocol 3 and fails at startup.
 If the SDK reports a protocol mismatch, update the CLI or set `options.cliPath`
 to a compatible executable.
 
@@ -255,8 +255,8 @@ docker run --rm -ti -e OAF_MODEL=$OAF_MODEL my-image
 
 ## Bundled SDK
 
-This oPack uses `com.microsoft:copilot-sdk:2.0.0`. Package version 20261119
-shipped this JAR with the older JavaScript wrapper. If Mini-A reports that
+This oPack uses `com.microsoft:copilot-sdk:2.0.10`. Package version 20261119
+shipped SDK 2.0.0 with the older JavaScript wrapper. If Mini-A reports that
 `com.github.copilot.rpc.CopilotClientOptions` is a `JavaPackage`, update the
 oPack and restart Mini-A so it loads the matching wrapper and JAR.
 
