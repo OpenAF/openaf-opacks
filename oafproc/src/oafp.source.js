@@ -223,7 +223,7 @@ const _$f = (r, options) => {
     }
 
     // Transforms
-    if (isString(r) && !jq) return _transform(r)
+    if (isString(r) && !jq && !toBoolean(params.llmembeddings)) return _transform(r)
     r = _transform(r)
 
     // Output filters
@@ -293,7 +293,8 @@ const _$o = (r, options, lineByLine) => {
     var previousDedupTransform = _streamDedupTransform
     _streamDedupTransform = lineByLine === true
     try {
-    if (jq) {
+    // Embeddings consume the original record and pass a complete vector to output filters.
+    if (jq || toBoolean(params.llmembeddings)) {
         r = _$f(r, nOptions)
         if (typeof r === "undefined") { _clearTmpMsg(); return }
     } else if (!isString(r)) {
@@ -3604,6 +3605,30 @@ var _transformFns = {
             if (errors.length() > 0) throw errors.toArray()[0]
         } else result = indexes.map(execute)
         return array ? result : result[0]
+    },
+    "llmembeddings": input => {
+        if (!toBoolean(params.llmembeddings)) return input
+        if (!getEnv("OAF_EMBED_MODEL")) _exit(-1, "llmembeddings requires OAF_EMBED_MODEL")
+
+        ow.loadAI()
+        var response = $llm().getEmbeddings(isString(input) ? input : stringify(input, __, ""))
+        var error = isMap(response) ? response.error : response
+        if (isMap(error)) error = error.message
+        if (isString(error)) _exit(-1, "llmembeddings: " + error)
+        var vector = response
+        if (isMap(response)) {
+            if (isArray(response.data) && response.data.length == 1 && isMap(response.data[0]))
+                vector = response.data[0].embedding
+            else if (isArray(response.embeddings) && response.embeddings.length == 1)
+                vector = response.embeddings[0]
+            else if (isMap(response.embedding))
+                vector = response.embedding.values
+            else
+                vector = response.embedding
+        }
+        if (!isArray(vector) || !vector.length || !vector.every(n => typeof n == "number" && isFinite(n)))
+            _exit(-1, "llmembeddings expected one nonempty numeric vector from the embedding provider")
+        return vector
     },
     "llmprompt": _r => {
         if (isString(params.llmprompt)) {

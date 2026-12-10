@@ -174,6 +174,7 @@ These options will change the parsed input data included any filters provided.
 | kmeans | Number | Given an array of 'normalized' data will cluster data into the number of centroids provided |
 | llmcontext | String | If 'llmprompt' is defined provides extra context to the model regarding the input data |
 | llmdecide | String/Map | Per-entry stateless decisions; inline JSON/SLON configuration or JSON/YAML/SLON file. See [Decision enrichment](#decision-enrichment). |
+| llmembeddings | Boolean | Replaces the input with a numeric embedding vector using OAF_EMBED_MODEL. See [Text embeddings](#text-embeddings). |
 | llmprompt | String | A large language model prompt to transform the input data to json (uses the same input options 'llmenv' and 'llmoptions') |
 | maptoarray | Boolean | If true will try to convert the input map to an array (see maptoarraykey) |
 | maptoarraykey | String | If maptoarray=true defines the name of the map property that will hold the key for each map in the new array |
@@ -879,6 +880,17 @@ Both paths must select maps; missing paths, non-map selections and invalid confi
 ---
 
 ### 🧾 LLM input/transform options
+
+### Text embeddings
+
+Set `OAF_EMBED_MODEL` to an OpenAF embedding provider configuration in JSON or SLON. For example, with Ollama and a locally available embedding model:
+
+```sh
+export OAF_EMBED_MODEL='{"type":"ollama","model":"nomic-embed-text"}'
+oafp in=raw data='Hello world' llmembeddings=true out=json
+```
+
+The transform sends strings as text and serializes other values as compact JSON. A JSON array produces one vector for the whole array. Use `in=raw file=notes.txt` to embed a whole file, or `in=lines` for one vector per text line. Each result is an array of numbers in the order returned by the model.
 
 ### Decision enrichment
 
