@@ -18,7 +18,7 @@ name: Kube
 main: ''
 mainJob: ''
 license: https://github.com/OpenAF/openaf-opacks/blob/master/LICENSE
-version: '20261206'
+version: '20261208'
 dependencies:
   OpenAF: '>=20241117'
 files:
@@ -27,9 +27,11 @@ files:
 - .package.yaml
 - .precompile
 - README.md
-- jackson-core-3.2.4.jar
-- jackson-databind-3.2.4.jar
-- jackson-dataformat-yaml-3.2.4.jar
+- jackson-annotations-2.23.jar
+- jackson-core-2.21.8.jar
+- jackson-core-3.3.0.jar
+- jackson-databind-3.3.0.jar
+- jackson-dataformat-yaml-3.3.0.jar
 - kube.js
 - kube.yaml
 - kubernetes-client-8.0.0.jar
@@ -57,29 +59,30 @@ files:
 - kubernetes-model-resource-8.0.0.jar
 - kubernetes-model-scheduling-8.0.0.jar
 - kubernetes-model-storageclass-8.0.0.jar
-- netty-buffer-4.2.21.Final.jar
-- netty-codec-base-4.2.21.Final.jar
-- netty-codec-classes-quic-4.2.21.Final.jar
-- netty-codec-compression-4.2.21.Final.jar
-- netty-codec-dns-4.2.21.Final.jar
-- netty-codec-http-4.2.21.Final.jar
-- netty-codec-http2-4.2.21.Final.jar
-- netty-codec-http3-4.2.21.Final.jar
-- netty-codec-native-quic-4.2.21.Final-linux-aarch_64.jar
-- netty-codec-native-quic-4.2.21.Final-linux-x86_64.jar
-- netty-codec-native-quic-4.2.21.Final-osx-aarch_64.jar
-- netty-codec-native-quic-4.2.21.Final-osx-x86_64.jar
-- netty-codec-native-quic-4.2.21.Final-windows-x86_64.jar
-- netty-codec-socks-4.2.21.Final.jar
-- netty-common-4.2.21.Final.jar
-- netty-handler-4.2.21.Final.jar
-- netty-handler-proxy-4.2.21.Final.jar
-- netty-resolver-4.2.21.Final.jar
-- netty-resolver-dns-4.2.21.Final.jar
+- netty-buffer-4.2.22.Final.jar
+- netty-codec-base-4.2.22.Final.jar
+- netty-codec-classes-quic-4.2.22.Final.jar
+- netty-codec-compression-4.2.22.Final.jar
+- netty-codec-dns-4.2.22.Final.jar
+- netty-codec-http-4.2.22.Final.jar
+- netty-codec-http2-4.2.22.Final.jar
+- netty-codec-http3-4.2.22.Final.jar
+- netty-codec-native-quic-4.2.22.Final-linux-aarch_64.jar
+- netty-codec-native-quic-4.2.22.Final-linux-x86_64.jar
+- netty-codec-native-quic-4.2.22.Final-osx-aarch_64.jar
+- netty-codec-native-quic-4.2.22.Final-osx-x86_64.jar
+- netty-codec-native-quic-4.2.22.Final-windows-x86_64.jar
+- netty-codec-socks-4.2.22.Final.jar
+- netty-common-4.2.22.Final.jar
+- netty-handler-4.2.22.Final.jar
+- netty-handler-proxy-4.2.22.Final.jar
+- netty-resolver-4.2.22.Final.jar
+- netty-resolver-dns-4.2.22.Final.jar
 - netty-tcnative-classes-2.0.85.Final.jar
-- netty-transport-4.2.21.Final.jar
-- netty-transport-native-unix-common-4.2.21.Final.jar
-- snakeyaml-engine-3.1.1.jar
+- netty-transport-4.2.22.Final.jar
+- netty-transport-native-unix-common-4.2.22.Final.jar
+- slf4j-api-2.0.20.jar
+- snakeyaml-engine-3.2.jar
 - vertx-auth-common-5.2.3.jar
 - vertx-core-5.2.3.jar
 - vertx-core-logging-5.2.3.jar
@@ -88,13 +91,15 @@ files:
 - vertx-web-common-5.2.3.jar
 - zjsonpatch-8.0.0.jar
 filesHash:
-  .maven.yaml: 633e1114d5942bf5210ad9815720ce633d450485
+  .maven.yaml: 5b26552daeb0f96588274b2c6c89500e6e845def
   .odoc.db: f8ac7d0c0c30b2e4536107e2c450f0d1d34a421d
   .precompile: 8c98d16175a11dcbe315a8e3acf6a40ac70eb365
   README.md: 04472d99b869f5cf0b2ebe4eb75d75a32d4fca9e
-  jackson-core-3.2.4.jar: 025beaee139ae32025c5f189e4fb39c5b1f78653
-  jackson-databind-3.2.4.jar: 73cd5c393378036c5b556355e5257128796b9a9a
-  jackson-dataformat-yaml-3.2.4.jar: edaa1b55acc9f9f6ee9487689e1fbcf1ca874345
+  jackson-annotations-2.23.jar: cce49304a57c900364a727847c98993ca332b7d5
+  jackson-core-2.21.8.jar: 6343fa08a059a4f5afa7411c8c04652f2880d69b
+  jackson-core-3.3.0.jar: f5be074915f20d6ba1f25a7cc1ce9d24595720f4
+  jackson-databind-3.3.0.jar: 03adf043af5f653a88e92473895771e0d701d982
+  jackson-dataformat-yaml-3.3.0.jar: 33ab57bcd75ec04664889d0a925775e7159c050c
   kube.js: a599a56d41e3b60ec7adc5a3101d4f4d6806f175
   kube.yaml: 460ff6cdd56f7eaec351799d1bf299e363ed1c6b
   kubernetes-client-8.0.0.jar: dcff0d6ec215f5ced3591951b12a7a0b3d820e1d
@@ -122,29 +127,30 @@ filesHash:
   kubernetes-model-resource-8.0.0.jar: 4ac3ab0779440a857929d4a30475c80c602a0546
   kubernetes-model-scheduling-8.0.0.jar: a8b1c3e0e4440deec4886a477a52286668e25882
   kubernetes-model-storageclass-8.0.0.jar: 5ab46f17dffaba9441e4e4b0d0d2959b7e231280
-  netty-buffer-4.2.21.Final.jar: 3491a00b6cb425c494a9ac8a9eb9738a83a41941
-  netty-codec-base-4.2.21.Final.jar: d02d3a4c6c7407a5d858dd7e6b3d8cf7cbe11f21
-  netty-codec-classes-quic-4.2.21.Final.jar: e8b6b3490bb04505eb536253c1b989b56130f723
-  netty-codec-compression-4.2.21.Final.jar: 438d6d39c552497f50fc6117aa7d3a19c0dd5087
-  netty-codec-dns-4.2.21.Final.jar: 80d0950dddea679c4d47d4e02a4c4b9d71ef5ec7
-  netty-codec-http-4.2.21.Final.jar: 1bb80cf48f273837ccde11d5f10a9edfca746750
-  netty-codec-http2-4.2.21.Final.jar: 7e01424c89a0196f591875600a820f0f61287a9a
-  netty-codec-http3-4.2.21.Final.jar: 708711c6db33962cd26b1442c06665bd1535a203
-  netty-codec-native-quic-4.2.21.Final-linux-aarch_64.jar: 0d4e633ed2ea6052b5ae480f5da0e8df74529b2a
-  netty-codec-native-quic-4.2.21.Final-linux-x86_64.jar: 16e132ca0600b8a05aadc2d9eda2c98c848d1267
-  netty-codec-native-quic-4.2.21.Final-osx-aarch_64.jar: 970112337698fd629bd428f5903a5ea7c27c5817
-  netty-codec-native-quic-4.2.21.Final-osx-x86_64.jar: f8bbb3cd981634a00f4ccefe072bf4f160061825
-  netty-codec-native-quic-4.2.21.Final-windows-x86_64.jar: fff003a8c8a542a45ed6c51fb006d14c8701684c
-  netty-codec-socks-4.2.21.Final.jar: 77cb51b4209399bb21f2bc3dac7842665c3798bc
-  netty-common-4.2.21.Final.jar: d9dc7cbc8da4890f29a105608bdb27ed130a625e
-  netty-handler-4.2.21.Final.jar: 597a578320fda718c7cd35c456e4668e8111620a
-  netty-handler-proxy-4.2.21.Final.jar: acde2537bd8627e9c8517713ad06cad26aaf10f6
-  netty-resolver-4.2.21.Final.jar: 7b459869db03a5ffe64fe64cfea15b69c76389de
-  netty-resolver-dns-4.2.21.Final.jar: cb9081293c9b3bc39656cf3ad02442f00f3d66b9
+  netty-buffer-4.2.22.Final.jar: e643e56df11c55eb9b3d48aba40db99dd0ca6a23
+  netty-codec-base-4.2.22.Final.jar: 8c3abc382b3eca86eb39e8e313a287f10321817e
+  netty-codec-classes-quic-4.2.22.Final.jar: 490ece87ff3c35844f38c0a5a4ac1ce75f84e7f2
+  netty-codec-compression-4.2.22.Final.jar: eefdc98e6cddb666956e65e693a09cee5111ccb8
+  netty-codec-dns-4.2.22.Final.jar: 6f98fce6e3bdc15657828f3706771303dc55aa2e
+  netty-codec-http-4.2.22.Final.jar: 56b8f531ca2bf89512c93d029b2d5d66742e05c4
+  netty-codec-http2-4.2.22.Final.jar: e1768a762fd1991817da8e4a598c002b38e37a0d
+  netty-codec-http3-4.2.22.Final.jar: 61455e0a547aa799673f90ad8500b0a5ef35cbac
+  netty-codec-native-quic-4.2.22.Final-linux-aarch_64.jar: 53126985ce63a4bc3164971c65b19798c8e7b49c
+  netty-codec-native-quic-4.2.22.Final-linux-x86_64.jar: 409495fc386a5b866123af6e4a1d8ef3c90fa3d2
+  netty-codec-native-quic-4.2.22.Final-osx-aarch_64.jar: 96ccd41a28bbd7147cac57435dfd57d7bc7578f5
+  netty-codec-native-quic-4.2.22.Final-osx-x86_64.jar: b7ee6be9f3254578cba292608b85a9c591d1055d
+  netty-codec-native-quic-4.2.22.Final-windows-x86_64.jar: fb7f1209344b02b7f1c0d10c53573754db8ab116
+  netty-codec-socks-4.2.22.Final.jar: bd9c14c9018d176022d80384d0a940321aea07d7
+  netty-common-4.2.22.Final.jar: 63cdac8de24cdd949b7afc53a25fc43d7fed8fbb
+  netty-handler-4.2.22.Final.jar: e333bab890e9a2fdbd2b780e4b1f7ce8250d8e3c
+  netty-handler-proxy-4.2.22.Final.jar: 28760c21c2cca9fcd3b83c6927724d928ee3e2e3
+  netty-resolver-4.2.22.Final.jar: 4b07eb24aa0b9cdf04c751648dbefb9ee9a81e50
+  netty-resolver-dns-4.2.22.Final.jar: 474a391dd230a7e1b056b16123b028efb04326aa
   netty-tcnative-classes-2.0.85.Final.jar: 08019d502460ace96b2734854964860718e92016
-  netty-transport-4.2.21.Final.jar: 73ddaa300292d0997f1c302e3e68f15d397a44a3
-  netty-transport-native-unix-common-4.2.21.Final.jar: 097a45d9579781e6f28572a50f3fde8e242703f4
-  snakeyaml-engine-3.1.1.jar: 9f8bf41c9f06191abd4322072849603bdc919ac7
+  netty-transport-4.2.22.Final.jar: 0a44b4e760d903af3e12da45f718118b7699d751
+  netty-transport-native-unix-common-4.2.22.Final.jar: b088b42ec8f9e45a7cdf5a6dc9da4e7f1ba03f95
+  slf4j-api-2.0.20.jar: 7fea9d92ba67e9b3c8f03515fb202b86a1fe44f6
+  snakeyaml-engine-3.2.jar: d633f92a2bd4df3572f371ed6ae645570f9ac519
   vertx-auth-common-5.2.3.jar: 5a225407254ab13e3242109dc28be197a646d2ce
   vertx-core-5.2.3.jar: 91d29e416c3be791a3fdca5ace2fa9ba935ccddc
   vertx-core-logging-5.2.3.jar: b4328dbffcc5ce4611e178ea3faed40f04db0104
