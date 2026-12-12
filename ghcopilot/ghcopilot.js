@@ -29,6 +29,12 @@ ow.ai.__gpttypes.ghcopilot = {
     aOptions.availableTools   = _$(aOptions.availableTools,   "aOptions.availableTools").isArray().default(__)
     aOptions.excludedTools    = _$(aOptions.excludedTools,    "aOptions.excludedTools").isArray().default(__)
     aOptions.excludeAllExistingTools = _$(aOptions.excludeAllExistingTools, "aOptions.excludeAllExistingTools").isBoolean().default(true)
+    aOptions.decisionModel    = _$(aOptions.decisionModel,    "aOptions.decisionModel").isString().default(__)
+    aOptions.decisionTimeout  = _$(aOptions.decisionTimeout,  "aOptions.decisionTimeout").isNumber().default(5000)
+    aOptions.decisionPurpose  = _$(aOptions.decisionPurpose,  "aOptions.decisionPurpose").isString().default("openaf.decide")
+
+    // Chat model configured at creation (ow.ai.gpt caches it as the default decision request model)
+    var _initialModel = aOptions.model
 
     var _conversation    = []
     var _lastStats       = __
@@ -1038,6 +1044,202 @@ ow.ai.__gpttypes.ghcopilot = {
         _ensureClient()
         return af.fromJavaArray(_client.listModels().get(aOptions.timeout, java.util.concurrent.TimeUnit.MILLISECONDS).toArray())
           .map(m => _modelInfo(m))
+      },
+      // Decision models (decisions.ask) are listed separately from chat models
+      getDecisionModels: () => {
+        _ensureClient()
+        var res = _client.getRpc().models.list().get(aOptions.timeout, java.util.concurrent.TimeUnit.MILLISECONDS)
+        var list = _fromJava(_call(res, r => r.decisionModels()))
+        return isArray(list) ? list : []
+      }
+    }
+
+    // OpenAF decision contract ($llm().decide/rawDecide/decideWithStats) through Copilot decisions.ask
+    if (isDef(ow.ai.__decision)) _addDecisionHooks(_r)
+
+    function _addDecisionHooks(_r) {
+      var d = ow.ai.__decision
+      var _choiceValue = /^[A-Za-z0-9._:\/@-]{1,64}$/
+
+      var _jsonMapper = () => new Packages.com.fasterxml.jackson.databind.ObjectMapper()
+      var _toJavaValue = (v) => _jsonMapper().readValue(JSON.stringify(v), java.lang.Class.forName("java.lang.Object"))
+
+      // Finds the JSON-RPC exception behind Rhino/ExecutionException wrappers
+      var _findCause = (e, aTest) => {
+        var cause = e
+        try { if (isDef(e.javaException)) cause = e.javaException } catch(ignore) {}
+        for (var i = 0; i < 10 && isDef(cause) && cause !== null; i++) {
+          if (aTest(cause)) return cause
+          try { cause = cause.getCause() } catch(ignore) { return __ }
+        }
+        return __
+      }
+
+      var _mapError = (e) => {
+        if (e && /^LLM_DECISION_/.test(e.code || "")) return e
+        var rpcErr = _findCause(e, c => c instanceof Packages.com.microsoft.copilot.JsonRpcException)
+        if (isUnDef(rpcErr)) {
+          var timeout = _findCause(e, c => c instanceof java.util.concurrent.TimeoutException)
+          var detail = isDef(timeout) ? "Copilot decision request timed out after " + aOptions.timeout + "ms" : String(e).replace(/[\x00-\x1f\x7f-\x9f]/g, " ").slice(0, 2048)
+          return d.error("LLM_DECISION_PROVIDER_ERROR", "ghcopilot", __, detail)
+        }
+        var data = rpcErr.getData()
+        data = (isDef(data) && data !== null) ? jsonParse(String(data.toString())) : {}
+        if (!isMap(data)) data = {}
+        var kind = isString(data.kind) ? data.kind : __
+        var code = "LLM_DECISION_PROVIDER_ERROR"
+        if (kind == "invalidRequest" || kind == "tooLarge") code = "LLM_DECISION_INVALID_REQUEST"
+        else if (kind == "upstreamProtocol") code = "LLM_DECISION_INVALID_RESPONSE"
+        else if (kind == "notEnabled" || Number(rpcErr.getCode()) == -32601) code = "LLM_DECISION_UNSUPPORTED"
+
+        var msg = String(rpcErr.getMessage())
+        if (isString(kind)) msg = kind + ": " + msg
+        if (isArray(data.violations) && data.violations.length > 0)
+          msg += " (" + data.violations.map(v => v.path + " " + v.rule + (isDef(v.limit) ? " limit " + v.limit : "")).join("; ") + ")"
+        if (code == "LLM_DECISION_UNSUPPORTED") msg += ". Update the GitHub Copilot CLI (copilot update) to a version with decision models support."
+        var err = d.error(code, "ghcopilot", isNumber(data.statusCode) ? data.statusCode : __, msg.replace(/[\x00-\x1f\x7f-\x9f]/g, " ").slice(0, 2048))
+        if (isString(kind)) err.decisionErrorKind = kind
+        if (isArray(data.violations)) err.violations = data.violations
+        if (isNumber(data.retryAfterMs)) err.retryAfterMs = data.retryAfterMs
+        return err
+      }
+
+      // Builds the decisions.ask payload (plain JS) from an OpenAF decision request
+      _r._decisionPayload = request => {
+        var state = request.state, context
+        if (typeof state == "string") context = { kind: "text", text: state }
+        else if (d.map(state) || (Array.isArray(state) && state.length > 0 && state.every(s => d.map(s)))) context = { kind: "json", value: state }
+        else context = { kind: "text", text: JSON.stringify(state) }
+
+        var questions = Object.keys(request.questions).map(k => {
+          var q = request.questions[k], o = { name: k, kind: q.type, instructions: q.instructions }
+          if (q.type == "boolean") {
+            if (d.map(q.criteria)) { o.whenTrue = q.criteria["true"]; o.whenFalse = q.criteria["false"] }
+          } else if (q.type == "choice") {
+            o.options = Object.keys(q.criteria).map(c => {
+              if (!_choiceValue.test(c)) d.invalid()
+              return { value: c, description: q.criteria[c] }
+            })
+          } else if (q.type == "score") {
+            o.levels = q.criteria.map((c, i) => ({ label: String(i), description: c }))
+          } else {
+            d.invalid()
+          }
+          return o
+        })
+
+        var payload = {
+          context  : context,
+          questions: questions,
+          timeoutMs: Math.round(Math.min(30000, Math.max(250, aOptions.decisionTimeout))),
+          purpose  : aOptions.decisionPurpose
+        }
+        // A request still on the configured chat model uses decisionModel (or the runtime default)
+        var model = request.model
+        if (model === aOptions.model || model === _initialModel) {
+          // Resolved in rawDecide: a configured model that is a decision model is sent as is
+          if (isUnDef(aOptions.decisionModel)) payload._configuredModel = model
+          model = aOptions.decisionModel
+        }
+        if (isString(model) && model != "default") payload.model = model
+        return payload
+      }
+
+      // Single RPC touchpoint (stubbed by tests)
+      _r._decisionAsk = payload => {
+        _ensureClient()
+        var b = Packages.com.microsoft.copilot.generated.rpc.DecisionsAskParams.builder()
+          .context(_toJavaValue(payload.context))
+          .questions(_toJavaValue(payload.questions))
+          .timeoutMs(java.lang.Long.valueOf(payload.timeoutMs))
+          .purpose(payload.purpose)
+        if (isString(payload.model)) b.model(payload.model)
+        var _token = isString(aOptions.token) ? aOptions.token : aOptions.githubToken
+        if (isString(_token)) b.gitHubToken(_token)
+
+        _setDebug("decision-request", { vendor: "ghcopilot", model: payload.model, questions: payload.questions.length, context: payload.context.kind })
+        var res = _client.getRpc().decisions.ask(b.build()).get(aOptions.timeout, java.util.concurrent.TimeUnit.MILLISECONDS)
+        var raw = _fromJava(res)
+        _setDebug("decision-response", { vendor: "ghcopilot", model: isMap(raw) ? raw.model : __, latencyMs: isMap(raw) ? raw.latencyMs : __ })
+        return raw
+      }
+
+      _r.resetDecisionStats = () => _resetStats()
+
+      _r.getCapabilities = model => {
+        var caps = d.capabilities(true, false, "verified", "unknown")
+        caps.native.probabilityDecimals = 4
+        return caps
+      }
+
+      var _decisionIds = __
+      _r.rawDecide = request => {
+        var payload = _r._decisionPayload(request)
+        var raw
+        try {
+          if (isString(payload._configuredModel)) {
+            if (isUnDef(_decisionIds)) _decisionIds = _r.getDecisionModels().map(m => m.id)
+            if (_decisionIds.indexOf(payload._configuredModel) >= 0) payload.model = payload._configuredModel
+          }
+          delete payload._configuredModel
+          raw = _r._decisionAsk(payload)
+        } catch(e) {
+          _setDebug("decision-error", { error: String(e) })
+          throw _mapError(e)
+        }
+        var stats = { vendor: "ghcopilot", model: isMap(raw) && isString(raw.model) ? raw.model : payload.model }
+        var usage = isMap(raw) ? raw.usage : __
+        if (isMap(usage)) {
+          var tokens = {}
+          var fields = { inputTokens: "prompt", outputTokens: "completion", cachedInputTokens: "cacheRead", cacheWriteTokens: "cacheCreation", reasoningTokens: "reasoning" }
+          Object.keys(fields).forEach(k => { if (Number.isInteger(usage[k]) && usage[k] >= 0) tokens[fields[k]] = usage[k] })
+          if (isNumber(tokens.prompt) && isNumber(tokens.completion)) tokens.total = tokens.prompt + tokens.completion
+          if (Object.keys(tokens).length > 0) stats.tokens = tokens
+          stats.usage = d.copy(usage)
+        }
+        if (isMap(raw) && isNumber(raw.latencyMs)) stats.latencyMs = raw.latencyMs
+        _lastStats = stats
+        return { raw: raw, stats: stats }
+      }
+
+      // Copilot answers: array in request order, discriminated by kind
+      _r.normalizeDecisionResponse = (raw, request) => {
+        var keys = Object.keys(request.questions), answers = {}
+        if (!d.map(raw) || !d.text(raw.model) || !Array.isArray(raw.answers) || raw.answers.length != keys.length) d.badResponse()
+        keys.forEach((k, index) => {
+          var q = request.questions[k], r = raw.answers[index]
+          if (!d.map(r) || r.name !== k || r.kind !== q.type) d.badResponse()
+          var a = { type: q.type, probabilities: null, selectedProbability: null, providerConfidence: null, probabilitySource: "provider" }
+          if (q.type == "boolean") {
+            a.probabilityTrue = d.probability(r.probability)
+            a.value = a.probabilityTrue >= 0.5
+            a.probabilities = { "false": 1 - a.probabilityTrue, "true": a.probabilityTrue }
+            a.selectedProbability = a.value ? a.probabilityTrue : 1 - a.probabilityTrue
+          } else {
+            a.providerConfidence = d.probability(r.confidence)
+            var labels = q.type == "choice" ? Object.keys(q.criteria) : q.criteria.map((v, i) => String(i))
+            var field = q.type == "choice" ? "value" : "label"
+            if (!Array.isArray(r.probabilities) || r.probabilities.length != labels.length) d.badResponse()
+            var p = {}
+            r.probabilities.forEach(entry => {
+              if (!d.map(entry) || typeof entry[field] != "string" || labels.indexOf(entry[field]) < 0 || d.has(p, entry[field])) d.badResponse()
+              d.put(p, entry[field], entry.probability)
+            })
+            d.distribution(p, labels, 4)
+            if (q.type == "choice") {
+              if (typeof r.value != "string" || labels.indexOf(r.value) < 0 || labels.some(c => p[c] > p[r.value])) d.badResponse()
+              a.value = r.value; a.probabilities = d.copy(p); a.selectedProbability = p[r.value]
+            } else {
+              var level = 0, expectation = 0
+              labels.forEach((label, i) => { if (p[label] > p[String(level)]) level = i; expectation += i * p[label] })
+              if (r.level !== String(level)) d.badResponse()
+              if (typeof r.score != "number" || !isFinite(r.score) || r.score < 0 || r.score > labels.length - 1 || Math.abs(expectation - r.score) > (labels.length - 1) * labels.length * 0.00005 + 0.00005 + 1e-8) d.badResponse()
+              a.level = level; a.expectedScore = r.score; a.probabilities = labels.map(label => p[label]); a.selectedProbability = p[String(level)]
+            }
+          }
+          d.put(answers, k, a)
+        })
+        return answers
       }
     }
 

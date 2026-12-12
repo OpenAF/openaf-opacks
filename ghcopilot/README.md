@@ -10,8 +10,10 @@ OpenAF wrapper around the official GitHub Java SDK [copilot-sdk-java](https://gi
 
 ## Compatibility note
 
-The bundled Java SDK 2.0.10 requires CLI protocol 4. CLI 1.0.103 reports
-protocol 3 and fails at startup.
+The bundled Java SDK 2.0.12 requires CLI protocol 4. CLIs that report
+protocol 3 (for example 1.0.103 and 1.0.114) fail at startup.
+Decision models (`decide`) additionally require a CLI that exposes the
+`decisions.ask` API; run `copilot update` to get it.
 If the SDK reports a protocol mismatch, update the CLI or set `options.cliPath`
 to a compatible executable.
 
@@ -142,6 +144,59 @@ print(llm.prompt("What time is it right now?"))
 
 Adding or removing tools causes the session to be transparently recreated on the next call.
 
+## Decisions (`$llm().decide`)
+
+GitHub Copilot [decision models](https://github.blog/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/) (public preview; for example `gpt-6-luna-decisions` and `microsoft-decision-1-1`) answer structured boolean, choice and score questions about a shared context in one pass, returning a probability for every answer. This provider implements the OpenAF decision contract on top of the Copilot `decisions.ask` API, so `decide`, `rawDecide`, `decideWithStats` and `getCapabilities` work as described in OpenAF's [`docs/llm-decisions.md`](https://github.com/OpenAF/openaf/blob/master/docs/llm-decisions.md).
+
+```javascript
+loadLib("ghcopilot.js")
+
+var llm = $llm({ type: "ghcopilot", options: { model: "gpt-4.1", decisionModel: "gpt-6-luna-decisions" } })
+var result = llm.decide("The customer was charged twice for the same order.", {
+  route: {
+    type: "choice",
+    instructions: "Select the responsible team.",
+    criteria: { billing: "Charges, payments, and refunds", technical: "Software errors and outages" }
+  },
+  urgent: { type: "boolean", instructions: "Does this require immediate attention?" },
+  priority: { type: "score", instructions: "Assess the urgency.", criteria: ["Routine", "Soon", "Urgent"] }
+}, { requireProbabilities: true })
+
+print(result.answers.route.value)            // "billing"
+print(result.answers.urgent.probabilityTrue) // P(true)
+print(result.answers.priority.level)         // zero-based modal level
+```
+
+Which decision model answers:
+
+- A per-call `options.model` (for example `llm.decide(state, questions, { model: "microsoft-decision-1-1" })`) is sent as is.
+- Otherwise `decisionModel` is used when set.
+- Without `decisionModel`, the provider `model` is sent only if it is listed among the account's decision models (looked up once with `getDecisionModels()` and cached). Otherwise (for example a chat model such as `gpt-4.1`), no model is sent and the Copilot runtime uses the account's default decision model. `decisionModel: "default"` always uses the runtime default.
+- The returned envelope's `model` is always the decision model that actually answered.
+
+Use `getDecisionModels()` (on the provider object, e.g. `$llm(cfg).getGPT().model.getDecisionModels()` or `new ow.ai.gpt("ghcopilot", cfg).model.getDecisionModels()`) to list the decision models available to the account and their limits (questions per request, at most 32 at launch; options/levels per question; request bytes; JSON depth). Decision models are not chat models: do not use them with `prompt()`.
+
+Behaviour and limits:
+
+- Native strategy only, with provider probabilities. `strategy: "structured"` reports `LLM_DECISION_UNSUPPORTED`, because Copilot has no schema-constrained generation.
+- State is text, a JSON object or an array of JSON objects (any other array is sent as JSON text). `images`, `assets`, `input` and `providerOptions` are rejected.
+- Choice criteria keys are sent as option values and must match `[A-Za-z0-9._:/@-]{1,64}`. Score levels are sent with labels `"0"`, `"1"`, ... and the criteria as descriptions.
+- Decisions are stateless. They do not use the conversation, system prompts or tools, and they do not create a Copilot session.
+- A refused question is rejected as `LLM_DECISION_INVALID_RESPONSE`.
+- Copilot errors are mapped to OpenAF codes:
+  - `invalidRequest` and `tooLarge` become `LLM_DECISION_INVALID_REQUEST`, with `error.violations` set.
+  - `upstreamProtocol` becomes `LLM_DECISION_INVALID_RESPONSE`.
+  - `notEnabled`, or a CLI without `decisions.ask`, becomes `LLM_DECISION_UNSUPPORTED`.
+  - All other errors become `LLM_DECISION_PROVIDER_ERROR`. `error.decisionErrorKind`, `error.status` and `error.retryAfterMs` are set when available.
+- Stats map `inputTokens`/`outputTokens`/`cachedInputTokens`/`cacheWriteTokens`/`reasoningTokens` to `prompt`/`completion`/`cacheRead`/`cacheCreation`/`reasoning`, plus `latencyMs`.
+
+With oafp:
+
+```bash
+export OAFP_MODEL="(type: ghcopilot, options: (model: gpt-4.1, decisionModel: gpt-6-luna-decisions))"
+oafp libs=@ghcopilot/ghcopilot.js in=llmdecide llmdecidesample=openai
+```
+
 ## Options
 
 - `params` (map, optional): Reserved for provider/API compatibility. Keep empty unless another integration explicitly requires it.
@@ -167,6 +222,9 @@ Adding or removing tools causes the session to be transparently recreated on the
 - `availableTools` (array of strings, optional): Allowlist of built-in tools the agent is permitted to call.
 - `excludedTools` (array of strings, optional): Blocklist of built-in tools that must not be called.
 - `excludeAllExistingTools` (boolean, default: `true`): Disables all built-in Copilot tools for the session while still allowing tools registered with `setTool(...)`.
+- `decisionModel` (string, optional): Decision model for `decide` calls without a per-call `options.model`. When unset, the provider `model` is used if it is a decision model, otherwise the runtime default; `"default"` always uses the runtime default.
+- `decisionTimeout` (number in ms, default: `5000`): End-to-end `decisions.ask` deadline, clamped to 250–30000. The overall wait is still bounded by `timeout`.
+- `decisionPurpose` (string, default: `openaf.decide`): Static telemetry identifier sent with decision requests (never sent to the model).
 
 ### All available options
 
@@ -195,12 +253,16 @@ The following options are supported:
 - `availableTools`
 - `excludedTools`
 - `excludeAllExistingTools`
+- `decisionModel`
+- `decisionTimeout`
+- `decisionPurpose`
 
 ## Additional methods
 
 Along with the standard `ow.ai.gpt` surface, this provider also exposes:
 
 - `getModels()`
+- `getDecisionModels()` (on the provider object; decision models available to the account, with `id`, `name`, `isDefault`, `supportsRefusals` and `limits`)
 - `getAuthStatus()` (authenticated state, login, host, authentication type, and status message; no token)
 - `getLastStats()`
 - `promptWithStats(...)`
@@ -251,11 +313,12 @@ docker run --rm -ti -e OAF_MODEL=$OAF_MODEL my-image
 
 - This opack uses the Java SDK `send` flow with correlated response and idle events.
 - `aJsonFlag=true` appends a JSON-only instruction and attempts to parse the answer.
+- Deterministic decision tests: `oaf -f tests/decisions.js` (no CLI needed). Send/timeout tests: `oaf -f tests/timeout.js`.
 - Provider API compatibility with `ow.ai.gpt` now includes `setDebugCh(aChName)`, `promptImage(...)`, `promptStream(...)`, `getModelInfo(aModelId)`, `exportConversation()`, and `importConversation(...)`.
 
 ## Bundled SDK
 
-This oPack uses `com.microsoft:copilot-sdk:2.0.10`. Package version 20261119
+This oPack uses `com.microsoft:copilot-sdk:2.0.12` (adds the `decisions.ask` API used by `decide`). Package version 20261119
 shipped SDK 2.0.0 with the older JavaScript wrapper. If Mini-A reports that
 `com.github.copilot.rpc.CopilotClientOptions` is a `JavaPackage`, update the
 oPack and restart Mini-A so it loads the matching wrapper and JAR.

@@ -20,7 +20,7 @@ name: ghcopilot
 main: ''
 mainJob: ''
 license: https://github.com/OpenAF/openaf-opacks/blob/master/LICENSE
-version: '20261209'
+version: '20261212'
 dependencies:
   OpenAF: '>=20260312'
 files:
@@ -28,15 +28,15 @@ files:
 - .package.yaml
 - Dockerfile
 - README.md
-- copilot-sdk-2.0.10.jar
+- copilot-sdk-2.0.12.jar
 - ghcopilot.js
 - jackson-datatype-jdk8-2.23.0.jar
 - jackson-datatype-jsr310-2.23.0.jar
 filesHash:
-  .maven.yaml: 3445cbb3b82f2077bb51cfa74ecf50f1db422832
+  .maven.yaml: ff12b532f94c7a17f8c209d7a917fe3225dae8e0
   Dockerfile: 6bb1c386f43d37ea2b7f6f1a5dc55f410eb67025
-  README.md: 91b51aac96605213cd4d2f93a2a69069a4554104
-  copilot-sdk-2.0.10.jar: dd35baae0945e643dd5874c57f3954a3bc023667
-  ghcopilot.js: 6772b76d71cd1c67636dde0e1a866c24ba41d3c7
+  README.md: 59a81f915c6510e797064f4ac4a4265bf8a876a2
+  copilot-sdk-2.0.12.jar: c62a7c1a4fd05d3e56aca2f0c015b42495f4673a
+  ghcopilot.js: 886eb490c9d2f977c81c233ac722bca61766cb1e
   jackson-datatype-jdk8-2.23.0.jar: 44bb26ba71bc4d9cbd6b2310e9b94f3465fac518
   jackson-datatype-jsr310-2.23.0.jar: f133f886c8b0794496ef666f3f505d0b77c9c1e0
