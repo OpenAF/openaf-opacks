@@ -1,8 +1,11 @@
-name: JDBC updater tests
+name: Package updater tests
 
 on:
   pull_request:
     paths:
+      - .github/scripts/stagedJarUpdates.js
+      - .github/scripts/tests/stagedJarUpdates.test.cjs
+      - .github/workflows/updatePackages.yaml
       - .github/scripts/jdbcUpdates.js
       - .github/scripts/packageUpdates.js
       - .github/scripts/tests/jdbcUpdates.test.cjs
@@ -18,4 +21,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - run: node --test .github/scripts/tests/jdbcUpdates.test.cjs .github/scripts/tests/packageUpdates.test.cjs
+      - run: node --test .github/scripts/tests/jdbcUpdates.test.cjs .github/scripts/tests/packageUpdates.test.cjs .github/scripts/tests/stagedJarUpdates.test.cjs
