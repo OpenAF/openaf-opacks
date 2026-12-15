@@ -17,7 +17,7 @@ name: etcd3
 main: ''
 mainJob: ''
 license: https://github.com/OpenAF/openaf-opacks/blob/master/LICENSE
-version: '20261118'
+version: '20261215'
 dependencies:
   openaf: '>=20220822'
 files:
@@ -45,21 +45,21 @@ files:
 - jetcd-grpc-0.8.8.jar
 - jspecify-1.0.1.jar
 - listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar
-- netty-buffer-4.1.137.Final.jar
-- netty-codec-4.1.137.Final.jar
-- netty-codec-base-4.2.16.Final.jar
-- netty-codec-dns-4.1.137.Final.jar
-- netty-codec-http-4.1.137.Final.jar
-- netty-codec-http2-4.2.16.Final.jar
-- netty-codec-socks-4.2.16.Final.jar
-- netty-common-4.1.137.Final.jar
-- netty-handler-4.1.137.Final.jar
-- netty-handler-proxy-4.2.16.Final.jar
-- netty-resolver-4.1.137.Final.jar
-- netty-resolver-dns-4.1.137.Final.jar
+- netty-buffer-4.2.22.Final.jar
+- netty-codec-base-4.2.22.Final.jar
+- netty-codec-compression-4.2.22.Final.jar
+- netty-codec-dns-4.2.22.Final.jar
+- netty-codec-http-4.2.22.Final.jar
+- netty-codec-http2-4.2.22.Final.jar
+- netty-codec-socks-4.2.22.Final.jar
+- netty-common-4.2.22.Final.jar
+- netty-handler-4.2.22.Final.jar
+- netty-handler-proxy-4.2.22.Final.jar
+- netty-resolver-4.2.22.Final.jar
+- netty-resolver-dns-4.2.22.Final.jar
 - netty-tcnative-classes-2.0.81.Final.jar
-- netty-transport-4.1.137.Final.jar
-- netty-transport-native-unix-common-4.2.16.Final.jar
+- netty-transport-4.2.22.Final.jar
+- netty-transport-native-unix-common-4.2.22.Final.jar
 - perfmark-api-0.27.0.jar
 - proto-google-common-protos-2.64.1.jar
 - protobuf-java-3.25.9.jar
@@ -67,10 +67,10 @@ files:
 - vertx-core-4.5.32.jar
 - vertx-grpc-4.5.32.jar
 filesHash:
-  .maven.yaml: 6f295fdc0f111850c27954f27e632fbb4a882fd4
+  .maven.yaml: 3a37a4e59d120bd5b42990df876669c20670cf23
   .precompile: f469636ceae98d4c1e551ff89b87b2939a48e2a6
-  README.md: 45670873943f17d8813ef8e1c12bce7ccb157577
-  etcd3.js: 57f6a0cb60a36ac2db63411f8d91e339c7e0f791
+  README.md: e5d022b4b07b0b3e260ea01df21a2056b3e59f9c
+  etcd3.js: 4b98a4bb742abde96f965e749f825fd55b5b0c85
   failsafe-3.3.2.jar: 738a986f1f0e4b6c6a49d351dddc772d1378c5a8
   failureaccess-1.0.3.jar: aeaffd00d57023a2c947393ed251f0354f0985fc
   grpc-api-1.84.0.jar: 16630e2bc8581f08fd486df70094da368155a8ee
@@ -90,21 +90,21 @@ filesHash:
   jetcd-grpc-0.8.8.jar: 9057eaaa6984ce4628b8cb5e91e88b0fc42c920a
   jspecify-1.0.1.jar: 3d60fd98eb8ade73004f4195c37b6317e02cf3d7
   listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar: b421526c5f297295adef1c886e5246c39d4ac629
-  netty-buffer-4.1.137.Final.jar: e048dbf1e7e5077b36cf7c1a6417f2ddfbcc59f6
-  netty-codec-4.1.137.Final.jar: 8f678378e027d567b270afd8552e68e4b460c4dc
-  netty-codec-base-4.2.16.Final.jar: 01a01d45a9efc228c6d747525848b065e0656b5f
-  netty-codec-dns-4.1.137.Final.jar: 73a6407b1324eae856c75168ef2b0ff8ef44650f
-  netty-codec-http-4.1.137.Final.jar: a0525968e918c2ca2f6e7f3b66c35de1542a09a5
-  netty-codec-http2-4.2.16.Final.jar: 7af476eb447afe6e933938f09a5097823cf6c46c
-  netty-codec-socks-4.2.16.Final.jar: 0d227dd8807b28382ade355eaae4678d4a7cd13c
-  netty-common-4.1.137.Final.jar: 4ec7a33ef9a11da3f5a2cd5fa8e1d41732dd1968
-  netty-handler-4.1.137.Final.jar: ac2cfd0501b38d1749cff5f40c6b7bc4ddf6d477
-  netty-handler-proxy-4.2.16.Final.jar: df9f359db740a1dd2d3a02608cb8b43daf63c9d2
-  netty-resolver-4.1.137.Final.jar: a34345634d7e21946257d4afd2d0c44ff2b15b6b
-  netty-resolver-dns-4.1.137.Final.jar: fc85b3033cb6f2bdd773a765df6b33f6782fbc51
+  netty-buffer-4.2.22.Final.jar: e643e56df11c55eb9b3d48aba40db99dd0ca6a23
+  netty-codec-base-4.2.22.Final.jar: 8c3abc382b3eca86eb39e8e313a287f10321817e
+  netty-codec-compression-4.2.22.Final.jar: eefdc98e6cddb666956e65e693a09cee5111ccb8
+  netty-codec-dns-4.2.22.Final.jar: 6f98fce6e3bdc15657828f3706771303dc55aa2e
+  netty-codec-http-4.2.22.Final.jar: 56b8f531ca2bf89512c93d029b2d5d66742e05c4
+  netty-codec-http2-4.2.22.Final.jar: e1768a762fd1991817da8e4a598c002b38e37a0d
+  netty-codec-socks-4.2.22.Final.jar: bd9c14c9018d176022d80384d0a940321aea07d7
+  netty-common-4.2.22.Final.jar: 63cdac8de24cdd949b7afc53a25fc43d7fed8fbb
+  netty-handler-4.2.22.Final.jar: e333bab890e9a2fdbd2b780e4b1f7ce8250d8e3c
+  netty-handler-proxy-4.2.22.Final.jar: 28760c21c2cca9fcd3b83c6927724d928ee3e2e3
+  netty-resolver-4.2.22.Final.jar: 4b07eb24aa0b9cdf04c751648dbefb9ee9a81e50
+  netty-resolver-dns-4.2.22.Final.jar: 474a391dd230a7e1b056b16123b028efb04326aa
   netty-tcnative-classes-2.0.81.Final.jar: 31a9794a9fd168a0ba787afd0ab66a6dfc4a95de
-  netty-transport-4.1.137.Final.jar: 8a4a3d0e953076c63c15eac6d0d1a5f5856cae16
-  netty-transport-native-unix-common-4.2.16.Final.jar: 3cf32390f1b80af890ac44aa0698c2ff58c2a4d7
+  netty-transport-4.2.22.Final.jar: 0a44b4e760d903af3e12da45f718118b7699d751
+  netty-transport-native-unix-common-4.2.22.Final.jar: b088b42ec8f9e45a7cdf5a6dc9da4e7f1ba03f95
   perfmark-api-0.27.0.jar: f86f575a41b091786a4b027cd9c0c1d2e3fc1c01
   proto-google-common-protos-2.64.1.jar: a71d9a9867ed792e54e893b8c7864a0ba1b022cf
   protobuf-java-3.25.9.jar: 64cdd0aac23f3c05740b6e6a15b041353cf6ffaa

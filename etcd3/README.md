@@ -9,6 +9,8 @@ state, watch keys, and coordinate jobs against an etcd cluster with minimal setu
 opack install etcd3
 ```
 
+Version `20261215` aligns the bundled Netty modules on `4.2.22.Final` and fixes watch callback selection with jetcd `0.8.8`.
+
 ## Connecting
 
 ```javascript

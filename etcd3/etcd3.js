@@ -87,7 +87,7 @@ ow.ch.__types.etcd3 = {
             };
             var _watchOpt = Packages.io.etcd.jetcd.options.WatchOption.newBuilder().withRange(_ZERO).build();
             var _watchClient = this.__channels[aName].client.getWatchClient();
-            this.__channels[aName].watcher = _watchClient.watch(_ZERO, _watchOpt, response => {
+            this.__channels[aName].watcher = _watchClient["watch(io.etcd.jetcd.ByteSequence,io.etcd.jetcd.options.WatchOption,java.util.function.Consumer)"](_ZERO, _watchOpt, response => {
                 var setActions = [], unsetActions = [];
                 var events = response.getEvents();
                 for (var oo = 0; oo < events.size(); oo++) {
