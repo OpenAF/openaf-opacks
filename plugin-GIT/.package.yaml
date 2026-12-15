@@ -2,7 +2,7 @@ author: Nuno Aguiar
 scripts:
   preerase: ''
   posterase: ''
-  preinstall: if (Number(ow.format.getJavaVersion().replace(/^1\./, "").replace(/(\d+).*/, "$1")) < 11) throw("Only supported Java >= 11")
+  preinstall: if (java.lang.Runtime.version().feature() < 25) throw("plugin-GIT requires Java 25 or newer (JGit 8)")
   postinstall: ''
 keywords:
 - openaf
@@ -18,7 +18,7 @@ name: plugin-GIT
 main: ''
 mainJob: ''
 license: https://github.com/OpenAF/openaf-opacks/blob/master/LICENSE
-version: '20261119'
+version: '20261215'
 dependencies:
   openaf: '>=20230704'
 files:
@@ -27,22 +27,20 @@ files:
 - .package.yaml
 - JavaEWAH-1.2.3.jar
 - README.md
-- commons-codec-1.22.1.jar
 - compile.yaml
-- org.eclipse.jgit-7.8.1.202611041320-r.jar
+- org.eclipse.jgit-8.0.0.202612020050-r.jar
 - plugin-git.jar
-- slf4j-api-2.0.18.jar
+- src/openaf/plugins/GIT$Credentials.class
 - src/openaf/plugins/GIT.class
 - src/openaf/plugins/GIT.java
 filesHash:
-  .maven.yaml: 04516b3b6b097b47713e84cb52f1fbda6c3a1af5
-  .odoc.db: a5c0dd5cde9abcbba7c2dedf1b1e12d684a03173
+  .maven.yaml: 930661095aa15e15237fb7c22a92ca795b944a92
+  .odoc.db: f43979d74132f74c102843a4a299d286090c1ec7
   JavaEWAH-1.2.3.jar: 13a27c856e0c8808cee9a64032c58eee11c3adc9
-  README.md: 011be36e1d91b0821155c5d20acef18bbcb5203d
-  commons-codec-1.22.1.jar: da09bcdb330deef7cfee70f30c6889fda70d5ebf
+  README.md: eddad4fde09c6e641504e266dace3dc4e8a13df1
   compile.yaml: 8cba5f4eac9724a275b3c9f1484ae8bc3f950cc2
-  org.eclipse.jgit-7.8.1.202611041320-r.jar: d5b20c74d3ceb81a4aaba56e4d5e9e875931db9a
-  plugin-git.jar: 00e9865c8fe9dceb105f6014e5ab23526c5e1357
-  slf4j-api-2.0.18.jar: 78a9e7a37cd6360e0b818e86341b24123d28d4df
-  src/openaf/plugins/GIT.class: d7d5caf6148eeea0a006d923101b4c940cd0d52f
-  src/openaf/plugins/GIT.java: 07dfe293e47804f434c22ef1013a3ee6ec798e11
+  org.eclipse.jgit-8.0.0.202612020050-r.jar: 3bdb265a3dddb0a384236b78dc2df179b13a830e
+  plugin-git.jar: fcae3b157eb073cd260076175aac642e51cc7cdd
+  src/openaf/plugins/GIT$Credentials.class: 453ebce27b0074d8fa13ff33d8e30ab3a5931dbd
+  src/openaf/plugins/GIT.class: d3eab9e33acf577519c80d6f2424b12d46254089
+  src/openaf/plugins/GIT.java: 264446a1d9bba3500642aac4ea6a0d5dc49a8837

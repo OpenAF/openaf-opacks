@@ -14,9 +14,6 @@ import org.eclipse.jgit.api.FetchCommand;
 import org.eclipse.jgit.api.Git;
 import org.eclipse.jgit.api.Status;
 import org.eclipse.jgit.api.TransportCommand;
-import org.eclipse.jgit.api.errors.GitAPIException;
-import org.eclipse.jgit.api.errors.InvalidRemoteException;
-import org.eclipse.jgit.api.errors.TransportException;
 import org.eclipse.jgit.transport.UsernamePasswordCredentialsProvider;
 import org.eclipse.jgit.lib.Ref;
 import org.eclipse.jgit.revwalk.RevCommit;
@@ -57,13 +54,11 @@ public class GIT extends ScriptableObject {
 	 * </odoc>
 	 */
 	@JSConstructor
-	public void newGIT(Object dir, Object alogin, Object apass) throws IOException { 	
-		// Remove JGit logging except for errors
-		//((org.slf4j.helpers.NOPLogger) LoggerFactory.getLogger(org.eclipse.jgit.util.FS.class)).setLevel(ch.qos.logback.classic.Level.ERROR);
-		//((ch.qos.logback.classic.Logger) LoggerFactory.getLogger(org.eclipse.jgit.util.FS.class)).setLevel(ch.qos.logback.classic.Level.ERROR);
-		//((ch.qos.logback.classic.Logger) LoggerFactory.getLogger(org.eclipse.jgit.util.FS_Win32.class)).setLevel(ch.qos.logback.classic.Level.ERROR);
-		//((ch.qos.logback.classic.Logger) LoggerFactory.getLogger(org.eclipse.jgit.util.FS_Win32_Cygwin.class)).setLevel(ch.qos.logback.classic.Level.ERROR);
-		//((ch.qos.logback.classic.Logger) LoggerFactory.getLogger(org.eclipse.jgit.util.FS_POSIX.class)).setLevel(ch.qos.logback.classic.Level.ERROR);
+	public void newGIT(Object dir, Object alogin, Object apass) throws IOException {
+		int major = Runtime.version().feature();
+		if (major < 25) {
+			throw new IllegalStateException("plugin-GIT requires Java 25 or newer (JGit 8). Detected Java " + major);
+		}
 		open(dir);
 		if (alogin != null && !(alogin instanceof Undefined) &&
 			apass != null && !(apass instanceof Undefined)) {
@@ -93,7 +88,7 @@ public class GIT extends ScriptableObject {
 	 * </odoc>
 	 */
 	@JSFunction
-	public void init(Object dir) throws IllegalStateException, GitAPIException {
+	public void init(Object dir) throws Exception {
 		if (!(dir instanceof Undefined) && !((String) dir).equals("")) {
 			git = Git.init().setDirectory(new File((String) dir)).call();
 		}
@@ -107,15 +102,15 @@ public class GIT extends ScriptableObject {
 	 * </odoc>
 	 */
 	@JSFunction
-	public void clone(Object aURL, Object dir, boolean cloneAll, Object branch, String aUser, String aPass) throws InvalidRemoteException, TransportException, GitAPIException {
+	public void clone(Object aURL, Object dir, boolean cloneAll, Object branch, String aUser, String aPass) throws Exception {
 		if (!(dir instanceof Undefined) && !((String) dir).equals("") && !(aURL instanceof Undefined) && !((String) aURL).equals("")) {
-			CloneCommand clone = ((CloneCommand) setCred(Git.cloneRepository())).setURI((String) aURL).setDirectory(new File((String) dir));
+			CloneCommand clone = setCred(Git.cloneRepository()).setURI((String) aURL).setDirectory(new File((String) dir));
 			if (!(branch instanceof Undefined) && !((String) branch).equals("")) {
 				clone = clone.setBranchesToClone(Collections.singleton((String) branch));
 				clone = clone.setBranch((String) branch);
 				clone = clone.setCloneAllBranches(cloneAll);
 			}
-			if (aUser != null && aPass != null) clone.setCredentialsProvider(new UsernamePasswordCredentialsProvider(AFCmdBase.afc.dIP(aUser), AFCmdBase.afc.dIP(aPass)));
+			if (aUser != null && aPass != null) Credentials.apply(clone, AFCmdBase.afc.dIP(aUser), AFCmdBase.afc.dIP(aPass));
 			git = clone.call();
 		}
 	}
@@ -209,14 +204,21 @@ public class GIT extends ScriptableObject {
 		return git;
 	}
 	
-	protected TransportCommand<?, ?> setCred(TransportCommand<?, ?> c) {
-		if (login != null & pass != null) {
-			c.setCredentialsProvider(new UsernamePasswordCredentialsProvider(login, pass));
+	// Keep JGit transport types out of the plugin's method signatures and verifier
+	// so older JVMs can reach the version check before loading JGit.
+	private <T> T setCred(T command) {
+		if (login != null && pass != null) {
+			Credentials.apply(command, login, pass);
 		}
-		
-		return c;
+		return command;
 	}
-	
+
+	private static class Credentials {
+		static void apply(Object command, String user, String password) {
+			((TransportCommand<?, ?>) command).setCredentialsProvider(new UsernamePasswordCredentialsProvider(user, password));
+		}
+	}
+
 	/**
 	 * <odoc>
 	 * <key>GIT.push()</key>
@@ -257,7 +259,7 @@ public class GIT extends ScriptableObject {
 	@JSFunction
 	public void fetch(Object aRemote) throws Exception {
 		if (git != null) {
-			FetchCommand fetch = (FetchCommand) setCred(git.fetch());
+			FetchCommand fetch = setCred(git.fetch());
 			if (!(aRemote instanceof Undefined) && !((String) aRemote).equals("")) {
 				fetch = fetch.setRemote((String) aRemote);
 			}
