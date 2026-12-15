@@ -20,7 +20,7 @@ name: Tika
 main: ''
 mainJob: ''
 license: https://github.com/OpenAF/openaf-opacks/blob/master/LICENSE
-version: '20261201'
+version: '20261215'
 dependencies:
   openaf: '>=20260918'
 files:
@@ -31,16 +31,16 @@ files:
 - SparseBitSet-1.3.jar
 - apache-mime4j-core-0.8.15.jar
 - apache-mime4j-dom-0.8.15.jar
-- bcjmail-jdk18on-1.86.jar
-- bcpkix-jdk18on-1.86.jar
-- bcprov-jdk18on-1.86.jar
-- bcutil-jdk18on-1.86.jar
+- bcjmail-jdk18on-1.87.jar
+- bcpkix-jdk18on-1.87.jar
+- bcprov-jdk18on-1.87.jar
+- bcutil-jdk18on-1.87.jar
 - build.sh
-- commonmark-0.31.0.jar
-- commonmark-ext-gfm-strikethrough-0.31.0.jar
-- commonmark-ext-gfm-tables-0.31.0.jar
+- commonmark-0.33.0.jar
+- commonmark-ext-gfm-strikethrough-0.33.0.jar
+- commonmark-ext-gfm-tables-0.33.0.jar
 - commons-exec-1.6.0.jar
-- commons-secure-xml-1.1.0.jar
+- commons-secure-xml-1.1.1.jar
 - curvesapi-1.08.jar
 - fontbox-3.0.8.jar
 - jackcess-5.0.4.jar
@@ -48,7 +48,7 @@ files:
 - jai-imageio-core-1.4.0.jar
 - java-libpst-0.9.3.jar
 - jbig2-imageio-3.0.5.jar
-- jsoup-1.23.2.jar
+- jsoup-1.24.1.jar
 - lib/tika-office-parts.jar
 - log4j-api-2.26.1.jar
 - log4j-to-slf4j-2.26.1.jar
@@ -58,46 +58,47 @@ files:
 - pdfbox-io-3.0.8.jar
 - pdfbox-tools-3.0.8.jar
 - picocli-4.7.7.jar
-- poi-5.5.1.jar
-- poi-ooxml-5.5.1.jar
-- poi-scratchpad-5.5.1.jar
+- poi-6.0.0.jar
+- poi-ooxml-6.0.0.jar
+- poi-scratchpad-6.0.0.jar
 - slf4j-api-2.1.0-alpha1.jar
 - src/openaf/tika/OfficeParts.java
-- tika-core-4.2.0.jar
-- tika-encoding-detector-mojibuster-4.2.0.jar
-- tika-ml-core-4.2.0.jar
-- tika-parser-datauri-commons-4.2.0.jar
-- tika-parser-html-module-4.2.0.jar
-- tika-parser-image-module-4.2.0.jar
-- tika-parser-mail-module-4.2.0.jar
-- tika-parser-microsoft-module-4.2.0.jar
-- tika-parser-ocr-module-4.2.0.jar
-- tika-parser-pdf-module-4.2.0.jar
-- tika-parser-text-module-4.2.0.jar
-- tika-parser-xml-module-4.2.0.jar
-- tika-parser-xmp-commons-4.2.0.jar
-- tika-parser-zip-commons-4.2.0.jar
-- tika-serialization-4.2.0.jar
+- tika-core-4.3.0.jar
+- tika-encoding-detector-mojibuster-4.3.0.jar
+- tika-ml-core-4.3.0.jar
+- tika-parser-datauri-commons-4.3.0.jar
+- tika-parser-html-module-4.3.0.jar
+- tika-parser-image-module-4.3.0.jar
+- tika-parser-mail-module-4.3.0.jar
+- tika-parser-microsoft-module-4.3.0.jar
+- tika-parser-ocr-module-4.3.0.jar
+- tika-parser-pdf-module-4.3.0.jar
+- tika-parser-text-module-4.3.0.jar
+- tika-parser-xml-module-4.3.0.jar
+- tika-parser-xmp-commons-4.3.0.jar
+- tika-parser-zip-commons-4.3.0.jar
+- tika-readability-4.3.0.jar
+- tika-serialization-4.3.0.jar
 - tika.js
-- xmlbeans-5.3.0.jar
+- xmlbeans-5.4.1.jar
 - xmpcore-6.1.11.jar
 filesHash:
   .gitignore: 1d997f3b74c461ad7d7e0abaa3081d92f0b77079
-  .maven.yaml: 6154b895bb6820688ce9b8a0d67e9a8a277695cb
+  .maven.yaml: 79f726f37e16d26558e48cd0dbf32471c4365f25
   README.md: 4747acb4a6e757208b53f654d2a9e511592ec1b8
   SparseBitSet-1.3.jar: 533eac055afe3d5f614ea95e333afd6c2bde8f26
   apache-mime4j-core-0.8.15.jar: e9846d6d34c941907376174f7ac691ca7ea7d7ad
   apache-mime4j-dom-0.8.15.jar: e7af2b28a958399d853154cfac0e9725cb6d4a14
-  bcjmail-jdk18on-1.86.jar: c2adf2980471bf5ffbd5ef3afdc6cc419ae2b1f3
-  bcpkix-jdk18on-1.86.jar: fb5ea65959db10fe5d61148bb2b77f6e231455b1
-  bcprov-jdk18on-1.86.jar: 830c8467bed8e4c1148262386b09fc42aedcf262
-  bcutil-jdk18on-1.86.jar: 2c8e77f5601c2b84c8773af4caf403a34daca357
+  bcjmail-jdk18on-1.87.jar: 39a7523ac688635d4001f3ff7f18ec1182b7ed05
+  bcpkix-jdk18on-1.87.jar: ce798f0dafb058963024bbe1096f77192cf3edd7
+  bcprov-jdk18on-1.87.jar: 3cf2bbc1280a743fd3d4d7d556883c13e5d28be5
+  bcutil-jdk18on-1.87.jar: 90400832bd1c3395f354775c0a3f18bd552fccff
   build.sh: 32f7bdcd3acde75e1e0888c6f89d5d1934630074
-  commonmark-0.31.0.jar: cfbbd6942749ed63e6595dad27818f10f989018c
-  commonmark-ext-gfm-strikethrough-0.31.0.jar: a3053f4bb5207f3e6876db0a5a3cb75a82784eab
-  commonmark-ext-gfm-tables-0.31.0.jar: 5120fa43776ca66dadf8193237d9a6bbfd9b9fc7
+  commonmark-0.33.0.jar: b9c6dff39b5c048037ddfd1510e9ce37ee119d1e
+  commonmark-ext-gfm-strikethrough-0.33.0.jar: e301252a6e4df1f880f4429414cac49c1ae685ac
+  commonmark-ext-gfm-tables-0.33.0.jar: c3171b9eaac2888a4ccdd5098d9c5dd3ff77ad90
   commons-exec-1.6.0.jar: d24a2fd672c3c278e60388bef656d9d89cf9df4f
-  commons-secure-xml-1.1.0.jar: 4b8d6a78eb5ba294841aa74d5f1b733956640733
+  commons-secure-xml-1.1.1.jar: 2e56aa2da54847d3f7326c45f162e5afc07b57dc
   curvesapi-1.08.jar: 3d3d36568154059825089b289dcfca481fe44e2c
   fontbox-3.0.8.jar: e9f4225dc564b212ecdc31d1574f2d0c1dc3ad30
   jackcess-5.0.4.jar: 94ea54ba0575789473dccd375a39841378825376
@@ -105,7 +106,7 @@ filesHash:
   jai-imageio-core-1.4.0.jar: fb6d79b929556362a241b2f65a04e538062f0077
   java-libpst-0.9.3.jar: 928a6698850cd89577d28201ff1ac443bb339d2b
   jbig2-imageio-3.0.5.jar: 6e857678510425518c9082fe46c677068bd4257d
-  jsoup-1.23.2.jar: 514805efcc430bfb04e82f20bb998e39e3fd5c9c
+  jsoup-1.24.1.jar: 03ee34e547542332c4599725028992a3e825d70e
   lib/tika-office-parts.jar: b01e698cfcfb707f918df462f723fbf842687e3b
   log4j-api-2.26.1.jar: b9864ed8d0c01f65f3b0bf70f1447e5cc1b49c24
   log4j-to-slf4j-2.26.1.jar: a5100727b898c513fda177a4f388299a5fe5955f
@@ -115,26 +116,27 @@ filesHash:
   pdfbox-io-3.0.8.jar: 0953f459ebc08048b75afc3e823aea2e0466a01b
   pdfbox-tools-3.0.8.jar: 8edc572b415d9c394aa57d48a727ab7ca6a176f8
   picocli-4.7.7.jar: 82bcae3dc45ddeb08b4954e2f596772a42219715
-  poi-5.5.1.jar: 613d253b6f5f0849dd68fed043a7fb4b005e63a0
-  poi-ooxml-5.5.1.jar: ff561a9cab46bfe95667d5085580fefb2353fdaf
-  poi-scratchpad-5.5.1.jar: 3b5d92ccc2ddb9e17946b22b0ea504c5a33126b5
+  poi-6.0.0.jar: f9573a63c071ee6dc8144414caef534d46234bf2
+  poi-ooxml-6.0.0.jar: 3d1987ae66a92668be530256346e63adf271952e
+  poi-scratchpad-6.0.0.jar: 809b66ab61d88a2d58e73be36ef27365b33dcbc1
   slf4j-api-2.1.0-alpha1.jar: 4e2525fc4327cc553c52e3937427c7cf2114735f
   src/openaf/tika/OfficeParts.java: 18de4200fe472cbfe43ecfb5fbf6ebcf3f06fd4e
-  tika-core-4.2.0.jar: c8b60b00e363d804afba9e2a89251a5fdcd9447c
-  tika-encoding-detector-mojibuster-4.2.0.jar: 4db7559f7556d5b4f87aee64750b93de4a6d4cec
-  tika-ml-core-4.2.0.jar: 27e7a6b552b428b317ba88ded6172031d1358981
-  tika-parser-datauri-commons-4.2.0.jar: 4742f741b2cae67f65eafe30526ca52dddd7257d
-  tika-parser-html-module-4.2.0.jar: 5299f67ad2aa4aeaa9767c1d76bd7c479056d52e
-  tika-parser-image-module-4.2.0.jar: 402ab1bbb72d44e92092ba3c9696b9ee7ee638be
-  tika-parser-mail-module-4.2.0.jar: 0b278fab162189832858214e743eb021aed1f359
-  tika-parser-microsoft-module-4.2.0.jar: e8f9e81f40514b984f445761701d3f0331d2c569
-  tika-parser-ocr-module-4.2.0.jar: c1acf5d53b2fcfbcbfb3d740b4feb43682af0bd1
-  tika-parser-pdf-module-4.2.0.jar: d37d6474c594789a8587fdff0a1f83ff7b951370
-  tika-parser-text-module-4.2.0.jar: 8863098fb20929817a40a058ebe1a184b4caa41e
-  tika-parser-xml-module-4.2.0.jar: c8c8c7b391b2df2e1f07b07a9b57b90b9cb2a86c
-  tika-parser-xmp-commons-4.2.0.jar: c29ada10eae8cb5f58ab9133319ba58e0eb6904d
-  tika-parser-zip-commons-4.2.0.jar: 45fe5fabbb265bf54968e9ddcbbf984b4a641fc6
-  tika-serialization-4.2.0.jar: 066fef22822a53723954c5d7e254418f52241f6c
+  tika-core-4.3.0.jar: c6dc6a7e1d4df169b01e2d4fea8f2fc1dc214a37
+  tika-encoding-detector-mojibuster-4.3.0.jar: d1435fab520650997b760bcfe7e8f042265d499b
+  tika-ml-core-4.3.0.jar: c400487bdf17eceb8691149ac35fee02ce862de4
+  tika-parser-datauri-commons-4.3.0.jar: 0281d78ae9d89882827ada0a6e0e75aea97faed5
+  tika-parser-html-module-4.3.0.jar: 4222466f47213c38b57492dcf3dcfb90d68cdd82
+  tika-parser-image-module-4.3.0.jar: e6fe65d9e5b5647f262bb259d50f4ce708b7a799
+  tika-parser-mail-module-4.3.0.jar: d7b922bd6c1752c6af38219d82f03499ca7e0b6b
+  tika-parser-microsoft-module-4.3.0.jar: 84c1f1b3fef1009c4fb65200c690036291166780
+  tika-parser-ocr-module-4.3.0.jar: 3300071afc130c51695e5ab5cba36c20d5b36d28
+  tika-parser-pdf-module-4.3.0.jar: 86449b3bfd3b65a34da67640caee78ade719933f
+  tika-parser-text-module-4.3.0.jar: 58c47a55ca6d916be4d10bbd1bb09740c8030f59
+  tika-parser-xml-module-4.3.0.jar: 85c299ce02495a29e294bb05e37562b98ee32977
+  tika-parser-xmp-commons-4.3.0.jar: fdec8f1cca0d49e1901d7f1e7372fb074fdd16bf
+  tika-parser-zip-commons-4.3.0.jar: e8fba9536940bdc3c00f8402cf2f75daf4add6eb
+  tika-readability-4.3.0.jar: 296642f53538a6ea594877b52d67c7732b3569c9
+  tika-serialization-4.3.0.jar: 4310749561ee3cce545ba9c647ee4355ba3f05f9
   tika.js: 08f6d7c56b80452e205f0c257da80e5fe440d836
-  xmlbeans-5.3.0.jar: f93c3ba820d7240b7fec4ec5bc35e7223cc6fc1f
+  xmlbeans-5.4.1.jar: 7a7f86b1c0b4cf30081d0c99ec8f7303208d555e
   xmpcore-6.1.11.jar: 852f14101381e527e6d43339d7db1698c970436c
