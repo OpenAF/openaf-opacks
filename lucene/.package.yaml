@@ -21,7 +21,7 @@ name: lucene
 main: ''
 mainJob: ''
 license: https://github.com/OpenAF/openaf-opacks/blob/master/LICENSE
-version: '20261107'
+version: '20261215'
 dependencies:
   openaf: '>=20250926'
 files:
@@ -29,23 +29,23 @@ files:
 - .odoc.db
 - .package.yaml
 - README.md
-- lucene-analysis-common-10.6.0.jar
-- lucene-core-10.6.0.jar
-- lucene-facet-10.6.0.jar
-- lucene-queries-10.6.0.jar
-- lucene-queryparser-10.6.0.jar
-- lucene-sandbox-10.6.0.jar
+- lucene-analysis-common-10.6.1.jar
+- lucene-core-10.6.1.jar
+- lucene-facet-10.6.1.jar
+- lucene-queries-10.6.1.jar
+- lucene-queryparser-10.6.1.jar
+- lucene-sandbox-10.6.1.jar
 - lucene.js
 - oJobLucene.yaml
 filesHash:
-  .maven.yaml: 7f8174ae73b7db36f2c8df6af43b12da7dcc72f2
+  .maven.yaml: 36565ab1a4b53b26ae8206d39d7c5483bfb3791e
   .odoc.db: 7b8dfc21edad884f6a066b7db024cdd12e2deb8d
   README.md: c83411ed6bd79c7589a5556639c24ac570227d9b
-  lucene-analysis-common-10.6.0.jar: 6fdac3ee258dee964d713abf87de4cf8544a03f8
-  lucene-core-10.6.0.jar: 9b71af62d7d3b5b99235187514a0d4d74817ccdd
-  lucene-facet-10.6.0.jar: d40468f8b6783cb1f04fa94ce7e68a34864d9a01
-  lucene-queries-10.6.0.jar: fec87302cc5578a3f9a2452c1b0d5d803a7906fe
-  lucene-queryparser-10.6.0.jar: 650d54ee3e1f5db8a22a00f395d801a53a76bab6
-  lucene-sandbox-10.6.0.jar: c1831e6e8a758bfc44440418aa7999599f9759b9
+  lucene-analysis-common-10.6.1.jar: aa79f3d92099a94a9f9b64df4e7ccdf6b701fcfb
+  lucene-core-10.6.1.jar: 2783037c870ac9d35f5cfdd6192115e303304c2c
+  lucene-facet-10.6.1.jar: cd2d09eaaefab600a8b56bd897c8f8398396ecef
+  lucene-queries-10.6.1.jar: eabf7af58063c33cb9551a84274ee19b27248291
+  lucene-queryparser-10.6.1.jar: 9c4f4467864f6991233c4ef139b721b5c00e2516
+  lucene-sandbox-10.6.1.jar: 24960a871a6a5f06f92c614fbb3336b34840ebc2
   lucene.js: e1f57798e7c4249d11678ff86746e7a92e99e38e
   oJobLucene.yaml: 91bb37c691b95e357c0518a790ce12951593bffb
