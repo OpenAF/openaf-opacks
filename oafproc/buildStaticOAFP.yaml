@@ -44,10 +44,28 @@ jobs:
     args.outputFile = (isDef(args.output) ? args.output : args.path + "/oafp")
 
     args.replace = {}
-    var _rcode = io.listFiles(args.file).files.map(f => {
-      return "'docs/" + f.filename + "':af.fromBytes2String(io.gunzip(af.fromBase64(\"" + af.fromBytes2String(af.toBase64Bytes(io.gzip(io.readFileBytes(args.file + "/" + f.filename)))) + "\")))"
-    }).join(",\n")
-    args.replace["// ---"] = "// ---\nconst _oafphelp={" + _rcode + "};"
+    var pages = {}
+    io.listFiles(args.file).files.forEach(f => {
+      if (f.isFile) pages["docs/" + f.filename] = af.fromBytes2String(af.toBase64Bytes(io.gzip(io.readFileBytes(f.filepath))))
+    })
+    // Keep direct property access for loadOAFP users and only inflate requested pages.
+    args.replace["// ---"] = `// ---
+    const _oafphelp = (pages => {
+      var docs = {}
+      Object.keys(pages).forEach(key => {
+        var store = text => {
+          Object.defineProperty(docs, key, {value:text, writable:true, configurable:true, enumerable:true})
+          delete pages[key]
+          return text
+        }
+        Object.defineProperty(docs, key, {
+          enumerable:true, configurable:true,
+          get:() => store(af.fromBytes2String(io.gunzip(af.fromBase64(pages[key])))),
+          set:store
+        })
+      })
+      return docs
+    })(${JSON.stringify(pages)});`
 
     log("Adding USAGE.md contents...")
   to   :  

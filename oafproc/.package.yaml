@@ -112,7 +112,7 @@ name: oafproc
 main: oafp.js
 mainJob: ''
 license: https://github.com/OpenAF/openaf-opacks/blob/master/LICENSE
-version: '20261210'
+version: '20261216'
 dependencies:
   openaf: '>=20240812'
 files:
@@ -130,13 +130,13 @@ files:
 - src/oafp.source.js
 filesHash:
   README.md: 275625c6c21ff1bf721c6e7f7c0142250a53ca64
-  buildStaticOAFP.yaml: 791ff6e12542fef38b6082e044913e07dc0556b8
+  buildStaticOAFP.yaml: 2019d75c7fe6db436dfcc93bb3becd252e0f561c
   docs/EXAMPLES.md: 2236896f030b0fb0d4059b220360bf53ba27617f
   docs/FILTERS.md: 4645621cc153655c1da8be6de233e8dbcadac0da
   docs/JAVA-DIAGNOSTICS.md: 0fde9c3c419dbb5dface7943cefeb2577e722750
   docs/JSON-SCHEMA.md: d1555c9526b284a23f8249757eb4f159a563b51c
   docs/TEMPLATE.md: 1870a1d6b9e90594eb62e0f33aaaab25084fe59a
-  docs/USAGE.md: bdb11f8edcda1c08567df161d8055d27fa4eac99
-  oafp.js: aec4bfdc5b60d40ba9fe44e329f8ca6cab54a01f
+  docs/USAGE.md: 1487feae81248a5f6cc5471e0467abf469d12d57
+  oafp.js: 29a38f72f308eb03ea8e4528669293ef0bc9f039
   oafp.yaml: b5450fc1d53df63262afba65f9f6b70ce8e6ba1d
-  src/oafp.source.js: 9749c229ef2d74d64daf085aad0bb795c5455312
+  src/oafp.source.js: 74e5316975a09cb6914482892bb73706fafc8362

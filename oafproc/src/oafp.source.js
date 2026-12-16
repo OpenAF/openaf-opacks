@@ -1,6 +1,8 @@
 var _params = processExpr(" ")
 // Author : Nuno Aguiar
-const oafp = params => {
+const oafp = (() => {
+// Build inserts shared, stateless factories here.
+return params => {
 if (isUnDef(params) || isDef(params.____ojob)) return 
 
 // Resolve opt-in request parameters before defaults and source dispatch.
@@ -472,7 +474,7 @@ const _print = m => _progressGuard(() => {
                     oafp(_m)
                 }
             } else {
-                if (toBoolean(params.pause) && isDef(ow.format.string.pauseString) && isString(m)) {
+                if (toBoolean(params.pause) && isDef(ow.loadFormat().string.pauseString) && isString(m)) {
                     ow.format.string.pauseString(m)
                 } else {
                     print(m)
@@ -689,17 +691,23 @@ const _clearTmpMsg = () => _progressGuard(() => {
     _eraseProgress()
 })
 const _withProgress = fn => {
-    if (!_progressEnabled() || !isFunction(ow.format.progressReport)) return fn()
+    if (!_progressEnabled()) return fn()
     _progressLock = new java.util.concurrent.locks.ReentrantLock()
     var unicode = /utf-?8/i.test(String(_cs || java.lang.System.getProperty("file.encoding")))
     var frames = unicode ? ["•", "◦", "·", "◦"] : ["-", "\\", "|", "/"]
-    try {
-        return ow.format.progressReport(fn, () => _progressGuard(() => {
+    // Wake the indicator immediately at EOF instead of waiting for the next refresh.
+    var stopped = new java.util.concurrent.CountDownLatch(1)
+    var indicator = $do(() => {
+        while (!stopped["await"](150, java.util.concurrent.TimeUnit.MILLISECONDS)) _progressGuard(() => {
             if (!_progressActive || now() - _progressStart < 250) return
             printErrnl("\r\u001b[2K" + frames[_progressFrame++ % frames.length] + " " + _progressText)
             _progressVisible = true
-        }), 150)
-    } finally { _clearTmpMsg() }
+        })
+    })
+    try { return fn() } finally {
+        stopped.countDown()
+        try { $doWait(indicator) } finally { _clearTmpMsg() }
+    }
 }
 
 // Shared DSV rendering for ordinary output and the file-list writer.
@@ -1001,7 +1009,8 @@ const _jsonLineFramer = () => {
 }
 
 // All codecs leave caller-owned streams open. The fallback keeps older runtimes usable.
-const _codecs = typeof __streamCodec != "undefined" ? __streamCodec : (() => {
+// BEGIN deferred legacyCodecs
+const _legacyCodecs = () => {
   var IO = Packages.org.apache.commons.io, Codec = Packages.org.apache.commons.codec.binary
   var charset = value => java.nio.charset.Charset.forName(String(value || java.nio.charset.Charset.defaultCharset().name()))
   var use = (resources, fn) => {
@@ -1087,7 +1096,9 @@ const _codecs = typeof __streamCodec != "undefined" ? __streamCodec : (() => {
       return use([zipped], () => copy(zipped, o))
     })
   }
-})()
+}
+// END deferred legacyCodecs
+const _codecs = typeof __streamCodec != "undefined" ? __streamCodec : _legacyCodecs()
 
 const _codecDestination = (fn, stage) => {
     // Finish reading before replacing/appending a file: input and output may be aliases,
@@ -1277,7 +1288,9 @@ const _codecInput = (res, options, gzip) => {
 }
 
 // Each GC pattern owns its capture mapping; parser state belongs to one input.
+// BEGIN deferred javaGC
 const _javaGCParser = () => {
+    ow.loadFormat()
     var bytes = value => ow.format.fromBytesAbbreviation(value + "B")
     var fields = (result, match, start, names) => {
         names.forEach((name, i) => { result[name] = bytes(match[start + i]) })
@@ -1361,6 +1374,7 @@ const _javaGCFramer = () => {
     frame.end = emit => flush(emit)
     return frame
 }
+// END deferred javaGC
 
 // Interactive description: OpenAF owns parsing, prompts, queries and rendering.
 // Line-oriented readers share one bounded explorer session per input run.
@@ -1391,6 +1405,7 @@ const _withIDescSample = fn => {
     if (sample.rows.length) open(true)
     else if (sample.used) _progressGuard(() => { _eraseProgress(); printErr("No more records") })
 }
+// BEGIN deferred explorer
 const _idesc = (value, file, ui, batch) => {
     var cfg = {page:20, depth:3, string:200, bytes:16777216, nodes:100000}
     Object.keys(cfg).forEach(k => {
@@ -2426,6 +2441,7 @@ const _idesc = (value, file, ui, batch) => {
     return api
 }
 
+// END deferred explorer
 const _idescUI = () => {
     if (typeof askConsole != "function") throw "idesc requires OpenAF askConsole/askChoose UI support; rebuild/update OpenAF"
     var ui = askConsole(), terminal = ui.console.getConsoleReader().getTerminal().unwrap(), last = 0
@@ -2497,6 +2513,7 @@ const _idescSource = () => {
 
 // Java evidence helpers share invocation-local state with loop and pipe handlers.
 var _javaPrevious = Object.create(null)
+// BEGIN deferred diagnostics
 var _javaOptions = () => {
     var o = isMap(params.javaoptions) ? params.javaoptions : (isString(params.javaoptions) ? _fromJSSLON(params.javaoptions) : {})
     return Object.assign({isolated:true}, o)
@@ -2691,11 +2708,11 @@ var _javaHPROF = () => {
     case "path": return _javaAPI("hprofPath")(params.hprofindex, params.hprofid, o)
     }
 }
+// END deferred diagnostics
 
 // ---
 
 // Process params
-ow.loadFormat()
 
 var procParams = () => {
     params.format = params.output || params.format || params.out, params.type = params.input || params.type || params.in
@@ -2785,10 +2802,10 @@ const _formatHelp = (markdown, selector) => {
         })
         return header && separator && row ? [header, separator, row].join("\n") : "No documented function found for `help=filter=" + name.replace(/`/g, "") + "`. See `help=filters`."
     }
-    var request = selector.match(/^(in|out):(.*)$/i)
+    var request = selector.match(/^(in|out|transform):(.*)$/i)
     if (!request) return markdown
     var normalize = value => value.toLowerCase().replace(/[^a-z0-9]/g, "")
-    var direction = request[1].toLowerCase() == "in" ? "input" : "output"
+    var direction = ({in:"input", out:"output", transform:"transform"})[request[1].toLowerCase()]
     var lines = markdown.split(/\r?\n/), headings = [], fence
     lines.forEach((line, index) => {
         var marker = line.match(/^ {0,3}(`{3,}|~{3,})/)
@@ -2802,7 +2819,7 @@ const _formatHelp = (markdown, selector) => {
     })
     var sections = []
     headings.forEach((heading, index) => {
-        var option = heading.title.match(/^(.*?)\s+(input(?:\/output|\/transform)?|output)\s+options$/i)
+        var option = heading.title.match(/^(.*?)\s+(input(?:\/output|\/transform)?|output|transform)\s+options$/i)
         if (!option || option[2].toLowerCase().split("/").indexOf(direction) < 0 || normalize(option[1]) != normalize(request[2])) return
         var end = lines.length
         for (var next = index + 1; next < headings.length; next++) {
@@ -2814,14 +2831,17 @@ const _formatHelp = (markdown, selector) => {
 }
 
 const showHelp = () => {
-    __initializeCon()
+    if (params.out != "raw" || toBoolean(params.pause) || toBoolean(params.color) || java.lang.System.console() != null) {
+        ow.loadFormat()
+        __initializeCon()
+    }
 
     var _ff
     params.help = _$(params.help, "help").isString().default("")
 
     params.help = params.help.trim()
     var _filterSelector = /^filter=/i.test(params.help)
-    var _formatSelector = /^(in|out):/i.test(params.help)
+    var _formatSelector = /^(in|out|transform):/i.test(params.help)
     var _f
     switch(params.help.toLowerCase()) {
     case "filters" : _ff = "docs/FILTERS.md"; break
@@ -2853,7 +2873,7 @@ const showHelp = () => {
     if (isDef(_f) && io.fileExists(_f)) {
         __ansiColorFlag = true
 		__conConsole = true
-        if (isDef(ow.format.string.pauseString) && toBoolean(params.pause))
+        if (toBoolean(params.pause) && isDef(ow.format.string.pauseString))
             ow.format.string.pauseString( params.out == "raw" ? _formatHelp(io.readFileString(_f), params.help) + _customHelp : ow.format.withMD( _formatHelp(io.readFileString(_f), params.help) + _customHelp ) )
         else
             _print((isDef(params.out) && params.out == "raw") ? _formatHelp(io.readFileString(_f), params.help) + _customHelp : ow.format.withMD( _formatHelp(io.readFileString(_f), params.help) + _customHelp ))
@@ -2861,7 +2881,7 @@ const showHelp = () => {
         if (isDef(global._oafphelp) && isDef(global._oafphelp[_ff])) {
             __ansiColorFlag = true
             __conConsole = true
-            if (isDef(ow.format.string.pauseString) && toBoolean(params.pause))
+            if (toBoolean(params.pause) && isDef(ow.format.string.pauseString))
                 ow.format.string.pauseString( params.out == "raw" ? _formatHelp(global._oafphelp[_ff], params.help) + _customHelp : ow.format.withMD( _formatHelp(global._oafphelp[_ff], params.help) + _customHelp ) )
             else
                 _print((isDef(params.out) && params.out == "raw") ? _formatHelp(global._oafphelp[_ff], params.help) + _customHelp : ow.format.withMD( _formatHelp(global._oafphelp[_ff], params.help) + _customHelp))
@@ -2869,7 +2889,7 @@ const showHelp = () => {
             if (isString(_oafhelp_libs[params.help])) {
                 __ansiColorFlag = true
                 __conConsole = true
-                if (isDef(ow.format.string.pauseString) && toBoolean(params.pause))
+                if (toBoolean(params.pause) && isDef(ow.format.string.pauseString))
                     ow.format.string.pauseString( ow.format.withMD( _oafhelp_libs[params.help] ) )
                 else
                     _print((isDef(params.out) && params.out == "raw") ? _oafhelp_libs[params.help] : ow.format.withMD( _oafhelp_libs[params.help] ))
@@ -2883,6 +2903,7 @@ const showHelp = () => {
 }
 
 const showVersion = () => {
+    ow.loadFormat()
     var _ff = (getOPackPath("oafproc") || ".") + "/.package.yaml"
     var oafpv = (io.fileExists(_ff) ? io.readFileYAML(_ff).version : "(not available/embedded)")
     var _v = {
@@ -3470,6 +3491,7 @@ var _transformFns = {
     },
     "correcttypes"  : _r => {
         if (toBoolean(params.correcttypes) && isObject(_r)) {
+            if (isUnDef(ow.format)) ow.loadFormat()
             traverse(_r, (aK, aV, aP, aO) => {
                 switch(descType(aV)) {
                 case "number": if (isString(aV)) aO[aK] = Number(aV); break
@@ -3840,6 +3862,7 @@ var _transformFns = {
         return _r
     },
     "xjs": _r => {
+        if (isUnDef(ow.format)) ow.loadFormat()
         if (isString(params.xjs)) {
             if (io.fileExists(params.xjs)) {
                 var _t = io.readFileString(params.xjs)
@@ -3862,12 +3885,14 @@ var _transformFns = {
         return _r
     },
     "xfn": _r => {
+        if (isUnDef(ow.format)) ow.loadFormat()
         if (isString(params.xfn)) {
             var _f = new Function("args", "return " + params.xfn)
             return _f(_r)
         }
     },
     "xrjs": _r => {
+        if (isUnDef(ow.format)) ow.loadFormat()
         if (isString(params.xrjs) && isArray(_r)) {
             if (io.fileExists(params.xrjs)) {
                 let _t = io.readFileString(params.xrjs)
@@ -3891,6 +3916,7 @@ var _transformFns = {
         return _r
     },
     "xrfn": _r => {
+        if (isUnDef(ow.format)) ow.loadFormat()
         if (isString(params.xrfn) && isArray(_r)) {
             let _f = new Function("args", "return " + params.xrfn)
             return pForEach(_r, _f)
@@ -3923,6 +3949,7 @@ var _transformFns = {
         return _r
     },
     "field2date": _r => {
+        if (isUnDef(ow.format)) ow.loadFormat()
         let _lst = params.field2date.split(",").map(r => r.trim())
         traverse(_r, (aK, aV, aP, aO) => {
             if (_lst.indexOf(aP.length > 0 && !aP.startsWith("[") ? aP.substring(1) + "." + aK : aK) >= 0 && isNumber(aV) && aV > 0) {
@@ -3932,6 +3959,7 @@ var _transformFns = {
         return _r
     },
     "field2si": _r => {
+        if (isUnDef(ow.format)) ow.loadFormat()
         let _lst = params.field2si.split(",").map(r => r.trim())
         traverse(_r, (aK, aV, aP, aO) => {
             if (_lst.indexOf(aP.length > 0 && !aP.startsWith("[") ? aP.substring(1) + "." + aK : aK) >= 0 && isNumber(aV)) {
@@ -3941,6 +3969,7 @@ var _transformFns = {
         return _r
     },
     "field2byte": _r => {
+        if (isUnDef(ow.format)) ow.loadFormat()
         let _lst = params.field2byte.split(",").map(r => r.trim())
         traverse(_r, (aK, aV, aP, aO) => {
             if (_lst.indexOf(aP.length > 0 && !aP.startsWith("[") ? aP.substring(1) + "." + aK : aK) >= 0 && isNumber(aV)) {
@@ -3984,6 +4013,7 @@ var _transformFns = {
         return _r
     },
     "oaf": _r => {
+        if (isUnDef(ow.format)) ow.loadFormat()
         if (isString(params.oaf)) {
             let _t
             if (io.fileExists(params.oaf)) {
@@ -4396,7 +4426,7 @@ var _outputFns = new Map([
                     }
                 })
             })
-            let _out = ow.format.string.grid(_f, __, __, " ", true)
+            let _out = ow.loadFormat().string.grid(_f, __, __, " ", true)
             _print(_out)
         } else {
             _exit(-1, "Invalid grid parameter: '" + stringify(params.grid, __, "") + "'")
@@ -4412,7 +4442,7 @@ var _outputFns = new Map([
         var crt = k => params.envsprefix + k.replace(/[^a-zA-Z0-9_]/g, '_')
         var vcrt = v => String(v).indexOf(" ") >= 0 ? "\"" + v + "\"" : v
 
-        if (isUnDef(params.envscmd)) params.envscmd = (ow.format.isWindows() ? "set" : "export")
+        if (isUnDef(params.envscmd)) params.envscmd = (ow.loadFormat().isWindows() ? "set" : "export")
         params.envscmd = String(params.envscmd)
         if (toBoolean(params.envsnocmd)) params.envscmd = ""
 
@@ -4720,7 +4750,7 @@ var _outputFns = new Map([
             var sheet = xls.getSheet(_$(params.xlssheet, "xlssheet").isString().default("data"))
             params.xlsformat = _$(params.xlsformat, "xlsformat").or().isString().isMap().default("(bold: true, borderBottom: \"medium\", borderBottomColor: \"red\")")
             params.xlsformat = _fromJSSLON(params.xlsformat)
-            ow.format.xls.setTable(xls, sheet, "A", 1, ar, __, params.xlsformat)
+            ow.loadFormat().xls.setTable(xls, sheet, "A", 1, ar, __, params.xlsformat)
             xls.writeFile(params.xlsfile)
             xls.close()
     
@@ -4738,6 +4768,7 @@ var _outputFns = new Map([
         }
     }],
     ["oaf", (r, options) => {
+        ow.loadFormat()
         if (isUnDef(params.outoaf)) _exit(-1, "For out=oaf you need to provide a outoaf=...")
         if (isString(params.outoaf)) {
             let _t
@@ -4864,7 +4895,7 @@ var _inputFns = new Map([
                     if (h.trim().length == 0) return
                     if (!_headTitles) _linesvisual_header.push(h)
                     if ((!params.linesvisualheadsep && !_headTitles) || (_headTitles && params.linesvisualheadsep && !_headSep)) {
-                        let _mr = r.substring(lastPos).match(new RegExp(ow.format.escapeRE(h) + "(" + params.linesvisualsepre + "|$)"))
+                        let _mr = r.substring(lastPos).match(new RegExp(ow.loadFormat().escapeRE(h) + "(" + params.linesvisualsepre + "|$)"))
                         if (!isNull(_mr) && isDef(_mr.index)) {
                             _linesvisual_header_pos.push(lastPos + _mr.index)
                             lastPos += _mr[0].length
@@ -5199,7 +5230,7 @@ var _inputFns = new Map([
     ["sql", (r, options) => {
         if (isString(r)) {
             if (toBoolean(params.sqlparse)) {
-                if (isUnDef(ow.format.sqlFormat)) _exit(-1, "SQL parse not available.")
+                if (isUnDef(ow.loadFormat().sqlFormat)) _exit(-1, "SQL parse not available.")
                 _$o(ow.format.sqlFormat(r, isDef(params.sqloptions) ? _fromJSSLON(params.sqloptions) : __), options)
             } else {
                 _$o(af.fromSQL(r).ast, options)
@@ -5452,7 +5483,7 @@ var _inputFns = new Map([
         ma.setInteractionFn((e, m) => { 
             ma.defaultInteractionFn(e, m, (_e, _m, _i) => {
                 if (!params.minianolog) printErr(_e + "  " + ansiColor("FAINT,ITALIC", _m))
-                if (isDef(params.minialogfile)) io.writeFileString(params.minialogfile, `${ow.format.fromDate(new Date(), "yyyy-MM-dd HH:mm:ss.SSS")} | INFO | ${_i} | ${_e} | ${_m}\n`, __, true)
+                if (isDef(params.minialogfile)) io.writeFileString(params.minialogfile, `${ow.loadFormat().fromDate(new Date(), "yyyy-MM-dd HH:mm:ss.SSS")} | INFO | ${_i} | ${_e} | ${_m}\n`, __, true)
             })
         })
         ma.init(_r)
@@ -5746,7 +5777,7 @@ var _inputFns = new Map([
         } else {
             _r = af.fromString2Bytes(_res)
         }
-        var __r = ow.format.string.toHexArray(_r, params.inrawhexline)
+        var __r = ow.loadFormat().string.toHexArray(_r, params.inrawhexline)
         __r.forEach(r => {
             r.characters = r.characters.replace(/[\x00-\x1F\x80-\xFF]/g, '.')
         })
@@ -5755,6 +5786,7 @@ var _inputFns = new Map([
     ["base64", (r, options) => _codecInput(r, options, toBoolean(params.base64gzip))],
     ["gb64json", (r, options) => _codecInput(r, options, true)],
     ["oaf", (_res, options) => {
+        ow.loadFormat()
         if (!isString(_res)) _exit(-1, "oaf is only supported with a string.")
         _showTmpMsg()
         var _r
@@ -6270,7 +6302,8 @@ if (isDef(__flags.OAFP) && isArray(__flags.OAFP.libs) && isArray(params.libs))
     params.libs = __flags.OAFP.libs.concat(params.libs)
 else
     params.libs = (isDef(__flags.OAFP) ? __flags.OAFP.libs : [])
-if (isArray(params.libs)) {
+if (isArray(params.libs) && params.libs.length) {
+    ow.loadFormat() // Library initializers can depend on the formatter.
     params.libs.forEach(lib => {
         try {
             if (lib.startsWith("@")) {
@@ -6694,4 +6727,5 @@ if (isNumber(params.loop)) {
     })
 }
 }
+})()
 oafp(_params)

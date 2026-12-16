@@ -519,6 +519,8 @@ echo "Summarize this text" | oafp in=llm llmoptions="(type:ollama,model:llama3)"
 
 ### 🧾 LLM Decide input options
 
+For per-entry decisions with `statePath`, `assign` or `overwrite`, use the `llmdecide=` transform. Run `oafp help=transform:llmdecide` for the configuration and an example.
+
 List of options to use when _in=llmdecide_:
 
 | Option | Type | Description |
@@ -881,6 +883,23 @@ Both paths must select maps; missing paths, non-map selections and invalid confi
 
 ### 🧾 LLM input/transform options
 
+List of options to use when _in=llm_, _in=llmdecide_, _llmdecide=..._ or _llmprompt=..._:
+
+| Option | Type | Description |
+|--------|------|-------------|
+| llmenv | String | The environment variable containing the value of 'llmoptions' (defaults to OAFP_MODEL) |
+| llmoptions | String/Map | A JSON/SLON string or map with OpenAF's LLM 'type' (e.g. openai/ollama), 'model' name, 'timeout' in ms for answers, 'url' for the ollama type or 'key' for openai type; maps are supported by in=llm, in=llmdecide and the llmdecide transform, while llmprompt requires a string |
+| llmconversation | String | File to keep the LLM conversation |
+| llmimage | String | With in=llm, image file path or HTTP(S) URL to use with a visual model. |
+
+> OpenAF sBuckets are supported in llmoptions. You can set any of the environment variables OAFP_SECREPO, OAFP_SECBUCKET, OAFP_SECPASS, OAFP_SECMAINPASS and OAFP_SECFILE OR set the corresponding map values secRepo, secBucket, secPass, secMainPass and secFile.
+
+> Tip: Use the 'getlist=' optional transform to automatically filter list of data from LLMs prompt responses if relevant.
+> If `OAFP_MODEL` is not defined but `OAF_MODEL` is, the latter will be used automatically.
+> Example: `OAFP_MODEL="(type:ollama,model:llama3)" oafp llmprompt="hello world"`
+
+---
+
 ### Text embeddings
 
 Set `OAF_EMBED_MODEL` to an OpenAF embedding provider configuration in JSON or SLON. For example, with Ollama and a locally available embedding model:
@@ -892,7 +911,9 @@ oafp in=raw data='Hello world' llmembeddings=true out=json
 
 The transform sends strings as text and serializes other values as compact JSON. A JSON array produces one vector for the whole array. Use `in=raw file=notes.txt` to embed a whole file, or `in=lines` for one vector per text line. Each result is an array of numbers in the order returned by the model.
 
-### Decision enrichment
+### 🧾 LLM Decide transform options
+
+#### Decision enrichment
 
 Use _llmdecide=<configuration or file>_ as a transform to classify each array entry and add fields before normal output filtering and rendering. A single map or string produces one decision; arrays produce one decision per entry, including array-valued entries. Without `assign`, entries are replaced by full decision responses.
 
@@ -935,23 +956,6 @@ The transform reuses _llmoptions_, _llmenv_, secrets, _llmimage_ and _llmdecides
 LLM decision execution is sequential by default, including _parallel=auto_. _parallel=true_ or _OAFP_PARALLEL=true_ enables OpenAF's adaptive parallel processing with an isolated client for each entry and preserved result order. Older runtimes without pForEach process sequentially. Parallel failures are raised after workers finish; already dispatched requests may complete.
 
 Input filters (_path_, _ifrom_, _isql_) select data before transforms; output filters (_opath_, _from_, _sql_) can select or filter the enriched results. Transform order follows the existing transform registry, rather than CLI argument order. Streaming inputs process each dispatched record/batch separately; join records when one collected array result is needed.
-
-List of options to use when _in=llm_, _in=llmdecide_, _llmdecide=..._ or _llmprompt=..._:
-
-| Option | Type | Description |
-|--------|------|-------------|
-| llmenv | String | The environment variable containing the value of 'llmoptions' (defaults to OAFP_MODEL) |
-| llmoptions | String/Map | A JSON/SLON string or map with OpenAF's LLM 'type' (e.g. openai/ollama), 'model' name, 'timeout' in ms for answers, 'url' for the ollama type or 'key' for openai type; maps are supported by in=llm, in=llmdecide and the llmdecide transform, while llmprompt requires a string |
-| llmconversation | String | File to keep the LLM conversation |
-| llmimage | String | With in=llm, image file path or HTTP(S) URL to use with a visual model. |
-
-> OpenAF sBuckets are supported in llmoptions. You can set any of the environment variables OAFP_SECREPO, OAFP_SECBUCKET, OAFP_SECPASS, OAFP_SECMAINPASS and OAFP_SECFILE OR set the corresponding map values secRepo, secBucket, secPass, secMainPass and secFile.
-
-> Tip: Use the 'getlist=' optional transform to automatically filter list of data from LLMs prompt responses if relevant.
-> If `OAFP_MODEL` is not defined but `OAF_MODEL` is, the latter will be used automatically.
-> Example: `OAFP_MODEL="(type:ollama,model:llama3)" oafp llmprompt="hello world"`
-
----
 
 ### 🧾 Regression transform options
 
@@ -1671,6 +1675,7 @@ pipe:
 | help=jsonschema | JSON Schema validation, options, drafts and sample generation |
 | `help=in:<format>` | Input format options, for example `oafp help=in:csv` |
 | `help=out:<format>` | Output format options, for example `oafp help=out:sql` |
+| `help=transform:<name>` | Transform options, for example `oafp help=transform:llmdecide` |
 | help=readme | Returns this document |
 
 Format help includes shared input/output options. Format names ignore case, spacing and punctuation (for example `help=in:llmdecide` and `help=in:mini-a`). Use `out=raw` for Markdown or `pause=true` to page the selected help.
