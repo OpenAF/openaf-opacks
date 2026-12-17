@@ -20,7 +20,7 @@ name: Tika
 main: ''
 mainJob: ''
 license: https://github.com/OpenAF/openaf-opacks/blob/master/LICENSE
-version: '20261215'
+version: '20261217'
 dependencies:
   openaf: '>=20260918'
 files:
@@ -85,7 +85,7 @@ files:
 filesHash:
   .gitignore: 1d997f3b74c461ad7d7e0abaa3081d92f0b77079
   .maven.yaml: 79f726f37e16d26558e48cd0dbf32471c4365f25
-  README.md: 4747acb4a6e757208b53f654d2a9e511592ec1b8
+  README.md: 1bcf9bddc423378a3325ce57feb9a382e350fbc7
   SparseBitSet-1.3.jar: 533eac055afe3d5f614ea95e333afd6c2bde8f26
   apache-mime4j-core-0.8.15.jar: e9846d6d34c941907376174f7ac691ca7ea7d7ad
   apache-mime4j-dom-0.8.15.jar: e7af2b28a958399d853154cfac0e9725cb6d4a14
@@ -111,7 +111,7 @@ filesHash:
   log4j-api-2.26.1.jar: b9864ed8d0c01f65f3b0bf70f1447e5cc1b49c24
   log4j-to-slf4j-2.26.1.jar: a5100727b898c513fda177a4f388299a5fe5955f
   metadata-extractor-2.22.0.jar: e54532b6ee742bc30d0fc4465335cbe8ca5ff2bc
-  oafp_Tika.js: b8c3f3a1bbfa9e70f9e995958509f3e7f5b3e6d2
+  oafp_Tika.js: 73f7ebd349616ee83306d562b038c8ff2c7a1792
   pdfbox-3.0.8.jar: c5d8c0b56aa156d64283f07729215a9938be2e69
   pdfbox-io-3.0.8.jar: 0953f459ebc08048b75afc3e823aea2e0466a01b
   pdfbox-tools-3.0.8.jar: 8edc572b415d9c394aa57d48a727ab7ca6a176f8
@@ -137,6 +137,6 @@ filesHash:
   tika-parser-zip-commons-4.3.0.jar: e8fba9536940bdc3c00f8402cf2f75daf4add6eb
   tika-readability-4.3.0.jar: 296642f53538a6ea594877b52d67c7732b3569c9
   tika-serialization-4.3.0.jar: 4310749561ee3cce545ba9c647ee4355ba3f05f9
-  tika.js: 08f6d7c56b80452e205f0c257da80e5fe440d836
+  tika.js: 6740a0b92d1673bf47c143ecde2225ccdd8c8641
   xmlbeans-5.4.1.jar: 7a7f86b1c0b4cf30081d0c99ec8f7303208d555e
   xmpcore-6.1.11.jar: 852f14101381e527e6d43339d7db1698c970436c

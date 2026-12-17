@@ -1,6 +1,6 @@
 # Tika
 
-Extract text and metadata from existing documents using Apache Tika 4.1.0.
+Extract text and metadata from existing documents using Apache Tika 4.3.0.
 Includes parsers for PDF, Microsoft Office (including DOCX/XLSX/PPTX), HTML,
 plain text, email and image metadata. Format support depends on the bundled
 parsers; this is not the full Tika application distribution.
@@ -20,6 +20,9 @@ var document = tika.extractFile("report.pdf")
 print(document.text)
 print(document.mediaType)
 print(document.metadata)
+
+var markdown = new Tika({ output: "markdown" })
+print(markdown.extractFile("page.html").text)
 ```
 
 Each extraction returns:
@@ -49,6 +52,7 @@ Tika 4 uses `tk:` prefixes for some keys. Text retains parser whitespace.
 
 | Constructor option | Default | Meaning |
 |---|---|---|
+| `output` | `"text"` | Use `"markdown"` to render parser structure as Markdown in the same `text` field. Formatting depends on the parser. |
 | `maxChars` | `1000000` | Maximum extracted UTF-16 characters; `-1` explicitly allows unlimited output; `0` retains no text |
 | `ocr` | `false` | Enables Tesseract OCR and automatic PDF OCR |
 | `ocrLanguage` | `"eng"` | Tesseract language selection, e.g. `"eng+por"` |
@@ -129,11 +133,12 @@ Version 20261201 adds `dividers` to the structured extraction result. Each entry
 ```sh
 oafp libs=Tika in=tika file=report.pdf
 oafp libs=Tika in=tika file=report.docx path=text out=raw
+oafp libs=Tika in=tika file=page.html tikaoutput=markdown path=text out=raw
 oafp libs=Tika in=tika file=report.pdf tikamaxchars=20000
 oafp libs=Tika help=tika
 ```
 
-Options are `tikamaxchars`, `tikaocr`, `tikaocrlanguage`, and `tikaembedded`.
+Options are `tikaoutput`, `tikamaxchars`, `tikaocr`, `tikaocrlanguage`, and `tikaembedded`.
 They map to the constructor options above. The input requires `file=`; binary
 stdin and `cmd=` are not supported. `in=tika` is explicit to avoid overriding
 other document libraries. Files are opened by Tika without an initial oafp text

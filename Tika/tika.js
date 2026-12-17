@@ -3,12 +3,16 @@ loadExternalJars(getOPackPath("Tika") || ".")
 /**
  * <odoc>
  * <key>Tika.Tika(aOptions) : Tika</key>
- * Creates a document extractor. Options: maxChars (1000000; -1 unlimited),
+ * Creates a document extractor. Options: output ("text" or "markdown"), maxChars (1000000; -1 unlimited),
  * ocr (false), ocrLanguage (eng), embedded (false). Requires Java 17+.
  * </odoc>
  */
 var Tika = function(aOptions) {
   var o = _$(aOptions, "options").isMap().default({})
+  this.output = isUnDef(o.output) ? "text" : o.output
+  if (this.output !== "text" && this.output !== "markdown") {
+    throw new Error("output must be text or markdown")
+  }
   this.maxChars = isUnDef(o.maxChars) ? 1000000 : o.maxChars
   if (typeof this.maxChars != "number" || !isFinite(this.maxChars) || Math.floor(this.maxChars) != this.maxChars || this.maxChars < -1 || this.maxChars > 2147483647) {
     throw new Error("maxChars must be -1 or a non-negative 32-bit integer")
@@ -78,7 +82,11 @@ Tika.prototype.extractStream = function(aStream, aName, aSource) {
     }))
   }
   var writer = new java.io.StringWriter()
-  var handler = new p.sax.BodyContentHandler(new p.sax.WriteOutContentHandler(writer, this.maxChars))
+  // Preserve structural SAX events for Markdown while limiting parser text.
+  var markdown = this.output === "markdown" ? new p.sax.ToMarkdownContentHandler(writer) : null
+  var handler = markdown
+    ? new p.sax.BodyContentHandler(new p.sax.WriteOutContentHandler(markdown, this.maxChars))
+    : new p.sax.BodyContentHandler(new p.sax.WriteOutContentHandler(writer, this.maxChars))
   // A close shield preserves caller ownership while Tika releases temporary files.
   var shield = Packages.org.apache.commons.io.input.CloseShieldInputStream.wrap(aStream)
   var input = p.io.TikaInputStream.get(shield)
@@ -90,6 +98,7 @@ Tika.prototype.extractStream = function(aStream, aName, aSource) {
       var cause = e.javaException || e
       if (p.exception.WriteLimitReachedException.isWriteLimitReached(cause)) truncated = true
       else throw e
+      if (markdown) markdown.writePartialContentIfUnfinished()
     }
   } finally {
     input.close()
@@ -104,7 +113,13 @@ Tika.prototype.extractStream = function(aStream, aName, aSource) {
     Object.defineProperty(values, key, { value: list, enumerable: true, configurable: true, writable: true })
   }
   var mediaType = metadata.get(p.metadata.HttpHeaders.CONTENT_TYPE)
-  return { text: String(writer.toString()), metadata: values,
+  // Markdown syntax and link destinations also count towards the output limit.
+  var text = String(writer.toString())
+  if (markdown && this.maxChars >= 0 && text.length > this.maxChars) {
+    text = text.substring(0, this.maxChars)
+    truncated = true
+  }
+  return { text: text, metadata: values,
     mediaType: isNull(mediaType) ? "application/octet-stream" : String(mediaType),
     source: aSource, truncated: truncated }
 }
