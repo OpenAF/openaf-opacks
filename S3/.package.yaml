@@ -21,7 +21,6 @@ license: https://github.com/OpenAF/openaf-opacks/blob/master/LICENSE
 version: '20261124'
 dependencies:
   OpenAF: '>=20230812'
-  Jsoup: '>=20260805'
 files:
 - .maven.yaml
 - .odoc.db
