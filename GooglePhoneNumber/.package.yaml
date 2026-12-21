@@ -19,7 +19,7 @@ name: GooglePhoneNumber
 main: main.js
 mainJob: ''
 license: https://github.com/OpenAF/openaf-opacks/blob/master/LICENSE
-version: '20261203'
+version: '20261221'
 dependencies:
   openaf: '>=20210515'
 files:
@@ -28,10 +28,10 @@ files:
 - googlePhoneNumber.js
 - googlePhoneNumber.yaml
 - lib/LICENSE
-- lib/carrier-2.45.jar
-- lib/geocoder-3.45.jar
-- lib/libphonenumber-9.0.45.jar
-- lib/prefixmapper-3.45.jar
+- lib/carrier-2.46.jar
+- lib/geocoder-3.46.jar
+- lib/libphonenumber-9.0.46.jar
+- lib/prefixmapper-3.46.jar
 - lib/protobuf-javanano-3.0.0-alpha-7.jar
 - main.js
 - updateGooglePhoneNumber.yaml
@@ -40,10 +40,10 @@ filesHash:
   googlePhoneNumber.js: 0cfd02acaf50f7a16999ac200366c9a52d258a41
   googlePhoneNumber.yaml: 18ae61211a2440ad82e975583756836e7e2ef08d
   lib/LICENSE: a6a5418b4d67d9f3a33cbf184b25ac7f9fa87d33
-  lib/carrier-2.45.jar: 5a12cc4866c547b1d3dac7d31edae1f807b495e2
-  lib/geocoder-3.45.jar: d3d1e45e7308c6f2e8970437a2e602dcc173bbde
-  lib/libphonenumber-9.0.45.jar: 46779cbf019f88dd04da591863b42469aca42b06
-  lib/prefixmapper-3.45.jar: b0489359bcc8678267e064f9852517c03c9e2e02
+  lib/carrier-2.46.jar: ab6a3262328d8cd5c5de3c3b9f85ad4a352db69b
+  lib/geocoder-3.46.jar: c7ec4568703191b5d93ae10b52efd423e76a0d5d
+  lib/libphonenumber-9.0.46.jar: affce6ce66027da4871822331405eaeab8e91542
+  lib/prefixmapper-3.46.jar: d0449f95bcb2ba4b979bba880eb810551dee94b0
   lib/protobuf-javanano-3.0.0-alpha-7.jar: 52587934797e3433992a9d69178a1471e4a8f85d
   main.js: 7a2dc8cd47ee6d46b102418328d74a7243b4fe75
   updateGooglePhoneNumber.yaml: 0da06fa271e5dec1af969bfd0de4af8b236ec5d8
