@@ -34,23 +34,23 @@ name: cq
 main: ''
 mainJob: ''
 license: https://github.com/OpenAF/openaf-opacks/blob/master/LICENSE
-version: '20260208'
+version: '20261222'
 dependencies:
   openaf: '>=20250901'
 files:
 - .maven.yaml
 - .package.yaml
 - README.md
-- affinity-2026.2.jar
+- affinity-2026.3.jar
 - annotations-24.0.1.jar
 - asm-9.2.jar
 - chronicle-analytics-2026.2.jar
-- chronicle-bytes-2026.3.jar
-- chronicle-core-2026.3.jar
-- chronicle-queue-2026.1.jar
-- chronicle-threads-2026.3.jar
-- chronicle-wire-2026.3.jar
-- compiler-2026.2.jar
+- chronicle-bytes-2026.5.jar
+- chronicle-core-2026.7.jar
+- chronicle-queue-2026.10.jar
+- chronicle-threads-2026.6.jar
+- chronicle-wire-2026.12.jar
+- compiler-2026.3.jar
 - cq.js
 - jffi-1.3.12-native.jar
 - jffi-1.3.12.jar
@@ -62,18 +62,18 @@ files:
 - posix-2026.2.jar
 - queue-data/metadata.cq4t
 filesHash:
-  .maven.yaml: 53fe996e1e2db2f0e0e1062d06a29877d8cc0490
+  .maven.yaml: a9f64d489a5fed3886fefbd112a279c28e8192fc
   README.md: 8478e321d106059174cbbcacf873ecdb08d67d6e
-  affinity-2026.2.jar: fbc11d25b0865c931a06d61bc398c446b33b0dc5
+  affinity-2026.3.jar: 06187409b1cad57ce8f1e4d1a5647f86305d0bf8
   annotations-24.0.1.jar: 13c5c75c4206580aa4d683bffee658caae6c9f43
   asm-9.2.jar: 81a03f76019c67362299c40e0ba13405f5467bff
   chronicle-analytics-2026.2.jar: a97db4ea025b103963e4b975e753456f93626f78
-  chronicle-bytes-2026.3.jar: 8da00ac85f58857505333a3c460aec301126a7d2
-  chronicle-core-2026.3.jar: 02faf8c8c9b3d3d903e088670215195058d08f20
-  chronicle-queue-2026.1.jar: f56d919ee3d86e63432be0037cbcc34580d1b60f
-  chronicle-threads-2026.3.jar: 1e77c6bf5597de68b669a1097fa550329d2597da
-  chronicle-wire-2026.3.jar: b1be302d924a5a4b45f5b2b6042b725d79ddd20a
-  compiler-2026.2.jar: 70d38a460881307c3a86a8819908b1e5894af21d
+  chronicle-bytes-2026.5.jar: e4bca4327aab0b517664d16a9a1e15e8a5203e6d
+  chronicle-core-2026.7.jar: 271f65b87eff0621fcfc75818a9ce6288cfcdaaa
+  chronicle-queue-2026.10.jar: 7addd217b52bbecfeaf1c351e9f3e1f9d73ee76e
+  chronicle-threads-2026.6.jar: 763c7c465fb74c871a0b342b65755f8e70a72650
+  chronicle-wire-2026.12.jar: dbb936ac38154ad0f64bf8e16c2b9fd8b57e7f06
+  compiler-2026.3.jar: b029afd82a469a65779b56f97f2ee55b84f9b318
   cq.js: 3dd4c93fb11c9fd33cc90788c204be49e284b3bc
   jffi-1.3.12-native.jar: ebd0e45f447d80c16fbf2a82ff0253de28837b41
   jffi-1.3.12.jar: a439d46fb5d5d9539f16db7d574c7aafb952874a

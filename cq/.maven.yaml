@@ -1,3 +1,4 @@
 artifacts:
-- id     : chronicle-queue
-  group  : net.openhft
+- id: chronicle-queue
+  group: net.openhft
+  version: '2026.10'

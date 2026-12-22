@@ -492,7 +492,7 @@
         <dependency>
             <groupId>net.openhft</groupId>
             <artifactId>chronicle-queue</artifactId>
-            <version>2026.1</version>
+            <version>2026.10</version>
         </dependency>
         <dependency>
             <groupId>com.googlecode.lanterna</groupId>
@@ -658,6 +658,11 @@
             <groupId>org.apache.commons</groupId>
             <artifactId>commons-lang3</artifactId>
             <version>3.22.0</version>
+        </dependency>
+        <dependency>
+            <groupId>com.google.guava</groupId>
+            <artifactId>guava</artifactId>
+            <version>r09</version>
         </dependency>
 </dependencies>
 </project>
