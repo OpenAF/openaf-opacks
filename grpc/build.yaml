@@ -44,7 +44,7 @@ jobs:
       io.rm(global.__grpcBuild.root + '/target');
       io.mkdir(global.__grpcBuild.root + '/target/classes');
       io.listFiles(global.__grpcBuild.root).files.filter(function(file) {
-        return file.isFile && /^grpc-.*\.jar$/.test(file.filename);
+        return file.isFile && /\.jar$/.test(file.filename);
       }).forEach(function(file) { io.rm(file.canonicalPath); });
 
   - name: Fetch dependencies
@@ -56,6 +56,12 @@ jobs:
         io.rm(global.__grpcBuild.root + '/lib/.maven.yaml');
       }
       var config = io.readFileYAML(global.__grpcBuild.root + '/.maven.yaml');
+      var protobuf = config.artifacts.filter(function(artifact) { return artifact.id === 'protobuf-java'; })[0];
+      var runtimeJar = 'protobuf-java-' + protobuf.version + '.jar';
+      // The full runtime also provides the lite API. Keep a single definition of those classes.
+      io.listFiles(global.__grpcBuild.root + '/lib').files.filter(function(file) {
+        return file.isFile && /^protobuf-(java|javalite)-\d.*\.jar$/.test(file.filename) && file.filename !== runtimeJar;
+      }).forEach(function(file) { io.rm(file.canonicalPath); });
       config.artifacts.forEach(function(artifact) {
         var jar = global.__grpcBuild.root + '/lib/' + artifact.id + '-' + artifact.version + '.jar';
         if (!io.fileExists(jar) || io.fileInfo(jar).size === 0) throw 'Dependency download missing or empty: ' + jar;

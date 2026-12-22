@@ -8,7 +8,7 @@ Requires OpenAF >=20261030 and JRE 21+; build with JDK 21+ and Maven.
 
 Run `ojob build.yaml` (or `sh build.sh`) from this directory. The job:
 
-1. Cleans dependency jars, generated classes and the previous plugin jar.
+1. Cleans jars from the opack root and `lib/` and removes generated classes.
 2. Downloads pinned `.maven.yaml` dependencies using `ojob.io/oaf/mavenGetJars`.
 3. Runs `ojob.io/oaf/checkOAFJars remove=true versioninsensitive=true` to remove
    dependencies supplied by OpenAF, including Gson, then removes empty compatibility jars.
@@ -23,7 +23,9 @@ build, regardless of the CLI found on PATH.
 Dependency upgrades are explicit: keep `.maven.yaml` and the repository root
 `../pom.xml` aligned. The build uses `.maven.yaml` and also works outside the
 repository checkout. Gson is `provided` in the root POM and comes from OpenAF at runtime. The build does not replace OpenAF core files.
-The package keeps dependency jars separate to preserve service-provider resources.
+The package places dependency jars in `lib/` and the compiled plugin jar at the
+root. The build pins the full Protobuf runtime and JSON utility to the same
+version and removes other Protobuf runtimes from `lib/`.
 If your installed CLI is older, invoke a current JAR explicitly:
 
 ```sh

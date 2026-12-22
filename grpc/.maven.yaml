@@ -12,5 +12,8 @@ artifacts:
   id: grpc-stub
   version: 1.86.0
 - group: com.google.protobuf
+  id: protobuf-java
+  version: 4.37.1
+- group: com.google.protobuf
   id: protobuf-java-util
-  version: 4.36.2
+  version: 4.37.1
