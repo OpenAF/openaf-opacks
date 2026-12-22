@@ -18,7 +18,7 @@ name: Kube
 main: ''
 mainJob: ''
 license: https://github.com/OpenAF/openaf-opacks/blob/master/LICENSE
-version: '20261208'
+version: '20261222'
 dependencies:
   OpenAF: '>=20241117'
 files:
@@ -28,10 +28,10 @@ files:
 - .precompile
 - README.md
 - jackson-annotations-2.23.jar
-- jackson-core-2.21.8.jar
-- jackson-core-3.3.0.jar
-- jackson-databind-3.3.0.jar
-- jackson-dataformat-yaml-3.3.0.jar
+- jackson-core-2.21.9.jar
+- jackson-core-3.3.1.jar
+- jackson-databind-3.3.1.jar
+- jackson-dataformat-yaml-3.3.1.jar
 - kube.js
 - kube.yaml
 - kubernetes-client-8.0.0.jar
@@ -78,28 +78,28 @@ files:
 - netty-handler-proxy-4.2.22.Final.jar
 - netty-resolver-4.2.22.Final.jar
 - netty-resolver-dns-4.2.22.Final.jar
-- netty-tcnative-classes-2.0.85.Final.jar
+- netty-tcnative-classes-2.0.86.Final.jar
 - netty-transport-4.2.22.Final.jar
 - netty-transport-native-unix-common-4.2.22.Final.jar
 - slf4j-api-2.0.20.jar
 - snakeyaml-engine-3.2.jar
-- vertx-auth-common-5.2.3.jar
-- vertx-core-5.2.3.jar
-- vertx-core-logging-5.2.3.jar
-- vertx-uri-template-5.2.3.jar
-- vertx-web-client-5.2.3.jar
-- vertx-web-common-5.2.3.jar
+- vertx-auth-common-5.2.5.jar
+- vertx-core-5.2.5.jar
+- vertx-core-logging-5.2.5.jar
+- vertx-uri-template-5.2.5.jar
+- vertx-web-client-5.2.5.jar
+- vertx-web-common-5.2.5.jar
 - zjsonpatch-8.0.0.jar
 filesHash:
-  .maven.yaml: 5b26552daeb0f96588274b2c6c89500e6e845def
+  .maven.yaml: c53223a5d163e2496e93d7a18cfecda7cb18b945
   .odoc.db: f8ac7d0c0c30b2e4536107e2c450f0d1d34a421d
   .precompile: 8c98d16175a11dcbe315a8e3acf6a40ac70eb365
   README.md: 04472d99b869f5cf0b2ebe4eb75d75a32d4fca9e
   jackson-annotations-2.23.jar: cce49304a57c900364a727847c98993ca332b7d5
-  jackson-core-2.21.8.jar: 6343fa08a059a4f5afa7411c8c04652f2880d69b
-  jackson-core-3.3.0.jar: f5be074915f20d6ba1f25a7cc1ce9d24595720f4
-  jackson-databind-3.3.0.jar: 03adf043af5f653a88e92473895771e0d701d982
-  jackson-dataformat-yaml-3.3.0.jar: 33ab57bcd75ec04664889d0a925775e7159c050c
+  jackson-core-2.21.9.jar: b43011ab1aed25a52492fb1a5934dba560199b27
+  jackson-core-3.3.1.jar: c61f4bc21f2b9bf130ab2b48a6f8747ddc2d0985
+  jackson-databind-3.3.1.jar: d92d239c3527d84c574981aa88af47b67203a660
+  jackson-dataformat-yaml-3.3.1.jar: 475478628d7d39328e2eb6ee64b8dfb1068be23e
   kube.js: a599a56d41e3b60ec7adc5a3101d4f4d6806f175
   kube.yaml: 460ff6cdd56f7eaec351799d1bf299e363ed1c6b
   kubernetes-client-8.0.0.jar: dcff0d6ec215f5ced3591951b12a7a0b3d820e1d
@@ -146,15 +146,15 @@ filesHash:
   netty-handler-proxy-4.2.22.Final.jar: 28760c21c2cca9fcd3b83c6927724d928ee3e2e3
   netty-resolver-4.2.22.Final.jar: 4b07eb24aa0b9cdf04c751648dbefb9ee9a81e50
   netty-resolver-dns-4.2.22.Final.jar: 474a391dd230a7e1b056b16123b028efb04326aa
-  netty-tcnative-classes-2.0.85.Final.jar: 08019d502460ace96b2734854964860718e92016
+  netty-tcnative-classes-2.0.86.Final.jar: 822031736c517f89b4d92ce36806280cba6aa02e
   netty-transport-4.2.22.Final.jar: 0a44b4e760d903af3e12da45f718118b7699d751
   netty-transport-native-unix-common-4.2.22.Final.jar: b088b42ec8f9e45a7cdf5a6dc9da4e7f1ba03f95
   slf4j-api-2.0.20.jar: 7fea9d92ba67e9b3c8f03515fb202b86a1fe44f6
   snakeyaml-engine-3.2.jar: d633f92a2bd4df3572f371ed6ae645570f9ac519
-  vertx-auth-common-5.2.3.jar: 5a225407254ab13e3242109dc28be197a646d2ce
-  vertx-core-5.2.3.jar: 91d29e416c3be791a3fdca5ace2fa9ba935ccddc
-  vertx-core-logging-5.2.3.jar: b4328dbffcc5ce4611e178ea3faed40f04db0104
-  vertx-uri-template-5.2.3.jar: ca46aff65cb09588d7e3c71161e5669026878ac0
-  vertx-web-client-5.2.3.jar: 7e668cedc34fbc759c41ac2ef4ec5be7e32c7760
-  vertx-web-common-5.2.3.jar: 1ca254101a886b61d74177c40300074509102b6a
+  vertx-auth-common-5.2.5.jar: 66a8184f540a6ba53ab0d6d29d7b15af80391f47
+  vertx-core-5.2.5.jar: c7284524fc6cc438ec061a71bd979ac34e163898
+  vertx-core-logging-5.2.5.jar: 25d43df467dcf4e723cafe2477666b80afc1069f
+  vertx-uri-template-5.2.5.jar: 6c14c6b430a844ecdd3170819b3eef13a340cb98
+  vertx-web-client-5.2.5.jar: f5ce4037a4682803d4bb36a7b53282199e1c5be6
+  vertx-web-common-5.2.5.jar: c9728d9eeeffb2228cb905300a4c138469c99755
   zjsonpatch-8.0.0.jar: b298ce0a4172df5c0da4a3e619997b4727124cce

@@ -4,10 +4,10 @@ artifacts:
   #version: 8.0.0
 - group: io.vertx
   id: vertx-core
-  version: 5.2.3
+  version: 5.2.5
 - group: io.vertx
   id: vertx-web-client
-  version: 5.2.3
+  version: 5.2.5
 - group: io.netty
   id: netty-codec-http2
   version: 4.2.22.Final
@@ -58,13 +58,13 @@ artifacts:
   version: 4.2.22.Final
 - group: tools.jackson.core
   id: jackson-core
-  version: 3.3.0
+  version: 3.3.1
 - group: tools.jackson.core
   id: jackson-databind
-  version: 3.3.0
+  version: 3.3.1
 - group: tools.jackson.dataformat
   id: jackson-dataformat-yaml
-  version: 3.3.0
+  version: 3.3.1
 - group: org.snakeyaml
   id: snakeyaml-engine
-  version: 3.2
+  version: "3.2"
