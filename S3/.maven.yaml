@@ -1,12 +1,7 @@
-# remove zip -d minio-6.0.7-all.jar org/apache/commons/logging/*
-# remove zip -d minio-6.0.7-all.jar com/fasterxml/jackson/core/*
-# remove zip -d minio-6.0.7-all.jar org/apache/commons/codec/*
 artifacts:
-  - id      : minio 
-    group   : io.minio
-    #version : 8.5.11
-    #template: minio-{{version}}-all.jar
-  - id      : guava
-    group   : com.google.guava
-    #version : 32.1.2-jre
-    #template: guava-{{version}}.jar
+- id: minio
+  group: io.minio
+  version: 9.0.4
+- id: guava
+  group: com.google.guava
+  version: 33.7.2-jre

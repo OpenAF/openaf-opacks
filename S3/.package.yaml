@@ -18,7 +18,7 @@ name: S3
 main: ''
 mainJob: ''
 license: https://github.com/OpenAF/openaf-opacks/blob/master/LICENSE
-version: '20261124'
+version: '20261222'
 dependencies:
   OpenAF: '>=20230812'
 files:
@@ -27,15 +27,16 @@ files:
 - .package.yaml
 - .precompile
 - README.md
-- annotations-13.0.jar
-- bcprov-jdk18on-1.86.jar
-- error_prone_annotations-2.50.0.jar
-- error_prone_annotations-2.52.0.jar
+- annotations-26.1.0.jar
+- bcprov-jdk18on-1.87.jar
+- error_prone_annotations-2.54.0.jar
 - failureaccess-1.0.3.jar
 - guava-33.7.2-jre.jar
-- guava-33.8.0-jre.jar
 - j2objc-annotations-3.1.jar
+- jackson-annotations-3.0-rc5.jar
 - jspecify-1.0.1.jar
+- jsr305-3.0.2.jar
+- kotlin-stdlib-2.5.20-Beta1.jar
 - listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar
 - minio-9.0.4.jar
 - oJobS3.yaml
@@ -47,19 +48,20 @@ files:
 - simple-xml-safe-2.7.1.jar
 - snappy-java-1.1.10.12.jar
 filesHash:
-  .maven.yaml: c9c8d4854fa7a7dd294c40998daa27c026d9bd1c
+  .maven.yaml: 4f2bc7c857e2d323cd876bea74aef798b2e3d8ad
   .odoc.db: c5b6da5457e9cc8cef957331fe1236527617965a
   .precompile: 038c6246a6bdaec932004b87ac32e22f90af1cca
   README.md: eda113c339da7c60773c9a90bbe0e13724fcf6a9
-  annotations-13.0.jar: 919f0dfe192fb4e063e7dacadee7f8bb9a2672a9
-  bcprov-jdk18on-1.86.jar: 830c8467bed8e4c1148262386b09fc42aedcf262
-  error_prone_annotations-2.50.0.jar: 74ba43e49ab1184d41634af2ef0047e82c4064b0
-  error_prone_annotations-2.52.0.jar: 83177bbb5db5bfe120666ae93fdaf44625ad7a7d
+  annotations-26.1.0.jar: c1e9226d7ca6661020c58c94397da0cc3673d5e4
+  bcprov-jdk18on-1.87.jar: 3cf2bbc1280a743fd3d4d7d556883c13e5d28be5
+  error_prone_annotations-2.54.0.jar: 81b49a19983fb5f311043ec5481fb41885c9798f
   failureaccess-1.0.3.jar: aeaffd00d57023a2c947393ed251f0354f0985fc
   guava-33.7.2-jre.jar: e70def5b06cfb109ea050de99870e79c8ce80dbc
-  guava-33.8.0-jre.jar: bb3b79346325315062192205fa6636dd5873151f
   j2objc-annotations-3.1.jar: a892ca9507839bbdb900d64310ac98256cab992f
+  jackson-annotations-3.0-rc5.jar: dc49f719f3e5b7acbe0cfcab6cafcd4203ccf48e
   jspecify-1.0.1.jar: 3d60fd98eb8ade73004f4195c37b6317e02cf3d7
+  jsr305-3.0.2.jar: 25ea2e8b0c338a877313bd4672d3fe056ea78f0d
+  kotlin-stdlib-2.5.20-Beta1.jar: 690d71292fca80b7759f4ba22c2ed24f687fe7ad
   listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar: b421526c5f297295adef1c886e5246c39d4ac629
   minio-9.0.4.jar: b648f80cc9397a5e307b0928d0e32ecf33a26d8c
   oJobS3.yaml: 92f85d7d3cd5195ddc77d286e21f55f60cf5e9f6
