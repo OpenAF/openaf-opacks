@@ -16,15 +16,15 @@ name: jdbc-h2
 main: ''
 mainJob: ''
 license: Check the LICENSES.txt file
-version: '20261003'
+version: '20261221'
 dependencies:
   openaf: '>=20240318'
 files:
 - .package.yaml
 - LICENSES.txt
-- h2-2.5.252.jar
+- h2-2.6.260.jar
 - jdbc-h2.js
 filesHash:
-  LICENSES.txt: 5031d6d92aef113104c9f5c58e263a30cadbc853
-  h2-2.5.252.jar: 993ba74eafa574df15f4809f8082a12f67cad34b
+  LICENSES.txt: 0cd71c35de5c2f48a46671c35214175474c16f56
+  h2-2.6.260.jar: 3fa96403ae12b5a62ab2b1b97b5e0a0630f9822a
   jdbc-h2.js: 0de9c23c3c1b74b0f6430b85c4c5bd7f1be0eb2d

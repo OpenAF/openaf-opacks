@@ -149,39 +149,13 @@ jobs:
       uses: openaf/ojob-action@v7
       with:
         script: |
-          // Run update ojob
-          var res = $sh("rm *.jar")
-                    .sh([getOpenAFPath() + "ojob", "ojob.io/oaf/mavenGetJars"])
-                    .sh("rm -rf .openaf_precompiled")
-                    .sh("ls -lad *")
-                    .pwd("BouncyCastle")
-                    .get(3)
-                    
-          print(res.stdout)
-          printErr(res.stderr)
-          io.rm(".github/action")
-          
-          // List changes
-          var changes = $sh("git status --porcelain").get(0).stdout.trim().split("\n").filter(r => !r.endsWith(" .github/action/") && r.length > 0)
-          print("Changes: ")
-          cprint(changes)
-
-          if (changes.length > 0) {
-            // Store results
-            io.writeFileString("/tmp/output.out", "Automatic bump of BouncyCastle oPack\n\n````\n" + res.stdout + "\n" + res.stderr + "\n````")
-
-            // Bump opack version
-            var opack = io.readFileYAML("BouncyCastle/.package.yaml")
-            opack.version = ow.loadFormat().fromDate(new Date(), "yyyyMMdd")
-            io.writeFileYAML("BouncyCastle/.package.yaml", opack)
-
-            // Update pack
-            $sh(getOpenAFPath() + "opack genpack . --exclude .claude,.github,.openaf_precompiled,tests,test")
-            .pwd("BouncyCastle")
-            .prefix("opack")
-            .get()
-          } else {
-            io.writeFileString("/tmp/output.out", "")
+          try {
+            load(".github/scripts/stagedJarUpdates.js")
+            var changed = stagedJarUpdates.rebuild("BouncyCastle", getOpenAFPath())
+            log(changed ? "Validated and staged BouncyCastle update." : "No BouncyCastle JAR changes.")
+          } catch (error) {
+            printErr(String(error))
+            exit(1)
           }
         dist: t8
 
@@ -191,7 +165,7 @@ jobs:
       uses: openaf/ojob-action@v7
       with:
         ojob: 'ojob.io/git/hub/checkIn'
-        args: "message=\"Update BouncyCastle\" paths=\"BouncyCastle/\" title=\"Update BouncyCastle oPack\" bodyFile=/tmp/output.out"
+        args: "message=\"Update BouncyCastle\" paths=\"BouncyCastle/\" title=\"Update BouncyCastle oPack\""
         dist: t8
 
   update-rocksdb:
@@ -214,39 +188,13 @@ jobs:
       uses: openaf/ojob-action@v7
       with:
         script: |
-          // Run update ojob
-          var res = $sh("rm *.jar")
-                    .sh([getOpenAFPath() + "ojob", "ojob.io/oaf/mavenGetJars"])
-                    .sh([getOpenAFPath() + "ojob", "tests/autoTestRocks.yaml"])
-                    .sh("rm -rf .openaf_precompiled")
-                    .pwd("rocksdb")
-                    .get(2)
-                    
-          print(res.stdout)
-          printErr(res.stderr)
-          io.rm(".github/action")
-          
-          // List changes
-          var changes = $sh("git status --porcelain").get(0).stdout.trim().split("\n").filter(r => !r.endsWith(" .github/action/") && r.length > 0)
-          print("Changes: ")
-          cprint(changes)
-
-          if (changes.length > 0) {
-            // Store results
-            io.writeFileString("/tmp/output.out", "Automatic bump of RocksDB oPack\n\n````\n" + res.stdout + "\n" + res.stderr + "\n````")
-
-            // Bump opack version
-            var opack = io.readFileYAML("rocksdb/.package.yaml")
-            opack.version = ow.loadFormat().fromDate(new Date(), "yyyyMMdd")
-            io.writeFileYAML("rocksdb/.package.yaml", opack)
-
-            // Update pack
-            $sh(getOpenAFPath() + "opack genpack . --exclude .claude,.github,.openaf_precompiled,tests,test")
-            .pwd("rocksdb")
-            .prefix("opack")
-            .get()
-          } else {
-            io.writeFileString("/tmp/output.out", "")
+          try {
+            load(".github/scripts/stagedJarUpdates.js")
+            var changed = stagedJarUpdates.rebuild("rocksdb", getOpenAFPath())
+            log(changed ? "Validated and staged rocksdb update." : "No rocksdb JAR changes.")
+          } catch (error) {
+            printErr(String(error))
+            exit(1)
           }
         dist: t8
 
@@ -256,7 +204,8 @@ jobs:
       uses: openaf/ojob-action@v7
       with:
         ojob: 'ojob.io/git/hub/checkIn'
-        args: "message=\"Update RocksDB\" paths=\"rocksdb/\" title=\"Update RocksDB oPack\" bodyFile=/tmp/output.out"
+        args: "message=\"Update RocksDB\" paths=\"rocksdb/\" title=\"Update RocksDB oPack\""
+        dist: t8
 
   update-jdbc:
     runs-on    : ubuntu-latest
@@ -317,27 +266,13 @@ jobs:
       uses: openaf/ojob-action@v7
       with:
         script: |
-          var filepath = "ghcopilot"
-          var packageFile = filepath + "/.package.yaml"
-          var opack = io.readFileYAML(packageFile)
-
-          $sh("rm *.jar")
-          .sh(getOpenAFPath() + "ojob ojob.io/oaf/mavenGetJars folder=.")
-          .sh(getOpenAFPath() + "ojob ojob.io/oaf/checkOAFJars path=. remove=true versioninsensitive=true")
-          .pwd(filepath)
-          .exec()
-
-          load(".github/scripts/packageUpdates.js")
-          if (packageUpdates.hasPayloadChanges(filepath)) {
-            opack.version = ow.loadFormat().fromDate(new Date(), "yyyyMMdd")
-            io.writeFileYAML(packageFile, opack)
-
-            $sh(getOpenAFPath() + "opack genpack . --exclude .claude,.github,.openaf_precompiled,tests,test")
-            .pwd(filepath)
-            .prefix("opack")
-            .exec()
-          } else {
-            log("No ghcopilot payload changes. Keeping the existing package version.")
+          try {
+            load(".github/scripts/stagedJarUpdates.js")
+            var changed = stagedJarUpdates.rebuild("ghcopilot", getOpenAFPath())
+            log(changed ? "Validated and staged ghcopilot update." : "No ghcopilot JAR changes.")
+          } catch (error) {
+            printErr(String(error))
+            exit(1)
           }
         dist: t8
 

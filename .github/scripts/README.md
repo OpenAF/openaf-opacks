@@ -4,10 +4,6 @@
 repository root. It compares package files with Git HEAD, including staged
 changes, deletions and untracked additions.
 
-Both ghcopilot update jobs only bump the version and run `opack genpack` when
-files other than `.package.yaml` change. Downloading identical Maven artifacts
-therefore leaves the existing package version intact.
-
 The JDBC generator can rewrite package metadata and license reports on each
 build. After generation, the workflow restores tracked `.package.yaml` and
 `LICENSES.txt` files for packages without other changes. This preserves the
@@ -23,9 +19,6 @@ Run the focused regression checks (using disposable Git repositories) with:
 ```sh
 node --test .github/scripts/tests/packageUpdates.test.cjs
 ```
-
-No oPack payload is modified by this workflow fix, so it needs no package
-regeneration or date-based package version bump.
 
 ## JDBC rebuild safety
 
@@ -46,4 +39,26 @@ Run the JDBC tests without downloading drivers or contacting GitHub:
 
 ```sh
 node --test .github/scripts/tests/jdbcUpdates.test.cjs .github/scripts/tests/packageUpdates.test.cjs
+```
+
+## Staged Maven JAR refreshes
+
+`stagedJarUpdates.js` covers scheduled Bouncy Castle and RocksDB refreshes
+and both scheduled and push-triggered ghcopilot refreshes. The resolver
+receives only a staged copy of the Maven configuration. Before replacing
+anything, the updater checks the required JAR set, archive integrity,
+RocksDB smoke-test results (when applicable), and the generated JAR hashes
+in the package manifest.
+
+Missing or partial output (even after a zero exit), failed validation, and
+failed smoke tests stop publication without altering the incumbent package.
+Byte-identical JARs leave the package date unchanged. Update the guard and
+fixtures deliberately if changing the set of packaged classifiers or
+dependencies.
+
+Run the offline fixture tests from the repository root (requires Node.js,
+`zip`, and `unzip`):
+
+```sh
+node --test .github/scripts/tests/stagedJarUpdates.test.cjs
 ```

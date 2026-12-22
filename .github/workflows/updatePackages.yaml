@@ -27,27 +27,13 @@ jobs:
       uses: openaf/ojob-action@v7
       with:
         script: |
-          var filepath = "ghcopilot"
-          var packageFile = filepath + "/.package.yaml"
-          var opack = io.readFileYAML(packageFile)
-
-          $sh("rm *.jar")
-          .sh(getOpenAFPath() + "ojob ojob.io/oaf/mavenGetJars folder=.")
-          .sh(getOpenAFPath() + "ojob ojob.io/oaf/checkOAFJars path=. remove=true versioninsensitive=true")
-          .pwd(filepath)
-          .get()
-
-          load(".github/scripts/packageUpdates.js")
-          if (packageUpdates.hasPayloadChanges(filepath)) {
-            opack.version = ow.loadFormat().fromDate(new Date(), "yyyyMMdd")
-            io.writeFileYAML(packageFile, opack)
-
-            $sh(getOpenAFPath() + "opack genpack . --exclude .claude,.github,.openaf_precompiled,tests,test")
-            .pwd(filepath)
-            .prefix("opack")
-            .get()
-          } else {
-            log("No ghcopilot payload changes. Keeping the existing package version.")
+          try {
+            load(".github/scripts/stagedJarUpdates.js")
+            var changed = stagedJarUpdates.rebuild("ghcopilot", getOpenAFPath())
+            log(changed ? "Validated and staged ghcopilot update." : "No ghcopilot JAR changes.")
+          } catch (error) {
+            printErr(String(error))
+            exit(1)
           }
         dist: t8
 
