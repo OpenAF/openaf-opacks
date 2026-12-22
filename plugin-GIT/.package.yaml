@@ -35,12 +35,12 @@ files:
 - src/openaf/plugins/GIT.java
 filesHash:
   .maven.yaml: 930661095aa15e15237fb7c22a92ca795b944a92
-  .odoc.db: f43979d74132f74c102843a4a299d286090c1ec7
+  .odoc.db: f8b8dbc71109b8d1c73f4783faa7e316e6cd5f71
   JavaEWAH-1.2.3.jar: 13a27c856e0c8808cee9a64032c58eee11c3adc9
   README.md: eddad4fde09c6e641504e266dace3dc4e8a13df1
   compile.yaml: 8cba5f4eac9724a275b3c9f1484ae8bc3f950cc2
   org.eclipse.jgit-8.0.0.202612020050-r.jar: 3bdb265a3dddb0a384236b78dc2df179b13a830e
-  plugin-git.jar: fcae3b157eb073cd260076175aac642e51cc7cdd
+  plugin-git.jar: ce1a63d536318e4d0176726112cfa4f04f47e873
   src/openaf/plugins/GIT$Credentials.class: 453ebce27b0074d8fa13ff33d8e30ab3a5931dbd
   src/openaf/plugins/GIT.class: d3eab9e33acf577519c80d6f2424b12d46254089
   src/openaf/plugins/GIT.java: 264446a1d9bba3500642aac4ea6a0d5dc49a8837
