@@ -20,7 +20,7 @@ name: Kafka
 main: ''
 mainJob: ''
 license: https://github.com/OpenAF/openaf-opacks/blob/master/LICENSE
-version: '20261206'
+version: '20261222'
 dependencies:
   openaf: '>=20250725'
 files:
@@ -29,18 +29,18 @@ files:
 - README.md
 - kafka-clients-4.4.0.jar
 - kafka.js
-- lz4-java-1.15.0.jar
+- lz4-java-1.16.0.jar
 - oafp_kafka.js
 - slf4j-api-2.1.0-alpha1.jar
 - snappy-java-1.1.10.12.jar
-- zstd-jni-1.6.0-1.jar
+- zstd-jni-1.6.0-3.jar
 filesHash:
-  .maven.yaml: 10a2aa2c7da8ece0bdde2ab8761765793f7fb7fd
+  .maven.yaml: e2722a184ab3021e04c8ce182e48c6d7fb3cf5ff
   README.md: bd5f442d11bddcce6ca51771b706afc532d5eb65
   kafka-clients-4.4.0.jar: 1d2ebc2a3f0ecce03faa288c42d4e8f998aac47d
   kafka.js: ea0484e7b11ed8a5b2df208740a17bb0f0aa0816
-  lz4-java-1.15.0.jar: a86e64f6ab7ae8a4a81259586efee68903b43994
+  lz4-java-1.16.0.jar: f9d742f99861986d4f32386ed66f46c72511c239
   oafp_kafka.js: c3e25c37921ea456d20bc817cd6f785d3b6a5993
   slf4j-api-2.1.0-alpha1.jar: 4e2525fc4327cc553c52e3937427c7cf2114735f
   snappy-java-1.1.10.12.jar: c97fdfd953df72ae08be22384a1581ce665c2694
-  zstd-jni-1.6.0-1.jar: 1221261a8bdcba917d5ad7fff9425424a7e6a777
+  zstd-jni-1.6.0-3.jar: 3ff24772e1bc1b217b5816ac20e4d62b6fefd6d1
