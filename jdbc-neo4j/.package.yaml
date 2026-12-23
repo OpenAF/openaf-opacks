@@ -16,13 +16,13 @@ name: jdbc-neo4j
 main: ''
 mainJob: ''
 license: Check the LICENSES.txt file
-version: '20261216'
+version: '20261223'
 dependencies:
   openaf: '>=20240318'
 files:
 - .package.yaml
 - jdbc-neo4j.js
-- neo4j-jdbc-full-bundle-6.16.0.jar
+- neo4j-jdbc-full-bundle-6.17.0.jar
 filesHash:
   jdbc-neo4j.js: 85178bee7bc0fb6b1fdd77ab3cde8ee517c799ae
-  neo4j-jdbc-full-bundle-6.16.0.jar: 0d331292b948ba04a36760adb21e7db795531bdb
+  neo4j-jdbc-full-bundle-6.17.0.jar: 3880e70e829339251348a4d3a9c64c60c5bdaea2
