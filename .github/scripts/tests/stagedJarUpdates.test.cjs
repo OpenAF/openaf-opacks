@@ -13,12 +13,14 @@ const bc = ["bcpkix", "bcprov", "bcutil"].map(id => id + "-jdk18on-1.87.jar")
 const classifiers = ["linux64", "linux64-musl", "win64", "osx", "linux32-musl", "linux32"]
 const rocks = classifiers.map(c => "rocksdbjni-11.14.0-" + c + ".jar")
 const copilot = ["copilot-sdk-2.0.12.jar", "jackson-datatype-jdk8-2.23.0.jar", "jackson-datatype-jsr310-2.23.0.jar"]
+const sdk = { id: "copilot-sdk", group: "com.microsoft" }
+const upgraded = ["copilot-sdk-2.0.16.jar", ...copilot.slice(1)]
 const cases = {
   BouncyCastle: [bc, [{ id: "bcpkix-jdk18on", group: "org.bouncycastle", version: "1.87" }]],
   rocksdb: [rocks, classifiers.map(c => ({
     id: "rocksdbjni", group: "org.rocksdb", version: "11.14.0", template: "rocksdbjni-{{version}}-" + c + ".jar"
   }))],
-  ghcopilot: [copilot, [{ id: "copilot-sdk", group: "com.microsoft", version: "2.0.12" }]]
+  ghcopilot: [copilot, [sdk]]
 }
 const workflowCall = pack => `stagedJarUpdates.rebuild("${pack}", getOpenAFPath())`
 const digest = data => createHash("sha1").update(data).digest("hex")
@@ -28,11 +30,11 @@ function fixture(t, pack, options = {}) {
   t.after(() => fs.rmSync(root, { recursive: true, force: true }))
   const p = (...names) => path.join(root, ...names)
   const [expected, artifacts] = cases[pack]
-  const commands = []
+  const commands = [], lookups = [], downloads = []
   const result = (exitcode = 0, stdout = "", stderr = "") => ({ exitcode, stdout, stderr })
   const json = (file, value) => fs.writeFileSync(file, JSON.stringify(value))
   fs.mkdirSync(p(pack))
-  json(p(pack, ".maven.yaml"), { artifacts })
+  fs.writeFileSync(p(pack, ".maven.yaml"), JSON.stringify({ artifacts: options.artifacts ?? artifacts }, null, 2) + "\n")
   json(p(pack, ".package.yaml"), { name: pack, version: "20261201" })
   fs.writeFileSync(p(pack, "README.md"), "keep unchanged")
 
@@ -56,6 +58,7 @@ function fixture(t, pack, options = {}) {
           if (args[0] === "/mock/ojob" && args[1].endsWith("mavenGetJars")) {
             assert.notEqual(cwd, p(pack))
             assert.deepEqual(fs.readdirSync(cwd), [".maven.yaml"])
+            downloads.push(JSON.parse(fs.readFileSync(path.join(cwd, ".maven.yaml"))).artifacts)
             for (const name of options.files ?? expected) {
               if (name === options.corrupt) fs.writeFileSync(path.join(cwd, name), "not a zip")
               else if (options.unchanged) fs.copyFileSync(p(pack, name), path.join(cwd, name))
@@ -96,19 +99,76 @@ function fixture(t, pack, options = {}) {
       readFileStream(file) { return { data: fs.readFileSync(p(file)), close() {} } }
     },
     sha1: stream => digest(stream.data),
-    ow: { loadFormat: () => ({ fromDate: () => "20261213" }) },
+    ow: {
+      loadFormat: () => ({ fromDate: () => "20261213" }),
+      loadJava() {
+        this.java = { maven: class {
+          getLatestVersion(uri) {
+            lookups.push(uri)
+            if (options.lookupFailure) throw new Error("metadata unavailable")
+            return "latest" in options ? options.latest : "2.0.12"
+          }
+        } }
+      }
+    },
     getOpenAFPath: () => "/mock/"
   })
   vm.runInContext(source, ctx)
   const rebuild = () => vm.runInContext(workflowCall(pack), ctx)
   const noStage = () => assert.deepEqual(fs.readdirSync(root), [pack])
   return {
-    rebuild, commands, snapshot, before, noStage,
+    rebuild, commands, lookups, downloads, snapshot, before, noStage,
     manifest: () => JSON.parse(fs.readFileSync(p(pack, ".package.yaml")))
   }
 }
 
+for (const [name, artifact] of [
+  ["omitted version", sdk],
+  ["latest overrides a pin", { ...sdk, version: "2.0.12", latest: true }]
+]) test("Copilot resolves once and upgrades with " + name, t => {
+  const f = fixture(t, "ghcopilot", { artifacts: [artifact], latest: "2.0.16", files: upgraded })
+  assert.equal(f.rebuild(), true)
+  assert.deepEqual(f.lookups, ["com/microsoft/copilot-sdk"])
+  assert.deepEqual(f.downloads, [[{ ...sdk, version: "2.0.16", latest: false }]])
+  assert.equal(f.snapshot()[".maven.yaml"], f.before[".maven.yaml"])
+  assert.deepEqual(f.manifest().files.filter(n => n.endsWith(".jar")).sort(), upgraded)
+  assert.equal(f.manifest().version, "20261213")
+  f.noStage()
+})
+
+test("Copilot keeps an explicit pin without a metadata lookup", t => {
+  const artifacts = [{ ...sdk, version: "2.0.12" }]
+  const f = fixture(t, "ghcopilot", { artifacts, latest: "2.0.16" })
+  assert.equal(f.rebuild(), true)
+  assert.deepEqual(f.lookups, [])
+  assert.deepEqual(f.downloads, [artifacts])
+  assert.equal(f.snapshot()[".maven.yaml"], f.before[".maven.yaml"])
+  f.noStage()
+})
+
+for (const [name, options, pattern, calls] of [
+  ["missing artifact", { artifacts: [] }, /Unexpected Maven pins/, 0],
+  ["extra artifact", { artifacts: [sdk, sdk] }, /Unexpected Maven pins/, 0],
+  ["wrong group", { artifacts: [{ ...sdk, group: "other" }] }, /Invalid Maven coordinates/, 0],
+  ["wrong ID", { artifacts: [{ ...sdk, id: "other" }] }, /Invalid Maven coordinates/, 0],
+  ["invalid pin", { artifacts: [{ ...sdk, version: "latest" }] }, /Invalid Maven pin/, 0],
+  ["invalid metadata", { latest: "2.0.16/../" }, /Invalid Maven pin/, 1],
+  ["empty metadata", { latest: "" }, /Invalid Maven pin/, 1],
+  ["lookup failure", { lookupFailure: true }, /metadata unavailable/, 1]
+]) test("Copilot rejects " + name + " before staging", t => {
+  const f = fixture(t, "ghcopilot", options)
+  assert.throws(f.rebuild, pattern)
+  assert.equal(f.lookups.length, calls)
+  assert.deepEqual(f.commands, [])
+  assert.deepEqual(f.snapshot(), f.before)
+  f.noStage()
+})
+
 for (const [name, pack, options, pattern] of [
+  ["missing SDK", "ghcopilot", { files: copilot.slice(1) }, /Missing required JAR/],
+  ["stale SDK", "ghcopilot", { latest: "2.0.16" }, /Missing required JAR/],
+  ["duplicate SDK", "ghcopilot", { files: [...copilot, upgraded[0]] }, /additional copilot-sdk/],
+  ["corrupt SDK", "ghcopilot", { corrupt: copilot[0] }, /unzip/],
   ["nonzero resolver even with complete output", "BouncyCastle", { downloadFailure: true }, /Command failed/],
   ["zero exit with empty output", "BouncyCastle", { files: [] }, /Missing required JAR/],
   ["zero exit with partial output", "BouncyCastle", { files: bc.slice(0, 2) }, /Missing required JAR/],

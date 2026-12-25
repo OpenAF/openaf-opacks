@@ -50,6 +50,15 @@ anything, the updater checks the required JAR set, archive integrity,
 RocksDB smoke-test results (when applicable), and the generated JAR hashes
 in the package manifest.
 
+For ghcopilot, the updater requires exactly one artifact, `com.microsoft:copilot-sdk`.
+An explicit version stays fixed unless `latest: true` overrides it. With that
+flag or an omitted version, the updater calls OpenAF Maven's `getLatestVersion`
+once. The result must pass the same version check as an explicit pin. Lookup
+errors stop the update. Only the temporary download configuration receives
+the resolved version and `latest: false`. The packaged `.maven.yaml` stays
+byte-identical. After de-duplication, the only SDK JAR allowed is
+`copilot-sdk-<version>.jar` for that exact version.
+
 Missing or partial output (even after a zero exit), failed validation, and
 failed smoke tests stop publication without altering the incumbent package.
 Byte-identical JARs leave the package date unchanged. Update the guard and

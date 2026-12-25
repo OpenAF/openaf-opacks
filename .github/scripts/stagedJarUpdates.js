@@ -31,8 +31,15 @@ var stagedJarUpdates = (function() {
     var wanted = pins.map(function(pin) {
       var id = pack === "BouncyCastle" ? "bcpkix-jdk18on" : pack === "rocksdb" ? "rocksdbjni" : "copilot-sdk"
       var group = pack === "BouncyCastle" ? "org.bouncycastle" : pack === "rocksdb" ? "org.rocksdb" : "com.microsoft"
-      if (!pin || pin.id !== id || pin.group !== group ||
-          !/^\d+(?:\.\d+)+(?:[-.][A-Za-z0-9]+)*$/.test(String(pin.version))) {
+      if (!pin || pin.id !== id || pin.group !== group) {
+        throw new Error("Invalid Maven coordinates for " + pack)
+      }
+      if (pack === "ghcopilot" && (typeof pin.version === "undefined" || pin.latest === true)) {
+        ow.loadJava()
+        pin.version = new ow.java.maven().getLatestVersion(group.replace(/\./g, "/") + "/" + id)
+        pin.latest = false
+      }
+      if (!/^\d+(?:\.\d+)+(?:[-.][A-Za-z0-9]+)*$/.test(String(pin.version))) {
         throw new Error("Invalid Maven pin for " + pack)
       }
       var template = pack === "rocksdb" ? pin.template : id + "-{{version}}.jar"
@@ -57,6 +64,9 @@ var stagedJarUpdates = (function() {
       if (actual.indexOf(name) < 0) throw new Error("Missing required JAR: " + name)
     })
     if (pack === "ghcopilot") {
+      if (actual.some(function(name) { return /^copilot-sdk-/i.test(name) && name !== wanted[0] })) {
+        throw new Error("Unexpected additional copilot-sdk JAR")
+      }
       // The SDK needs these runtime JARs after de-duplication against OpenAF.
       ["jackson-datatype-jdk8", "jackson-datatype-jsr310"].forEach(function(id) {
         if (actual.filter(function(name) {
@@ -99,7 +109,8 @@ var stagedJarUpdates = (function() {
   function rebuild(pack, openaf, options) {
     if (supported.indexOf(pack) < 0) throw new Error("Unsupported Maven oPack: " + pack)
     options = options || {}
-    var wanted = expectedJars(pack, io.readFileYAML(pack + "/.maven.yaml").artifacts)
+    var config = io.readFileYAML(pack + "/.maven.yaml")
+    var wanted = expectedJars(pack, config.artifacts)
     // Same filesystem as the checkout so promotion is a rename.
     var stage = run(["mktemp", "-d", ".maven-pack-stage.XXXXXXXX"]).trim()
     var output = stage + "/" + pack
@@ -112,7 +123,12 @@ var stagedJarUpdates = (function() {
       jars(output).forEach(function(name) { run(["rm", "--", output + "/" + name]) })
       run(["rm", "-rf", "--", output + "/.openaf_precompiled"])
       run(["mkdir", "--", download])
-      run(["cp", "--", pack + "/.maven.yaml", download + "/.maven.yaml"])
+      if (pack === "ghcopilot") {
+        // Keep the resolved pin local to this download, outside the package we promote.
+        io.writeFileYAML(download + "/.maven.yaml", config)
+      } else {
+        run(["cp", "--", pack + "/.maven.yaml", download + "/.maven.yaml"])
+      }
       run([openaf + "ojob", options.downloadJob || "ojob.io/oaf/mavenGetJars", "folder=."], download)
       if (pack === "ghcopilot") {
         run([openaf + "ojob", options.dedupeJob || "ojob.io/oaf/checkOAFJars",
