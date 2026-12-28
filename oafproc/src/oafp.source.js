@@ -2776,6 +2776,13 @@ Object.keys(params).forEach(pk => {
     }
 })
 
+// Resolve color after loading and normalizing explicit parameters.
+if (isUnDef(params.color)) {
+    var _colorDefault = getEnv("OAFP_COLOR")
+    if (isDef(_colorDefault)) params.color = _colorDefault
+}
+if (isDef(bkprms) && isDef(params.color)) bkprms.color = params.color
+
 // Exit function
 const _exit = (code, msg) => {
     _clearTmpMsg()

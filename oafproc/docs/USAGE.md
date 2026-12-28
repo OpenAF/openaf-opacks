@@ -41,7 +41,7 @@ Takes an input, usually a data structure such as json, and transforms it to an e
 | progress | `auto` (default) or `off`. Shows a delayed wait animation on interactive stderr only. |
 | stream | With `in=json`, processes a top-level array one element at a time using record-level filters and output. Default `false`. |
 | pause  | If 'true' (or `-p`) will try to pause contents in alternative to _less -r_. PgUp/Left and PgDown/Right move by a page; Up/Down move by a line. Shift+Left/Home goes to the top; Shift+Right/End goes to the bottom. Shift+PgUp/PgDown are also supported as top/bottom aliases. At the bottom, navigation remains available; forward paging or an ordinary key exits. Use `q` to quit. These controls require an updated OpenAF runtime. |
-| color  | If 'true' will force colored output if available |
+| color  | `true` forces colored output where supported. `false` disables color where supported. Set `OAFP_COLOR=true` or `OAFP_COLOR=false` for a default. An explicit `color=` value takes precedence. |
 | url    | Retrieves data from the provided URL |
 | urlmethod | If 'url' is provided defines the http method to use if different from GET | 
 | urlparams | If 'url' is provided extra parameters (equivalent to OpenAF's $rest) can be provided in JSON/SLON |
