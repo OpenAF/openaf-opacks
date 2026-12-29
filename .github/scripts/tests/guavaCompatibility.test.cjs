@@ -1,0 +1,38 @@
+const { test } = require('node:test')
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const os = require('node:os')
+const path = require('node:path')
+const { spawnSync } = require('node:child_process')
+const root = path.resolve(__dirname, '../../..')
+const oldJar = process.env.GUAVA_3372_JAR || path.join(os.homedir(), '.m2/repository/com/google/guava/guava/33.7.2-jre/guava-33.7.2-jre.jar')
+const candidate = path.join(root, 'GCS/guava-33.8.0-jre.jar')
+const failure = path.join(root, 'GCS/failureaccess-1.0.3.jar')
+const jspecify = path.join(root, 'GCS/jspecify-1.0.1.jar')
+const javac = process.env.JAVAC || 'javac'
+const java = process.env.JAVA || 'java'
+
+test('33.7.2 compiled StandardValues overrides run unchanged on candidate and expose documented incompatibility', {skip:!fs.existsSync(oldJar)}, t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'guava-compat-'))
+  t.after(() => fs.rmSync(dir, {recursive:true, force:true}))
+  const source = path.join(__dirname, 'fixtures/guava/StandardValuesOverride.java')
+  const compile = spawnSync(javac, ['--release', '8', '-cp', [oldJar, jspecify].join(path.delimiter), '-d', dir, source], {encoding:'utf8', timeout:30000})
+  assert.equal(compile.status, 0, compile.stderr)
+  const run = spawnSync(java, ['-cp', [dir, candidate, failure].join(path.delimiter), 'StandardValuesOverride'], {encoding:'utf8', timeout:15000})
+  assert.notEqual(run.status, 0, '33.8.0 unexpectedly passed the known StandardValues incompatibility fixture')
+  assert.match(run.stderr, /IncompatibleClassChangeError/)
+  assert.match(run.stderr, /overrides final method/)
+})
+
+test('HashBiMap and LinkedHashMultimap semantics with bounded colliding hashes', t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'guava-collision-'))
+  t.after(() => fs.rmSync(dir, {recursive:true, force:true}))
+  const source = path.join(__dirname, 'fixtures/guava/CollectionCollisionProbe.java')
+  const cp = [candidate, failure, jspecify].join(path.delimiter)
+  const compile = spawnSync(javac, ['-cp', cp, '-d', dir, source], {encoding:'utf8', timeout:30000})
+  assert.equal(compile.status, 0, compile.stderr)
+  const run = spawnSync(java, ['-cp', [dir, cp].join(path.delimiter), 'CollectionCollisionProbe'], {encoding:'utf8', timeout:15000})
+  assert.equal(run.status, 0, run.stderr)
+  assert.match(run.stdout, /PASS collision collections count=2500 elapsedMs=\d+/)
+  console.log(run.stdout.trim())
+})

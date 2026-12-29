@@ -18,7 +18,7 @@ name: plugin-Ignite
 main: ''
 mainJob: ''
 license: https://github.com/OpenAF/openaf-opacks/blob/master/LICENSE
-version: '20260918'
+version: '20261229'
 dependencies:
   openaf: '>=20260918'
 files:
@@ -73,7 +73,7 @@ files:
 - flexmark-util-options-0.62.2.jar
 - flexmark-util-sequence-0.62.2.jar
 - flexmark-util-visitor-0.62.2.jar
-- guava-33.5.0-jre.jar
+- guava-33.8.0-jre.jar
 - httpclient5-5.4.1.jar
 - httpcore5-h2-5.3.1.jar
 - ignite-api-3.1.0.jar
@@ -240,9 +240,9 @@ files:
 - validation-api-2.0.1.Final.jar
 - value-annotations-2.11.4.jar
 filesHash:
-  .maven.yaml: ec1e12afcf432aa98aefa5bd3870987e80394d99
+  .maven.yaml: ff250b73484f212ffaa38e201fd81f57288739f4
   .odoc.db: 32b8e6f30b84584bf457f304d40e8fe99033a1e0
-  LICENSES.txt: 8778144d7931431d136ea973eaf2d810ec3d297d
+  LICENSES.txt: 6100a85552ecd13d4865f7ef488886e392f29650
   README.md: a2f9cb4c9a2846d59d2541c409302a914bcae103
   accessors-smart-2.5.0.jar: aca011492dfe9c26f4e0659028a4fe0970829dd8
   aggdesigner-algorithm-6.0.jar: bd0cd7ad1e3791a8a0929df0dcdbffc02fd0bab4
@@ -290,7 +290,7 @@ filesHash:
   flexmark-util-options-0.62.2.jar: d871763fff2226c271cc3333e98729ce6211065c
   flexmark-util-sequence-0.62.2.jar: 87af2803a63b5b07cc42d9c1d98f8ecd4f83fbcc
   flexmark-util-visitor-0.62.2.jar: ca49bd94860a5ccedd82bde96ece831f16c66ff1
-  guava-33.5.0-jre.jar: 8699de25f2f979108d6c1b804a7ba38cda1116bc
+  guava-33.8.0-jre.jar: bb3b79346325315062192205fa6636dd5873151f
   httpclient5-5.4.1.jar: ce913081e592ee8eeee35c4e577d7dce13cba7a4
   httpcore5-h2-5.3.1.jar: 760c34db3ba41b0ffa07e956bc308d3a12356915
   ignite-api-3.1.0.jar: 41ad20bb1b135e504b1484165a7e6e1052ff4e0d

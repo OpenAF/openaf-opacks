@@ -1,4 +1,7 @@
 artifacts:
+- group: com.google.guava
+  id: guava
+  version: 33.8.0-jre
 - group: com.google.cloud
   id: google-cloud-storage
   version: 2.82.0

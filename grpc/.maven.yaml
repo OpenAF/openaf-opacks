@@ -1,4 +1,7 @@
 artifacts:
+- group: com.google.guava
+  id: guava
+  version: 33.8.0-jre
 - group: io.grpc
   id: grpc-services
   version: 1.86.0

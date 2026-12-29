@@ -2346,7 +2346,7 @@ BSD 2-Clause License
 http://opensource.org/licenses/BSD-2-Clause
 
 ==============================================================================
-guava-33.5.0-jre.jar
+guava-33.8.0-jre.jar
 ==============================================================================
 Apache License, Version 2.0
 http://www.apache.org/licenses/LICENSE-2.0.txt

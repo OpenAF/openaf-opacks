@@ -201,6 +201,17 @@
         "cq"
       ],
       "reason": "Bundled transitive dependency; refreshed with consumer bundles."
+    },
+    "com.google.guava:guava": {
+      "version": "33.8.0-jre",
+      "consumers": [
+        "S3",
+        "grpc",
+        "etcd3",
+        "plugin-Ignite",
+        "GCS"
+      ],
+      "reason": "Shared OpenAF classloading can select any bundled Guava. Refresh and validate every bundled consumer together."
     }
   }
 }

@@ -1,5 +1,10 @@
 # etcd3 oPack
 
+The bundled jetcd 0.8.8 classes require Java 11 or newer. The OpenAF package
+metadata minimum describes the OpenAF API level only; it does not make this
+bundle compatible with Java 8. Guava itself targets Java 8, but etcd3's full
+dependency set does not.
+
 Channel implementation backed by [etcd v3](https://etcd.io/) using the jetcd client. It enables OpenAF workflows to store
 state, watch keys, and coordinate jobs against an etcd cluster with minimal setup.
 

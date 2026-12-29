@@ -17,7 +17,7 @@ name: etcd3
 main: ''
 mainJob: ''
 license: https://github.com/OpenAF/openaf-opacks/blob/master/LICENSE
-version: '20261215'
+version: '20261229'
 dependencies:
   openaf: '>=20220822'
 files:
@@ -36,7 +36,7 @@ files:
 - grpc-protobuf-lite-1.84.0.jar
 - grpc-stub-1.84.0.jar
 - grpc-util-1.84.0.jar
-- guava-33.7.1-jre.jar
+- guava-33.8.0-jre.jar
 - jackson-core-2.21.5.jar
 - javax.annotation-api-1.3.2.jar
 - jetcd-api-0.8.8.jar
@@ -67,9 +67,9 @@ files:
 - vertx-core-4.5.32.jar
 - vertx-grpc-4.5.32.jar
 filesHash:
-  .maven.yaml: 3a37a4e59d120bd5b42990df876669c20670cf23
+  .maven.yaml: 7f982accd7e91ee740c3b5d621d6e209ba68468c
   .precompile: f469636ceae98d4c1e551ff89b87b2939a48e2a6
-  README.md: e5d022b4b07b0b3e260ea01df21a2056b3e59f9c
+  README.md: bdd68ffa8f4f119b4ca2311f7492d12a2b62ccdc
   etcd3.js: 4b98a4bb742abde96f965e749f825fd55b5b0c85
   failsafe-3.3.2.jar: 738a986f1f0e4b6c6a49d351dddc772d1378c5a8
   failureaccess-1.0.3.jar: aeaffd00d57023a2c947393ed251f0354f0985fc
@@ -81,7 +81,7 @@ filesHash:
   grpc-protobuf-lite-1.84.0.jar: 79a952c6a29db5b32c70257476cc17b140ceff14
   grpc-stub-1.84.0.jar: e096606644a861868524be035e3c69a57b1c8a7e
   grpc-util-1.84.0.jar: f68b53189fcf477e4a100fdedae8a811fc6be02c
-  guava-33.7.1-jre.jar: 77e37866fb969b4ff6710faaefd3a86067730ada
+  guava-33.8.0-jre.jar: bb3b79346325315062192205fa6636dd5873151f
   jackson-core-2.21.5.jar: 7ec0c8bf8402fa998f64b2009632d6566a42ceb7
   javax.annotation-api-1.3.2.jar: 934c04d3cfef185a8008e7bf34331b79730a9d43
   jetcd-api-0.8.8.jar: 2ad14aed781c4a73ed4dbb421966d408a0a06686

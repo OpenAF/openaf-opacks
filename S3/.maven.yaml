@@ -4,4 +4,4 @@ artifacts:
   version: 9.0.4
 - id: guava
   group: com.google.guava
-  version: 33.7.2-jre
+  version: 33.8.0-jre

@@ -358,6 +358,18 @@ var mavenMaintenance = (function() {
       // Build jobs may download again. Normalize their output using the chosen runtime.
       if (adapter.build) exec([ "ojob", "ojob.io/oaf/checkOAFJars", "path=.", "remove=true", "versioninsensitive=true" ], work)
       row.afterJars = jars(work)
+      var guavaPolicy = (config.trackedPom || {})["com.google.guava:guava"]
+      if (guavaPolicy && (guavaPolicy.consumers || []).indexOf(folder) >= 0) {
+        var guavaFound = []
+        Object.keys(row.afterJars).forEach(function(p) {
+          var jar = row.afterJars[p], name = p.substring(p.lastIndexOf("/") + 1)
+          jar.metadata.forEach(function(md) { if (md.coordinate === "com.google.guava:guava") guavaFound.push({ jar: p, version: md.version }) })
+          if (!jar.metadata.length && /^guava-[\w.+\-]+\.jar$/.test(name)) guavaFound.push({ jar: p, version: name.substring(6, name.length - 4) })
+        })
+        if (guavaFound.length !== 1 || guavaFound[0].version !== guavaPolicy.version || !/-jre$/.test(guavaFound[0].version)) {
+          throw new Error("Guava bundle policy failed for " + folder + ": expected exactly one " + guavaPolicy.version + " JRE artifact, found " + stringify(guavaFound))
+        }
+      }
       row.warnings = row.warnings.concat(majorWarnings(row.beforeJars, row.afterJars))
       row.jarChanges = changed(row.beforeJars, row.afterJars)
       function total(js) { return Object.keys(js).reduce(function(n, p) { return n + js[p].size }, 0) }
