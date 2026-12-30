@@ -18,7 +18,7 @@ name: QR
 main: ''
 mainJob: ''
 license: https://github.com/OpenAF/openaf-opacks/blob/master/LICENSE
-version: '20261024'
+version: '20261230'
 dependencies:
   openaf: '>=20241117'
 files:
@@ -28,19 +28,19 @@ files:
 - .precompile
 - FORMATS.md
 - README.md
-- lib/core-3.5.4.jar
+- lib/core-3.6.0.jar
 - lib/jai-imageio-core-1.4.0.jar
-- lib/javase-3.5.4.jar
+- lib/javase-3.6.0.jar
 - oafp_qr.js
 - qr.js
 filesHash:
-  .maven.yaml: 96380e5b41f95efff7d2ea65bf0ac6a69fafc927
+  .maven.yaml: 59c56472a9cf667335073e8d4981fb64320399df
   .odoc.db: 4618798f416142ae9a7dac8ca6f79f0a05e813f7
   .precompile: 87d0b8c5672656702f3a8a3230f916cbbede5086
   FORMATS.md: f592f5886280737bd45255652789c62a1ad46094
   README.md: 1d1b4e9e743d948347f5cdacb0688fb21b726048
-  lib/core-3.5.4.jar: 955fcd6bcd0723ddfb8ee6ed502d5fdf0e9676a9
+  lib/core-3.6.0.jar: ffda31dc7155305dcde40b000f1d9d44d649e6e3
   lib/jai-imageio-core-1.4.0.jar: fb6d79b929556362a241b2f65a04e538062f0077
-  lib/javase-3.5.4.jar: 5393a868b60694a181a8470a85f89a4bec3dce2e
+  lib/javase-3.6.0.jar: d8449403d7548bc33dbea9098cb089a9623d3061
   oafp_qr.js: 9bbbdbf2ad38ff8de8e3282d342fb246a863c0b4
   qr.js: c3b8cdc3a0f237d1ba4601b481643704b4007640

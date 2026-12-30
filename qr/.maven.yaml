@@ -1,12 +1,12 @@
 artifacts:
 - id: core
   group: com.google.zxing
-  version: 3.5.4
+  version: 3.6.0
   template: core-{{version}}.jar
   location: lib
 - id: javase
   group: com.google.zxing
-  version: 3.5.4
+  version: 3.6.0
   template: javase-{{version}}.jar
   location: lib
 - id: jai-imageio-core
