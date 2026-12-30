@@ -20,7 +20,7 @@ name: h3
 main: ''
 mainJob: ''
 license: https://github.com/OpenAF/openaf-opacks/blob/master/LICENSE
-version: '20261023'
+version: '20261230'
 dependencies:
   openaf: '>=20220101'
 files:
@@ -28,11 +28,11 @@ files:
 - .odoc.db
 - .package.yaml
 - README.md
-- h3-4.5.1.jar
+- h3-4.6.0.jar
 - h3.js
 filesHash:
-  .maven.yaml: 04cca27c7ac40e4932f8a0be7d51f6dd4c8a5773
+  .maven.yaml: 8894fd51feaf2ccd8dfda0913365ca16ba6b3487
   .odoc.db: 9f77917506ddd4be99755603e93645b3e5d2bb3d
   README.md: 7109530db9a7c0374a10500e3e8471166b8b3456
-  h3-4.5.1.jar: 73f05b7b60502bfba18c56cb9e3d8a01588584fc
+  h3-4.6.0.jar: ceb7c0f497b306e019aaa33d0042f9a5d20601e0
   h3.js: 4bbc742a365c2c3786efe6e3a50f1df4e1fca837

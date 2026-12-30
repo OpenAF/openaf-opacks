@@ -587,7 +587,7 @@
         <dependency>
             <groupId>com.uber</groupId>
             <artifactId>h3</artifactId>
-            <version>4.5.1</version>
+            <version>4.6.0</version>
         </dependency>
         <dependency>
             <groupId>com.github.weisj</groupId>
